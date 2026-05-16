@@ -101,4 +101,92 @@ describe("live match package validation", () => {
       }),
     ).toThrow("Shot xG must be between 0 and 1");
   });
+
+  it("rejects unknown event type names", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        events: [
+          {
+            ...validPackage.events[0],
+            type: { id: 99, name: "Dance Break" },
+          },
+        ],
+      }),
+    ).toThrow("Event type must be one of");
+  });
+
+  it("rejects malformed event coordinates before checking pitch bounds", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        events: [{ ...validPackage.events[0], location: [60, Number.NaN] }],
+      }),
+    ).toThrow("Event location must include two or three finite numeric coordinates");
+  });
+
+  it("rejects non-finite shot xG before range checking", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        events: [
+          {
+            ...validPackage.events[1],
+            shot: { ...validPackage.events[1].shot, statsbomb_xg: Number.NaN },
+          },
+        ],
+      }),
+    ).toThrow("Shot xG must be a finite number");
+  });
+
+  it("rejects generated event counts that do not match events", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        generated: { ...validPackage.generated, eventCount: 3 },
+      }),
+    ).toThrow("generated.eventCount must match events length");
+  });
+
+  it("rejects invalid generated scorelines", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        generated: {
+          ...validPackage.generated,
+          scoreline: { away: 0, home: -1 },
+        },
+      }),
+    ).toThrow("generated.scoreline.home must be a non-negative integer");
+  });
+
+  it("rejects missing fixture strings", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        fixture: { ...validPackage.fixture, id: "" },
+      }),
+    ).toThrow("fixture.id must be a non-empty string");
+  });
+
+  it("rejects invalid nullable fixture fields", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        fixture: { ...validPackage.fixture, awayTeamCode: 123 },
+      }),
+    ).toThrow("fixture.awayTeamCode must be a string or null");
+  });
+
+  it("rejects context arrays with non-string values", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        context: {
+          ...validPackage.context,
+          recentForm: { ...validPackage.context.recentForm, home: ["W", 1] },
+        },
+      }),
+    ).toThrow("context.recentForm.home must be an array of strings");
+  });
 });

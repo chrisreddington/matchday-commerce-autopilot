@@ -5,16 +5,25 @@ type LiveMatchPackageModule = {
   default: unknown;
 };
 
-export async function loadLiveMatchPackage(matchId: string): Promise<LiveMatchPackage | null> {
+type LoadGeneratedMatchPackage = (matchId: string) => Promise<unknown>;
+
+export async function loadLiveMatchPackage(
+  matchId: string,
+  loadGeneratedMatchPackage: LoadGeneratedMatchPackage = loadGeneratedMatchPackageById,
+): Promise<LiveMatchPackage | null> {
   if (!hasLiveCoverage(matchId)) {
     return null;
   }
 
-  const eventPackage = await importGeneratedMatchPackage(matchId);
+  const eventPackage = await loadGeneratedMatchPackage(matchId);
 
-  return validateLiveMatchPackage(eventPackage.default);
+  return validateLiveMatchPackage(eventPackage);
 }
 
-async function importGeneratedMatchPackage(matchId: string): Promise<LiveMatchPackageModule> {
-  return import(/* @vite-ignore */ `../match-events/${matchId}.json`) as Promise<LiveMatchPackageModule>;
+async function loadGeneratedMatchPackageById(matchId: string): Promise<unknown> {
+  const eventPackage = (await import(
+    /* @vite-ignore */ `../match-events/${matchId}.json`
+  )) as LiveMatchPackageModule;
+
+  return eventPackage.default;
 }
