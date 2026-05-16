@@ -1,6 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SessionUser } from "@/lib/authz";
 import { getLiveCoverageForMatch } from "@/lib/matchday-live/coverage";
 import type { LiveMatchPackage } from "@/lib/matchday-live/schema";
@@ -19,6 +19,10 @@ describe("MatchdayLiveHud", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockedUseReplayClock.mockReturnValue({ eventIndex: 11, matchSeconds: 139 });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it("renders one shared broadcast HUD for fans without merchant workflow panels", () => {
@@ -113,9 +117,123 @@ describe("MatchdayLiveHud", () => {
       "Draft campaign campaign-1 is ready for review.",
     );
 
-    vi.unstubAllGlobals();
+  });
+
+  it("disables a proposal prepare action while its draft request is pending", async () => {
+    const user = userEvent.setup();
+    const pendingDraft = createDeferred<Response>();
+    const fetchMock = vi.fn().mockReturnValue(pendingDraft.promise);
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <MatchdayLiveHud
+        coverage={coverage}
+        liveMatch={liveMatchPackage}
+        products={products}
+        role="merchant"
+        user={merchantUser}
+      />,
+    );
+
+    const prepareButton = screen.getByRole("button", {
+      name: /Prepare draft for England live kit bundle/i,
+    });
+
+    await user.click(prepareButton);
+
+    expect(prepareButton).toBeDisabled();
+
+    await user.click(prepareButton);
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      pendingDraft.resolve(createDraftResponse("campaign-1"));
+      await pendingDraft.promise;
+    });
+  });
+
+  it("ignores stale draft responses after a newer request starts", async () => {
+    const user = userEvent.setup();
+    const firstDraft = createDeferred<Response>();
+    const secondDraft = createDeferred<Response>();
+    const fetchMock = vi
+      .fn()
+      .mockReturnValueOnce(firstDraft.promise)
+      .mockReturnValueOnce(secondDraft.promise);
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { rerender } = render(
+      <MatchdayLiveHud
+        coverage={coverage}
+        liveMatch={liveMatchPackage}
+        products={products}
+        role="merchant"
+        user={merchantUser}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: /Prepare draft for England live kit bundle/i }),
+    );
+
+    mockedUseReplayClock.mockReturnValue({ eventIndex: 12, matchSeconds: 152 });
+    rerender(
+      <MatchdayLiveHud
+        coverage={coverage}
+        liveMatch={liveMatchPackage}
+        products={products}
+        role="merchant"
+        user={merchantUser}
+      />,
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: /Prepare draft for England live kit bundle/i }),
+    );
+    secondDraft.resolve(createDraftResponse("campaign-latest"));
+
+    expect(await screen.findByRole("status", { name: /Proposal status/i })).toHaveTextContent(
+      "Draft campaign campaign-latest is ready for review.",
+    );
+
+    await act(async () => {
+      firstDraft.resolve({
+        json: async () => ({ message: "Older draft failed." }),
+        ok: false,
+        status: 500,
+      } as Response);
+      await firstDraft.promise;
+    });
+
+    await waitFor(() => {
+      expect(screen.getByRole("status", { name: /Proposal status/i })).toHaveTextContent(
+        "Draft campaign campaign-latest is ready for review.",
+      );
+    });
   });
 });
+
+function createDeferred<T>() {
+  let resolve!: (value: T | PromiseLike<T>) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((promiseResolve, promiseReject) => {
+    resolve = promiseResolve;
+    reject = promiseReject;
+  });
+
+  return { promise, reject, resolve };
+}
+
+function createDraftResponse(campaignId: string) {
+  return {
+    json: async () => ({
+      proposal: { campaignId, id: "400021507-12-proposal-1", status: "drafted" },
+    }),
+    ok: true,
+    status: 201,
+  } as Response;
+}
 
 const coverage = getLiveCoverageForMatch("400021507")!;
 const liveMatchPackage = liveMatchPackageJson as LiveMatchPackage;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { StorefrontThemeProvider } from "@/app/components/storefront/theme-provider";
 import type { SessionUser } from "@/lib/authz";
 import type {
@@ -368,10 +368,21 @@ function MerchantProposalQueue({
 }) {
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(() => new Set());
   const [draftState, setDraftState] = useState<ProposalDraftState>(initialDraftState);
+  const [pendingProposalIds, setPendingProposalIds] = useState<Set<string>>(() => new Set());
+  const latestDraftRequestRef = useRef(0);
+  const pendingProposalIdsRef = useRef<Set<string>>(new Set());
   const visibleProposals = proposals.filter((proposal) => !dismissedIds.has(proposal.id));
 
   async function prepareDraft(proposal: MerchantLiveProposal) {
+    if (pendingProposalIdsRef.current.has(proposal.id)) {
+      return;
+    }
+
+    const requestToken = latestDraftRequestRef.current + 1;
     const endpoint = getProposalDraftEndpoint(matchId, proposal.id);
+    latestDraftRequestRef.current = requestToken;
+    pendingProposalIdsRef.current = new Set(pendingProposalIdsRef.current).add(proposal.id);
+    setPendingProposalIds(new Set(pendingProposalIdsRef.current));
     setDraftState({
       message: `Preparing ${proposal.title} as a draft campaign.`,
       proposalId: proposal.id,
@@ -391,17 +402,29 @@ function MerchantProposalQueue({
       }
 
       const campaignId = body.proposal?.campaignId ?? body.campaign?.id ?? "new draft";
+      if (latestDraftRequestRef.current !== requestToken) {
+        return;
+      }
+
       setDraftState({
         message: `Draft campaign ${campaignId} is ready for review.`,
         proposalId: proposal.id,
         tone: "success",
       });
     } catch (error) {
+      if (latestDraftRequestRef.current !== requestToken) {
+        return;
+      }
+
       setDraftState({
         message: error instanceof Error ? error.message : "Draft request failed.",
         proposalId: proposal.id,
         tone: "error",
       });
+    } finally {
+      pendingProposalIdsRef.current = new Set(pendingProposalIdsRef.current);
+      pendingProposalIdsRef.current.delete(proposal.id);
+      setPendingProposalIds(new Set(pendingProposalIdsRef.current));
     }
   }
 
@@ -421,6 +444,7 @@ function MerchantProposalQueue({
         {visibleProposals.length > 0 ? (
           visibleProposals.map((proposal) => {
             const endpoint = getProposalDraftEndpoint(matchId, proposal.id);
+            const isPending = pendingProposalIds.has(proposal.id);
             return (
               <article className="matchday-live-proposal" key={proposal.id}>
                 <div>
@@ -446,14 +470,16 @@ function MerchantProposalQueue({
                 </dl>
                 <div className="matchday-live-proposal__actions">
                   <button
+                    aria-busy={isPending}
                     aria-label={`Prepare draft for ${proposal.title}`}
                     className="matchday-button-primary matchday-live-action"
                     data-draft-endpoint={endpoint}
                     data-proposal-id={proposal.id}
+                    disabled={isPending}
                     onClick={() => void prepareDraft(proposal)}
                     type="button"
                   >
-                    Prepare draft
+                    {isPending ? "Preparing draft" : "Prepare draft"}
                   </button>
                   <button
                     aria-label={`Dismiss ${proposal.title}`}
