@@ -147,6 +147,56 @@ describe("live proposal draft endpoint", () => {
     expect(mocks.createCampaignRecord.mock.calls[0][2]).not.toHaveProperty("status");
   });
 
+  it("approves a mid-match canonical proposal from its encoded event tick", async () => {
+    mocks.auth.mockResolvedValue(merchantSession());
+    const { POST } = await import("./route");
+
+    const response = await postDraft(POST, "400021507", midMatchProposalId);
+    const payload = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(payload.proposal).toEqual({
+      campaignId: "campaign-1",
+      id: midMatchProposalId,
+      status: "drafted",
+    });
+    expect(mocks.createCampaignRecord).toHaveBeenCalledWith(
+      { id: "db" },
+      expect.objectContaining({ tenantId: "england-retail" }),
+      expect.objectContaining({
+        featuredProduct: "Home shirt",
+        minimumBasketValueMinor: 7500,
+        targetMatchId: "400021507",
+      }),
+    );
+  });
+
+  it("approves a Codex-shaped proposal ID using the safe fallback proposal for that tick", async () => {
+    mocks.auth.mockResolvedValue(merchantSession());
+    const { POST } = await import("./route");
+
+    const response = await postDraft(POST, "400021507", midMatchCodexProposalId);
+    const payload = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(payload.proposal).toEqual({
+      campaignId: "campaign-1",
+      id: midMatchCodexProposalId,
+      status: "drafted",
+    });
+    expect(mocks.createCampaignRecord).toHaveBeenCalledWith(
+      { id: "db" },
+      expect.objectContaining({ tenantId: "england-retail" }),
+      expect.objectContaining({
+        featuredProduct: "Home shirt",
+        minimumBasketValueMinor: 7500,
+        targetMatchId: "400021507",
+      }),
+    );
+    expect(mocks.createCampaignRecord.mock.calls[0][2]).not.toHaveProperty("autoPublish");
+    expect(mocks.createCampaignRecord.mock.calls[0][2]).not.toHaveProperty("status");
+  });
+
   it("returns an existing draft instead of creating duplicates", async () => {
     mocks.auth.mockResolvedValue(merchantSession());
     mocks.listCampaignsForTenant.mockReturnValue([
@@ -182,6 +232,8 @@ describe("live proposal draft endpoint", () => {
 });
 
 const canonicalProposalId = "400021507-430-proposal-1";
+const midMatchProposalId = "400021507-50-proposal-1";
+const midMatchCodexProposalId = "400021507-50-codex-proposal-1";
 
 function merchantSession() {
   return {

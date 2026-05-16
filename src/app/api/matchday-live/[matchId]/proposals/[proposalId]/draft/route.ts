@@ -14,6 +14,7 @@ import { loadLiveMatchPackage } from "@/lib/matchday-live/loader";
 import type { MerchantLiveProposal } from "@/lib/matchday-live/merchant-agent";
 import { produceMerchantProposals } from "@/lib/matchday-live/merchant-agent";
 import { reduceLiveMatchToIndex } from "@/lib/matchday-live/reducer";
+import type { LiveMatchPackage } from "@/lib/matchday-live/schema";
 
 export const runtime = "nodejs";
 
@@ -45,10 +46,7 @@ export async function POST(
     return NextResponse.json({ message: "Live coverage not found" }, { status: 404 });
   }
 
-  const state = reduceLiveMatchToIndex(liveMatch, liveMatch.events.length - 1);
-  const proposal = produceMerchantProposals({ liveMatch, state }).find(
-    (candidate) => candidate.id === proposalId,
-  );
+  const proposal = resolveProposalForApproval(liveMatch, matchId, proposalId);
 
   if (!proposal) {
     return NextResponse.json({ message: "Proposal not found" }, { status: 404 });
@@ -100,6 +98,60 @@ export async function POST(
   );
 }
 
+function resolveProposalForApproval(
+  liveMatch: LiveMatchPackage,
+  matchId: string,
+  proposalId: string,
+): MerchantLiveProposal | null {
+  const parsed = parseProposalId(matchId, proposalId);
+
+  if (!parsed) {
+    return null;
+  }
+
+  const eventPosition = liveMatch.events.findIndex(
+    (event) => event.index === parsed.eventIndex,
+  );
+
+  if (eventPosition < 0) {
+    return null;
+  }
+
+  const state = reduceLiveMatchToIndex(liveMatch, eventPosition);
+  const fallbackProposal = produceMerchantProposals({ liveMatch, state })[0];
+
+  if (!fallbackProposal) {
+    return null;
+  }
+
+  if (parsed.source === "codex") {
+    return { ...fallbackProposal, id: proposalId };
+  }
+
+  return fallbackProposal.id === proposalId ? fallbackProposal : null;
+}
+
+function parseProposalId(matchId: string, proposalId: string) {
+  const match = new RegExp(
+    `^${escapeRegExp(matchId)}-(\\d+)-(codex-)?proposal-1$`,
+  ).exec(proposalId);
+
+  if (!match) {
+    return null;
+  }
+
+  const eventIndex = Number(match[1]);
+
+  if (!Number.isSafeInteger(eventIndex) || eventIndex < 0) {
+    return null;
+  }
+
+  return {
+    eventIndex,
+    source: match[2] ? "codex" : "fallback",
+  } as const;
+}
+
 function findExistingDraftCampaign(
   campaigns: readonly Campaign[],
   proposal: MerchantLiveProposal,
@@ -121,4 +173,8 @@ function namesMatch(left: string, right: string) {
 
 function deriveSimulatedFinalWhistleAt(kickoffUtc: string) {
   return new Date(Date.parse(kickoffUtc) + 110 * 60 * 1000).toISOString();
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
