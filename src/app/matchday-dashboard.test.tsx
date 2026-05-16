@@ -42,11 +42,18 @@ describe("MatchdayDashboard", () => {
     vi.restoreAllMocks();
   });
 
-  it("shows signup and login when signed out", async () => {
+  it("shows Auth.js admin guidance when signed out", async () => {
     render(<MatchdayDashboard />);
 
-    expect(await screen.findByText("Create demo account")).toBeInTheDocument();
-    expect(screen.getByText("Log in")).toBeInTheDocument();
+    expect(await screen.findByText("Admin access required")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    expect(screen.getByRole("link", { name: "Create fan account" })).toHaveAttribute(
+      "href",
+      "/register",
+    );
     expect(screen.getByRole("link", { name: "View storefront" })).toHaveAttribute(
       "href",
       "/",
@@ -73,10 +80,6 @@ describe("MatchdayDashboard", () => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
-      if (url === "/api/auth/signup" && method === "POST") {
-        return responseJson({ user: merchandiser, campaigns: [] });
-      }
-
       if (url === "/api/campaigns" && method === "POST") {
         return responseJson({ campaigns: [campaign] });
       }
@@ -84,17 +87,9 @@ describe("MatchdayDashboard", () => {
       throw new Error(`Unexpected request: ${method} ${url}`);
     });
 
-    render(<MatchdayDashboard />);
-
-    await user.clear(await screen.findByLabelText("Signup name"));
-    await user.type(screen.getByLabelText("Signup name"), "Marta");
-    await user.clear(screen.getByLabelText("Signup email"));
-    await user.type(screen.getByLabelText("Signup email"), "marta@example.com");
-    await user.clear(screen.getByLabelText("Signup password"));
-    await user.type(screen.getByLabelText("Signup password"), "matchday-demo");
-    await user.click(screen.getByRole("button", { name: "Create account" }));
-
-    expect(await screen.findByText("Marta · England Retail")).toBeInTheDocument();
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [] }} />,
+    );
 
     await user.clear(screen.getByLabelText("Campaign name"));
     await user.type(screen.getByLabelText("Campaign name"), "England opener");
@@ -105,7 +100,7 @@ describe("MatchdayDashboard", () => {
     await user.type(screen.getByLabelText("Final whistle time"), "2026-06-17T21:50");
     await user.click(screen.getByRole("button", { name: "Create campaign" }));
 
-    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
       featuredProduct: "Home shirt",
       minimumBasketValueMinor: 7500,
       finalWhistleAt: "2026-06-17T21:50",

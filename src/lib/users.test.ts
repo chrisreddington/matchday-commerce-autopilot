@@ -4,6 +4,7 @@ import { migrateDatabase } from "./db";
 import {
   authenticateStoredUser,
   createFanUser,
+  ensureDemoMerchandiser,
   findUserByEmail,
   getFanPreferences,
   setFanPreferences,
@@ -57,5 +58,26 @@ describe("user and fan preference store", () => {
     await expect(
       authenticateStoredUser(db, "fan-two@example.com", "wrong-password"),
     ).resolves.toBeNull();
+  });
+
+  it("bootstraps a local demo merchandiser without public role signup", async () => {
+    const db = new DatabaseSync(":memory:");
+    migrateDatabase(db);
+
+    const user = await ensureDemoMerchandiser(db);
+    const secondCall = await ensureDemoMerchandiser(db);
+
+    expect(user).toMatchObject({
+      email: "marta@example.com",
+      role: "merchandiser",
+      tenantId: "england-retail",
+    });
+    expect(secondCall.id).toBe(user.id);
+    await expect(
+      authenticateStoredUser(db, "marta@example.com", "matchday-demo"),
+    ).resolves.toMatchObject({
+      role: "merchandiser",
+      tenantId: "england-retail",
+    });
   });
 });

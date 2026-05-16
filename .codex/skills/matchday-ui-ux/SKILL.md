@@ -12,6 +12,7 @@ Before changing `src/app/storefront.tsx`, `src/app/matchday-dashboard.tsx`, `src
 - Make the storefront feel like a premium event-retail marketplace: clear merch hierarchy, confident spacing, sharp product imagery treatment, and obvious matchday context.
 - Keep fan-first flows fast and legible. Favorite team selection, product discovery, promotions, and checkout-adjacent actions should feel direct, not like admin software.
 - Preserve the split: `/` is the public storefront; `/admin` is the authenticated control room. Do not let backend management patterns leak into the fan-facing journey.
+- Keep auth surfaces fan-first: `/register` creates a normal fan profile, `/login` is the shared Auth.js sign-in surface, and admin access appears only for authorized users.
 - Treat FIFA team and schedule data as real, static, and local. Do not invent demo teams, fixtures, kickoff times, results, or tables. Only product art and product copy may be demo-safe.
 - Use brand-safe football retail language. Avoid implying official affiliation, licensing, live data, or guaranteed match outcomes unless the local data explicitly supports it.
 

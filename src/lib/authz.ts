@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
 import type { UserRole } from "./users";
 
 export type SessionUser = {
@@ -25,6 +24,7 @@ export function toPublicSessionUser(user: SessionUser): SessionUser {
 }
 
 export async function requireUser() {
+  const { auth } = await import("@/auth");
   const session = await auth();
 
   if (!session?.user?.id) {

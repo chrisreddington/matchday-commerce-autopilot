@@ -1,20 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/auth";
 import {
   createCampaignRecord,
   getAppDatabase,
+  getTenantNameById,
   listCampaignsForTenant,
 } from "@/lib/db";
 import { MatchResult } from "@/lib/campaigns";
-import { getSignedInUser } from "@/lib/http-auth";
+import { canAccessAdmin } from "@/lib/authz";
 import { getMatchById, getTeamByCode } from "@/lib/tournament";
 
 export const runtime = "nodejs";
 
-export async function GET(request: NextRequest) {
-  const user = getSignedInUser(request);
+export async function GET() {
+  const user = await getCampaignUser();
 
   if (!user) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  }
+
+  if (!canAccessAdmin(user) || !user.tenantId) {
+    return NextResponse.json({ message: "Forbidden" }, { status: 403 });
   }
 
   return NextResponse.json({
@@ -23,18 +29,27 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const user = getSignedInUser(request);
+  const user = await getCampaignUser();
 
   if (!user) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
+  if (!canAccessAdmin(user) || !user.tenantId) {
+    return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+  }
+
   try {
     const db = getAppDatabase();
-    createCampaignRecord(db, user, parseCampaignInput(await request.json()));
+    const tenantId = user.tenantId;
+    createCampaignRecord(
+      db,
+      { id: user.id, role: user.role, tenantId },
+      parseCampaignInput(await request.json()),
+    );
 
     return NextResponse.json({
-      campaigns: listCampaignsForTenant(db, user.tenantId),
+      campaigns: listCampaignsForTenant(db, tenantId),
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Campaign creation failed";
@@ -120,4 +135,24 @@ function parseTargetMatchId(value: unknown, teamValue: unknown) {
   }
 
   return matchId;
+}
+
+async function getCampaignUser() {
+  const session = await auth();
+  const user = session?.user;
+
+  if (!user) {
+    return null;
+  }
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    tenantId: user.tenantId,
+    tenantName: user.tenantId
+      ? getTenantNameById(getAppDatabase(), user.tenantId)
+      : "",
+  };
 }

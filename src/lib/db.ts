@@ -206,7 +206,7 @@ export function getUserBySessionToken(db: Database, token: string | null) {
 
 export function createCampaignRecord(
   db: Database,
-  user: AuthenticatedUser,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
   input: CampaignRecordInput,
 ) {
   if (!canCreateCampaign(user)) {
@@ -269,6 +269,14 @@ export function listStorefrontCampaigns(db: Database) {
     )
     .all()
     .map(rowToCampaign);
+}
+
+export function getTenantNameById(db: Database, tenantId: string) {
+  const row = db
+    .prepare("SELECT name FROM tenants WHERE id = ?")
+    .get(tenantId) as { name: string } | undefined;
+
+  return row?.name ?? tenantId;
 }
 
 function rowToUser(row: Record<string, unknown> | undefined) {

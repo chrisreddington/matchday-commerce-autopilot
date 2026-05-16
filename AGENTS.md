@@ -7,7 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Matchday Commerce Autopilot Guidance
 
 - Use TDD for campaign rules, auth, persistence, and authorization changes.
-- Keep auth local and demo-focused: signup, login, logout, HTTP-only session cookie, SQLite users/sessions, and server-side role checks. Do not add OAuth, password reset, MFA, or production identity providers.
+- Use Auth.js/NextAuth as the single auth system. Local credentials are acceptable for the demo, but passwords must be hashed, sessions must flow through Auth.js, and custom demo auth routes must not be reintroduced.
+- New self-service registrations are fan accounts by default. Admin/merchandiser access is role-gated and should appear through authenticated navigation, not a public role picker.
 - Enforce AuthZ on the server before campaign creation. UI-only hiding is not enough.
 - Keep `/` as the public storefront and `/admin` as the authenticated backend control room.
 - Store and compute all money in minor units. Convert to pounds only at the UI boundary.

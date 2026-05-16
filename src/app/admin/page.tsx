@@ -1,11 +1,11 @@
-import { cookies } from "next/headers";
 import MatchdayDashboard, { SessionPayload } from "../matchday-dashboard";
 import {
   getAppDatabase,
-  getUserBySessionToken,
+  getTenantNameById,
   listCampaignsForTenant,
 } from "@/lib/db";
-import { sessionCookieName, toPublicUser } from "@/lib/http-auth";
+import { requireAdmin } from "@/lib/authz";
+import { redirect } from "next/navigation";
 
 export default async function AdminPage() {
   const initialSession = await getInitialSession();
@@ -14,16 +14,23 @@ export default async function AdminPage() {
 }
 
 async function getInitialSession(): Promise<SessionPayload> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(sessionCookieName)?.value ?? null;
-  const user = getUserBySessionToken(getAppDatabase(), token);
+  const user = await requireAdmin();
 
-  if (!user) {
-    return { user: null, campaigns: [] };
+  if (!user.tenantId) {
+    redirect("/");
   }
 
+  const db = getAppDatabase();
+
   return {
-    user: toPublicUser(user),
-    campaigns: listCampaignsForTenant(getAppDatabase(), user.tenantId),
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      tenantId: user.tenantId,
+      tenantName: getTenantNameById(db, user.tenantId),
+    },
+    campaigns: listCampaignsForTenant(db, user.tenantId),
   };
 }

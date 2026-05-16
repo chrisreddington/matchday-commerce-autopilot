@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useCallback, useMemo, useState } from "react";
+import { signOut } from "next-auth/react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Campaign,
   MatchResult,
@@ -31,19 +32,6 @@ export type SessionPayload = {
   campaigns: Campaign[];
 };
 
-const defaultSignupForm = {
-  name: "Marta",
-  email: "marta@example.com",
-  password: "matchday-demo",
-  tenantName: "England Retail",
-  role: "merchandiser" as UserRole,
-};
-
-const defaultLoginForm = {
-  email: "marta@example.com",
-  password: "matchday-demo",
-};
-
 const defaultCampaignForm = {
   name: "England opener",
   match: "England v Croatia",
@@ -67,8 +55,6 @@ export default function MatchdayDashboard({
   const [campaigns, setCampaigns] = useState<Campaign[]>(
     initialSession.campaigns,
   );
-  const [signupForm, setSignupForm] = useState(defaultSignupForm);
-  const [loginForm, setLoginForm] = useState(defaultLoginForm);
   const [campaignForm, setCampaignForm] = useState(defaultCampaignForm);
   const [basketValuePounds, setBasketValuePounds] = useState(90);
   const [simulatedResult, setSimulatedResult] = useState<MatchResult>("home-win");
@@ -120,38 +106,10 @@ export default function MatchdayDashboard({
     [],
   );
 
-  async function handleSignup(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    await authenticate("/api/auth/signup", signupForm);
-  }
-
-  async function handleLogin(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    await authenticate("/api/auth/login", loginForm);
-  }
-
-  async function authenticate(url: string, body: unknown) {
-    setErrorMessage("");
-    try {
-      const payload = await requestJson<SessionPayload>(url, {
-        body: JSON.stringify(body),
-        method: "POST",
-      });
-
-      setSignedInUser(payload.user);
-      setCampaigns(payload.campaigns);
-    } catch {
-      // The alert is rendered from requestJson so the form stays in place.
-    }
-  }
-
   async function handleLogout() {
-    const payload = await requestJson<SessionPayload>("/api/auth/logout", {
-      method: "POST",
-    });
-
-    setSignedInUser(payload.user);
-    setCampaigns(payload.campaigns);
+    setSignedInUser(null);
+    setCampaigns([]);
+    await signOut({ callbackUrl: "/" });
   }
 
   async function handleCreateCampaign() {
@@ -252,117 +210,37 @@ export default function MatchdayDashboard({
             onSimulatedResultChange={setSimulatedResult}
           />
         ) : (
-          <AuthPanels
-            loginForm={loginForm}
-            signupForm={signupForm}
-            onLogin={handleLogin}
-            onLoginFormChange={setLoginForm}
-            onSignup={handleSignup}
-            onSignupFormChange={setSignupForm}
-          />
+          <AuthPanels />
         )}
       </div>
     </main>
   );
 }
 
-function AuthPanels({
-  loginForm,
-  signupForm,
-  onLogin,
-  onLoginFormChange,
-  onSignup,
-  onSignupFormChange,
-}: {
-  loginForm: typeof defaultLoginForm;
-  signupForm: typeof defaultSignupForm;
-  onLogin: (event: FormEvent<HTMLFormElement>) => void;
-  onLoginFormChange: (form: typeof defaultLoginForm) => void;
-  onSignup: (event: FormEvent<HTMLFormElement>) => void;
-  onSignupFormChange: (form: typeof defaultSignupForm) => void;
-}) {
+function AuthPanels() {
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold">Create demo account</h2>
-        <form className="mt-4 space-y-4" onSubmit={onSignup}>
-          <TextInput
-            label="Signup name"
-            value={signupForm.name}
-            onChange={(name) => onSignupFormChange({ ...signupForm, name })}
-          />
-          <TextInput
-            label="Signup email"
-            type="email"
-            value={signupForm.email}
-            onChange={(email) => onSignupFormChange({ ...signupForm, email })}
-          />
-          <TextInput
-            label="Signup password"
-            type="password"
-            value={signupForm.password}
-            onChange={(password) =>
-              onSignupFormChange({ ...signupForm, password })
-            }
-          />
-          <TextInput
-            label="Tenant name"
-            value={signupForm.tenantName}
-            onChange={(tenantName) =>
-              onSignupFormChange({ ...signupForm, tenantName })
-            }
-          />
-          <label className="flex flex-col gap-2 text-sm font-semibold">
-            Signup role
-            <select
-              className="rounded-md border border-slate-300 px-3 py-2"
-              value={signupForm.role}
-              onChange={(event) =>
-                onSignupFormChange({
-                  ...signupForm,
-                  role: event.target.value as UserRole,
-                })
-              }
-            >
-              <option value="merchandiser">Merchandiser</option>
-              <option value="viewer">Viewer</option>
-            </select>
-          </label>
-          <button
-            className="w-full rounded-md bg-[#d71920] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#b9151b]"
-            type="submit"
-          >
-            Create account
-          </button>
-        </form>
-      </section>
-
-      <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold">Log in</h2>
-        <form className="mt-4 space-y-4" onSubmit={onLogin}>
-          <TextInput
-            label="Login email"
-            type="email"
-            value={loginForm.email}
-            onChange={(email) => onLoginFormChange({ ...loginForm, email })}
-          />
-          <TextInput
-            label="Login password"
-            type="password"
-            value={loginForm.password}
-            onChange={(password) =>
-              onLoginFormChange({ ...loginForm, password })
-            }
-          />
-          <button
-            className="w-full rounded-md bg-[#124734] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#0f3a2b]"
-            type="submit"
-          >
-            Sign in
-          </button>
-        </form>
-      </section>
-    </div>
+    <section className="rounded-lg border border-slate-950/10 bg-white p-6 shadow-sm">
+      <h2 className="text-xl font-black">Admin access required</h2>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
+        Campaign controls are protected by Auth.js. Fans can browse the
+        storefront, while merchandisers sign in to manage targeted matchday
+        offers.
+      </p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          className="rounded-md bg-[#124734] px-4 py-3 text-sm font-bold text-white"
+          href="/login"
+        >
+          Log in
+        </Link>
+        <Link
+          className="rounded-md border border-slate-300 px-4 py-3 text-sm font-bold text-slate-800"
+          href="/register"
+        >
+          Create fan account
+        </Link>
+      </div>
+    </section>
   );
 }
 

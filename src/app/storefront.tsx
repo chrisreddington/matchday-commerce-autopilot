@@ -21,6 +21,8 @@ import type { TournamentMatch } from "@/lib/tournament";
 import type { ShellUser } from "./components/shell/user-menu";
 
 const FAVORITE_TEAM_STORAGE_KEY = "matchday-commerce-autopilot:favorite-team";
+const FOLLOWED_MATCHES_STORAGE_KEY = "matchday-commerce-autopilot:followed-matches";
+const MIGRATION_STORAGE_KEY = "matchday-commerce-autopilot:preferences-migrated";
 
 function getStoredFavoriteTeamCode() {
   if (typeof window === "undefined") {
@@ -34,15 +36,19 @@ function getStoredFavoriteTeamCode() {
 
 export default function Storefront({
   campaigns,
+  initialFavoriteTeamCode = null,
+  initialFollowedMatchIds = [],
   user,
 }: {
   campaigns: Campaign[];
+  initialFavoriteTeamCode?: string | null;
+  initialFollowedMatchIds?: string[];
   user?: ShellUser | null;
 }) {
   const teams = listTeams();
   const products = listProducts();
   const [favoriteTeamCode, setFavoriteTeamCode] = useState(
-    getStoredFavoriteTeamCode,
+    () => initialFavoriteTeamCode ?? getStoredFavoriteTeamCode(),
   );
   const [selectedMatchId, setSelectedMatchId] = useState("");
   const [basketValuePounds, setBasketValuePounds] = useState(90);
@@ -88,6 +94,40 @@ export default function Storefront({
 
     window.localStorage.removeItem(FAVORITE_TEAM_STORAGE_KEY);
   }, [favoriteTeamCode]);
+
+  useEffect(() => {
+    if (!user?.id || typeof window === "undefined") {
+      return;
+    }
+
+    const storedFavoriteTeamCode = getStoredFavoriteTeamCode();
+    const followedMatchIds = getStoredFollowedMatchIds();
+    const shouldMigrate =
+      storedFavoriteTeamCode ||
+      followedMatchIds.length > 0 ||
+      window.localStorage.getItem(MIGRATION_STORAGE_KEY) !== user.id;
+
+    if (!shouldMigrate) {
+      return;
+    }
+
+    const favoriteTeamCodeToPersist =
+      storedFavoriteTeamCode || favoriteTeamCode || initialFavoriteTeamCode || null;
+
+    void fetch("/api/fan/preferences", {
+      body: JSON.stringify({
+        favoriteTeamCode: favoriteTeamCodeToPersist || null,
+        followedMatchIds:
+          followedMatchIds.length > 0 ? followedMatchIds : initialFollowedMatchIds,
+      }),
+      headers: { "Content-Type": "application/json" },
+      method: "POST",
+    }).then((response) => {
+      if (response.ok) {
+        window.localStorage.setItem(MIGRATION_STORAGE_KEY, user.id ?? "");
+      }
+    });
+  }, [favoriteTeamCode, initialFavoriteTeamCode, initialFollowedMatchIds, user?.id]);
 
   return (
     <StorefrontShell user={user}>
@@ -344,6 +384,24 @@ export default function Storefront({
     </main>
     </StorefrontShell>
   );
+}
+
+function getStoredFollowedMatchIds() {
+  if (typeof window === "undefined") {
+    return [];
+  }
+
+  try {
+    const parsed = JSON.parse(
+      window.localStorage.getItem(FOLLOWED_MATCHES_STORAGE_KEY) ?? "[]",
+    );
+
+    return Array.isArray(parsed)
+      ? parsed.filter((matchId): matchId is string => typeof matchId === "string")
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 function MatchCard({

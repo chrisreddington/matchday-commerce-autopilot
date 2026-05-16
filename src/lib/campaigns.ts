@@ -1,6 +1,6 @@
 import { Product, getProductById } from "./products";
 
-export type UserRole = "merchandiser" | "viewer";
+export type UserRole = "fan" | "merchandiser" | "viewer";
 
 export type CampaignStatus = "draft" | "ready-for-review";
 

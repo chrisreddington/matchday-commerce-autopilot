@@ -82,6 +82,44 @@ export async function authenticateStoredUser(
   return user;
 }
 
+export async function ensureDemoMerchandiser(db: DatabaseSync) {
+  const existingUser = findUserByEmail(db, "marta@example.com");
+
+  if (existingUser) {
+    return existingUser;
+  }
+
+  const tenantId = "england-retail";
+  const createdAt = new Date().toISOString();
+  const user: StoredUser = {
+    id: crypto.randomUUID(),
+    name: "Marta",
+    email: "marta@example.com",
+    passwordHash: await hashPassword("matchday-demo"),
+    role: "merchandiser",
+    tenantId,
+    createdAt,
+  };
+
+  db.prepare(
+    "INSERT OR IGNORE INTO tenants (id, name) VALUES (?, ?)",
+  ).run(tenantId, "England Retail");
+  db.prepare(`
+    INSERT INTO users (id, name, email, password_hash, role, tenant_id, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    user.id,
+    user.name,
+    user.email,
+    user.passwordHash,
+    user.role,
+    user.tenantId,
+    user.createdAt,
+  );
+
+  return user;
+}
+
 export function setFanPreferences(
   db: DatabaseSync,
   userId: string,
