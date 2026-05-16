@@ -46,6 +46,24 @@ describe("replay clock", () => {
     ).toMatchObject({ eventIndex: 0, matchSeconds: 0 });
   });
 
+  it("surfaces future replay anchors in clamp mode", () => {
+    const onFutureReplayAnchor = vi.fn();
+
+    expect(
+      deriveReplayTick({
+        compressionRate: 30,
+        events,
+        nowMs: 29_000,
+        onFutureReplayAnchor,
+        replayStartedAtMs: 30_000,
+      }),
+    ).toMatchObject({ eventIndex: 0, matchSeconds: 0 });
+    expect(onFutureReplayAnchor).toHaveBeenCalledWith({
+      nowMs: 29_000,
+      replayStartedAtMs: 30_000,
+    });
+  });
+
   it("loops from a future fixture anchor for synchronized demo replay", () => {
     const first = deriveReplayTick({
       compressionRate: 30,
@@ -138,25 +156,7 @@ describe("replay clock", () => {
 });
 
 describe("useReplayClock", () => {
-  it("uses the replay anchor for the first render instead of reading Date.now during render", () => {
-    const originalDateNow = Date.now;
-    Date.now = () => 300_000;
-
-    try {
-      const { result } = renderHook(() =>
-        useReplayClock({
-          events,
-          replayStartedAt: "1970-01-01T00:00:30.000Z",
-        }),
-      );
-
-      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 0 });
-    } finally {
-      Date.now = originalDateNow;
-    }
-  });
-
-  it("uses a calm default replay cadence for visible HUD updates", () => {
+  it("starts demo replay from page load instead of the fixture kickoff timestamp", () => {
     vi.useFakeTimers();
     vi.setSystemTime(0);
 
@@ -164,7 +164,7 @@ describe("useReplayClock", () => {
       const { result, unmount } = renderHook(() =>
         useReplayClock({
           events,
-          replayStartedAt: "1970-01-01T00:00:00.000Z",
+          kickoffAt: "2026-06-17T20:00:00.000Z",
         }),
       );
 
@@ -174,13 +174,61 @@ describe("useReplayClock", () => {
         vi.advanceTimersByTime(1_000);
       });
 
-      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 5 });
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 2 });
+      unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("uses a watchable two-times default replay cadence for visible HUD updates", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+
+    try {
+      const { result, unmount } = renderHook(() =>
+        useReplayClock({
+          events,
+          kickoffAt: "1970-01-01T00:00:00.000Z",
+        }),
+      );
+
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 0 });
 
       act(() => {
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(1_000);
+      });
+
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 2 });
+
+      act(() => {
+        vi.advanceTimersByTime(14_000);
       });
 
       expect(result.current).toEqual({ eventIndex: 1, matchSeconds: 30 });
+      unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops at full-time instead of looping back to kickoff", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+
+    try {
+      const { result, unmount } = renderHook(() =>
+        useReplayClock({
+          events,
+          kickoffAt: "1970-01-01T00:00:00.000Z",
+        }),
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(2_000_000);
+      });
+
+      expect(result.current).toEqual({ eventIndex: events.length - 1, matchSeconds: 2_700 });
       unmount();
     } finally {
       vi.useRealTimers();

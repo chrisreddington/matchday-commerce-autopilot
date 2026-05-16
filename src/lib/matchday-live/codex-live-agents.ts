@@ -1,7 +1,9 @@
 import {
   runCodexAppServerTurn,
+  runCodexAppServerTurns,
   type CodexAppServerOutputSchema,
   type CodexAppServerTurnResult,
+  type CodexAppServerTurnRequest,
 } from "@/lib/codex-app-server";
 
 export type FanLivePromptContext = {
@@ -35,6 +37,7 @@ export type MerchantLiveProposal = {
   featuredProduct: string;
   id?: string;
   minimumBasketValueMinor: number;
+  previewText: string;
   rationale: string;
   status: "proposed";
   targetMatchId?: string;
@@ -52,12 +55,17 @@ type LiveTurnRunner = (args: {
   outputSchema?: CodexAppServerOutputSchema;
 }) => Promise<CodexAppServerTurnResult>;
 
+type LiveTurnsRunner = (args: {
+  turns: readonly CodexAppServerTurnRequest[];
+}) => Promise<CodexAppServerTurnResult[]>;
+
 type LiveTurnRunOptions = {
   runTurn?: LiveTurnRunner;
+  runTurns?: LiveTurnsRunner;
   timeoutMs?: number;
 };
 
-const defaultLiveTurnTimeoutMs = 3000;
+const defaultLiveTurnTimeoutMs = 45000;
 const maxDiscountPercent = 50;
 const maxDurationMinutes = 120;
 const maxMerchantProposals = 3;
@@ -91,17 +99,18 @@ export const merchantLiveOutputSchema = {
   properties: {
     proposals: {
       items: {
-        additionalProperties: true,
+        additionalProperties: false,
         properties: {
           audienceSegment: { type: "string" },
-          autoPublish: { const: false },
+          autoPublish: { enum: [false], type: "boolean" },
           discountPercent: { maximum: maxDiscountPercent, minimum: 1, type: "number" },
           durationMinutes: { maximum: maxDurationMinutes, minimum: 1, type: "number" },
           featuredProduct: { type: "string" },
           id: { type: "string" },
           minimumBasketValueMinor: { minimum: 0, type: "number" },
+          previewText: { type: "string" },
           rationale: { type: "string" },
-          status: { const: "proposed" },
+          status: { enum: ["proposed"], type: "string" },
           targetMatchId: { type: "string" },
           targetTeamCode: { type: ["string", "null"] },
           title: { type: "string" },
@@ -109,11 +118,17 @@ export const merchantLiveOutputSchema = {
         },
         required: [
           "audienceSegment",
+          "autoPublish",
           "discountPercent",
           "durationMinutes",
           "featuredProduct",
+          "id",
           "minimumBasketValueMinor",
+          "previewText",
           "rationale",
+          "status",
+          "targetMatchId",
+          "targetTeamCode",
           "title",
           "trigger",
         ],
@@ -138,6 +153,8 @@ export function buildFanLivePrompt(context: FanLivePromptContext): string {
     `Stats: ${context.statsLabel}`,
     `Recent events: ${formatList(context.recentEvents)}`,
     `Tournament context: ${formatList(context.tournamentContext)}`,
+    "If both teams have no shots and no xG yet, describe the early shape of the match instead of saying 0 shots, no shots, or 0.00 xG.",
+    "Do not mention implementation details such as fallback, deterministic output, local model, synthetic data, demo context, or replay seeds.",
     "Return only JSON with predictedScore, probabilities, rationale, and tournamentImpact.",
     "probabilities must contain numeric homeWin, draw, and awayWin keys that sum to 100. Interpret homeWin as the first named team in the match label and awayWin as the second named team.",
   ].join("\n");
@@ -153,7 +170,10 @@ export function buildMerchantLivePrompt(context: MerchantLivePromptContext): str
     `Score: ${context.scoreLabel}`,
     `Recent events: ${formatList(context.recentEvents)}`,
     `Products: ${formatList(context.products)}`,
-    "Return only JSON with proposals. Preserve money in minimumBasketValueMinor minor units. Every proposal is proposed-only, with autoPublish false if that field is present.",
+    "Do not mention implementation details such as fallback, deterministic output, local model, synthetic data, demo context, or replay seeds.",
+    "Return only JSON with proposals. Preserve money in minimumBasketValueMinor minor units.",
+    "Every proposal must include audienceSegment, autoPublish:false, discountPercent, durationMinutes, featuredProduct, id, minimumBasketValueMinor, previewText, rationale, status:\"proposed\", targetMatchId, targetTeamCode, title, and trigger.",
+    "previewText must be concise customer-facing offer copy tied to the latest match event, pressure, momentum, score, or supporter context.",
   ].join("\n");
 }
 
@@ -216,8 +236,67 @@ export async function runMerchantLiveTurn(
   return parseMerchantLiveTurn(turn.text);
 }
 
+export async function runLiveAgentTurns(
+  {
+    fanContext,
+    merchantContext,
+  }: {
+    fanContext: FanLivePromptContext;
+    merchantContext: MerchantLivePromptContext;
+  },
+  options: LiveTurnRunOptions = {},
+): Promise<{
+  fan: PromiseSettledResult<FanLiveTurn>;
+  merchant: PromiseSettledResult<MerchantLiveTurn>;
+}> {
+  try {
+    const [fanTurn, merchantTurn] = await runWithTimeout(
+      getTurnsRunner(options)({
+        turns: [
+          {
+            input: buildFanLivePrompt(fanContext),
+            outputSchema: fanLiveOutputSchema,
+          },
+          {
+            input: buildMerchantLivePrompt(merchantContext),
+            outputSchema: merchantLiveOutputSchema,
+          },
+        ],
+      }),
+      options.timeoutMs ?? defaultLiveTurnTimeoutMs,
+    );
+
+    return {
+      fan: settleParse(() => parseFanLiveTurn(fanTurn?.text ?? "")),
+      merchant: settleParse(() => parseMerchantLiveTurn(merchantTurn?.text ?? "")),
+    };
+  } catch (error) {
+    const reason = error instanceof Error ? error : new Error(String(error));
+
+    return {
+      fan: { reason, status: "rejected" },
+      merchant: { reason, status: "rejected" },
+    };
+  }
+}
+
 function getRunner(options: LiveTurnRunOptions): LiveTurnRunner {
   return options.runTurn ?? runCodexAppServerTurn;
+}
+
+function getTurnsRunner(options: LiveTurnRunOptions): LiveTurnsRunner {
+  return options.runTurns ?? runCodexAppServerTurns;
+}
+
+function settleParse<T>(parse: () => T): PromiseSettledResult<T> {
+  try {
+    return { status: "fulfilled", value: parse() };
+  } catch (error) {
+    return {
+      reason: error instanceof Error ? error : new Error(String(error)),
+      status: "rejected",
+    };
+  }
 }
 
 function formatList(items: string[]): string {
@@ -228,9 +307,9 @@ function parseJsonObject(text: string, label: string): Record<string, unknown> {
   let parsed: unknown;
 
   try {
-    parsed = JSON.parse(stripJsonFence(text));
+    parsed = JSON.parse(extractJsonObjectText(stripJsonFence(text)));
   } catch {
-    throw new Error(`${label} did not return valid JSON`);
+    throw new Error(`${label} did not return valid JSON: ${text.slice(0, 220)}`);
   }
 
   if (!isRecord(parsed)) {
@@ -245,6 +324,59 @@ function stripJsonFence(text: string): string {
   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
 
   return fenced?.[1] ?? trimmed;
+}
+
+function extractJsonObjectText(text: string): string {
+  const trimmed = text.trim();
+
+  if (trimmed.startsWith("{")) {
+    return trimmed;
+  }
+
+  const start = trimmed.indexOf("{");
+
+  if (start < 0) {
+    return trimmed;
+  }
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let index = start; index < trimmed.length; index += 1) {
+    const char = trimmed[index];
+
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+
+    if (char === "\\") {
+      escaped = inString;
+      continue;
+    }
+
+    if (char === '"') {
+      inString = !inString;
+      continue;
+    }
+
+    if (inString) {
+      continue;
+    }
+
+    if (char === "{") {
+      depth += 1;
+    } else if (char === "}") {
+      depth -= 1;
+
+      if (depth === 0) {
+        return trimmed.slice(start, index + 1);
+      }
+    }
+  }
+
+  return trimmed;
 }
 
 function parseProbabilities(value: unknown): FanLiveTurn["probabilities"] {
@@ -300,6 +432,7 @@ function parseMerchantProposal(value: unknown, index: number): MerchantLivePropo
       value.minimumBasketValueMinor,
       "minimumBasketValueMinor",
     ),
+    previewText: requireNonEmptyString(value.previewText, "previewText"),
     rationale: requireNonEmptyString(value.rationale, "rationale"),
     status: "proposed",
     ...(value.targetMatchId === undefined
@@ -338,11 +471,16 @@ function parseNullableString(value: unknown, field: string): string | null {
 }
 
 function requireFiniteNumber(value: unknown, field: string): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) {
+  const numberValue =
+    typeof value === "string" && /^-?\d+(?:\.\d+)?$/.test(value.trim())
+      ? Number(value)
+      : value;
+
+  if (typeof numberValue !== "number" || !Number.isFinite(numberValue)) {
     throw new Error(`${field} must be a finite number`);
   }
 
-  return value;
+  return numberValue;
 }
 
 function requireBoundedNumber(

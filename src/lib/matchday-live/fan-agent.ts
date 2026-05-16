@@ -1,6 +1,8 @@
 import type { LiveMatchState } from "./reducer";
 import type { LiveMatchPackage } from "./schema";
 
+// Deterministic fallback only. Real Codex fan turns enter through
+// orchestrateFanLiveAgent/runFanLiveTurn so the HUD can always render offline.
 export type FanInsight = {
   predictedScore: string;
   probabilities: { awayWin: number; draw: number; homeWin: number };
@@ -36,9 +38,7 @@ export function produceFanInsight({
     homeSignal >= awaySignal
       ? { name: teamNames.home, stats: state.stats.home }
       : { name: teamNames.away, stats: state.stats.away };
-  const rationale =
-    `${leadingTeam.name} edge the local model with ${leadingTeam.stats.shots} shots, ` +
-    `${leadingTeam.stats.shotsOnTarget} on target and ${leadingTeam.stats.xg.toFixed(2)} xG.`;
+  const rationale = buildRationale(leadingTeam);
 
   return {
     predictedScore: `${predictedHome}-${predictedAway}`,
@@ -46,6 +46,26 @@ export function produceFanInsight({
     rationaleTokens: rationale.split(" "),
     tournamentImpact: liveMatch.context.tournamentImpact,
   };
+}
+
+function buildRationale({
+  name,
+  stats,
+}: {
+  name: string;
+  stats: LiveMatchState["stats"]["home"];
+}) {
+  if (stats.shots === 0 && stats.shotsOnTarget === 0 && stats.xg === 0) {
+    return "The match is settling into its early shape, with both sides still looking for the first clear opening.";
+  }
+
+  if (stats.shots === 0) {
+    return `${name} are shading the exchanges territorially, but the first meaningful chance is still to arrive.`;
+  }
+
+  return `${name} are shading the exchanges with ${stats.shots} ${
+    stats.shots === 1 ? "shot" : "shots"
+  }, ${stats.shotsOnTarget} on target and ${stats.xg.toFixed(2)} xG.`;
 }
 
 function getFixtureTeamNames(liveMatch: LiveMatchPackage): { away: string; home: string } {

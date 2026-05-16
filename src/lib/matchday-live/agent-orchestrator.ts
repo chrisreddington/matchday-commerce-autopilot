@@ -1,4 +1,5 @@
 import {
+  runLiveAgentTurns,
   runFanLiveTurn,
   runMerchantLiveTurn,
   type FanLivePromptContext,
@@ -49,6 +50,7 @@ export type LiveAgentMerchantProposal = {
   featuredProduct: string;
   id: string;
   minimumBasketValueMinor: number;
+  previewText: string;
   rationale: string;
   status: "proposed";
   targetMatchId: string;
@@ -65,6 +67,7 @@ type NormalizableMerchantProposal = {
   featuredProduct?: string;
   id?: string;
   minimumBasketValueMinor?: number;
+  previewText?: string;
   rationale?: string;
   status?: string;
   targetMatchId?: string;
@@ -75,10 +78,12 @@ type NormalizableMerchantProposal = {
 
 export type LiveAgentOrchestrationResult = {
   fan: {
+    fallbackReason?: string;
     insight: LiveAgentFanInsight;
     source: LiveAgentSource;
   };
   merchant: {
+    fallbackReason?: string;
     proposals: LiveAgentMerchantProposal[];
     source: LiveAgentSource;
   };
@@ -92,14 +97,60 @@ export type LiveAgentOrchestratorInput = {
   runMerchantTurn?: (
     input: LiveAgentTurnInput<MerchantLivePromptContext>,
   ) => Promise<MerchantLiveTurn>;
+  runLiveTurns?: (input: {
+    fanContext: FanLivePromptContext;
+    merchantContext: MerchantLivePromptContext;
+    snapshot: LiveAgentSnapshot;
+  }) => Promise<{
+    fan: PromiseSettledResult<FanLiveTurn>;
+    merchant: PromiseSettledResult<MerchantLiveTurn>;
+  }>;
   state: LiveMatchState;
 };
+
+export type FanLiveAgentInput = {
+  liveMatch: LiveMatchPackage;
+  runFanTurn?: (input: LiveAgentTurnInput<FanLivePromptContext>) => Promise<FanLiveTurn>;
+  state: LiveMatchState;
+};
+
+export type FanLiveAgentResult = {
+  fan: LiveAgentOrchestrationResult["fan"];
+  transparency: LiveAgentTransparencyEvent[];
+};
+
+export async function orchestrateFanLiveAgent({
+  liveMatch,
+  runFanTurn = ({ context }) => runFanLiveTurn(context),
+  state,
+}: FanLiveAgentInput): Promise<FanLiveAgentResult> {
+  const snapshot = buildSnapshot(state);
+  const sharedContext = buildSharedContext(liveMatch, state);
+  const fanContext: FanLivePromptContext = {
+    ...sharedContext,
+    clockLabel: snapshot.timestampLabel,
+    statsLabel: buildStatsLabel(liveMatch, state),
+    tournamentContext: liveMatch.context.tournamentImpact,
+  };
+  const fanResult = await Promise.allSettled([
+    settleTurn(() => runFanTurn({ context: fanContext, snapshot })),
+  ]);
+  const fan = resolveFanResult(fanResult[0], liveMatch, state);
+
+  return {
+    fan,
+    transparency: [
+      buildTransparencyEvent("fan-agent", fan.source, snapshot, sharedContext.matchLabel),
+    ],
+  };
+}
 
 export async function orchestrateLiveAgents({
   liveMatch,
   products,
-  runFanTurn = ({ context }) => runFanLiveTurn(context),
-  runMerchantTurn = ({ context }) => runMerchantLiveTurn(context),
+  runFanTurn,
+  runLiveTurns,
+  runMerchantTurn,
   state,
 }: LiveAgentOrchestratorInput): Promise<LiveAgentOrchestrationResult> {
   const snapshot = buildSnapshot(state);
@@ -117,9 +168,20 @@ export async function orchestrateLiveAgents({
     scoreLabel: sharedContext.scoreLabel,
   };
 
-  const fanPromise = settleTurn(() => runFanTurn({ context: fanContext, snapshot }));
-  const merchantPromise = settleTurn(() => runMerchantTurn({ context: merchantContext, snapshot }));
-  const [fanResult, merchantResult] = await Promise.allSettled([fanPromise, merchantPromise]);
+  const { fan: fanResult, merchant: merchantResult } =
+    runFanTurn || runMerchantTurn
+      ? await runInjectedLiveTurns({
+          fanContext,
+          merchantContext,
+          runFanTurn,
+          runMerchantTurn,
+          snapshot,
+        })
+      : await (runLiveTurns ?? ((input) => runLiveAgentTurns(input)))({
+          fanContext,
+          merchantContext,
+          snapshot,
+        });
   const fan = resolveFanResult(fanResult, liveMatch, state);
   const merchant = resolveMerchantResult(merchantResult, liveMatch, state, snapshot);
 
@@ -127,10 +189,54 @@ export async function orchestrateLiveAgents({
     fan,
     merchant,
     transparency: [
-      buildTransparencyEvent("fan-agent", fan.source, snapshot, sharedContext.matchLabel),
-      buildTransparencyEvent("merchant-agent", merchant.source, snapshot, sharedContext.matchLabel),
+      buildTransparencyEvent(
+        "fan-agent",
+        fan.source,
+        snapshot,
+        sharedContext.matchLabel,
+        fan.fallbackReason,
+      ),
+      buildTransparencyEvent(
+        "merchant-agent",
+        merchant.source,
+        snapshot,
+        sharedContext.matchLabel,
+        merchant.fallbackReason,
+      ),
     ],
   };
+}
+
+async function runInjectedLiveTurns({
+  fanContext,
+  merchantContext,
+  runFanTurn,
+  runMerchantTurn,
+  snapshot,
+}: {
+  fanContext: FanLivePromptContext;
+  merchantContext: MerchantLivePromptContext;
+  runFanTurn?: (input: LiveAgentTurnInput<FanLivePromptContext>) => Promise<FanLiveTurn>;
+  runMerchantTurn?: (
+    input: LiveAgentTurnInput<MerchantLivePromptContext>,
+  ) => Promise<MerchantLiveTurn>;
+  snapshot: LiveAgentSnapshot;
+}) {
+  const fanPromise = settleTurn(() =>
+    (runFanTurn ?? (({ context }) => runFanLiveTurn(context)))({
+      context: fanContext,
+      snapshot,
+    }),
+  );
+  const merchantPromise = settleTurn(() =>
+    (runMerchantTurn ?? (({ context }) => runMerchantLiveTurn(context)))({
+      context: merchantContext,
+      snapshot,
+    }),
+  );
+  const [fan, merchant] = await Promise.allSettled([fanPromise, merchantPromise]);
+
+  return { fan, merchant };
 }
 
 function buildSnapshot(state: LiveMatchState): LiveAgentSnapshot {
@@ -159,17 +265,45 @@ function resolveFanResult(
   if (result.status === "fulfilled") {
     try {
       return {
-        insight: normalizeCodexFanInsight(result.value),
+        insight: polishFanInsight(normalizeCodexFanInsight(result.value), state),
         source: "codex",
       };
-    } catch {
+    } catch (error) {
       // Malformed fulfilled model output should take the same deterministic path as a runner failure.
+      return {
+        fallbackReason: toFallbackReason(error),
+        insight: produceFanInsight({ liveMatch, state }),
+        source: "fallback",
+      };
     }
   }
 
   return {
-    insight: produceFanInsight({ liveMatch, state }),
+    fallbackReason: result.status === "rejected" ? toFallbackReason(result.reason) : undefined,
+    insight: polishFanInsight(produceFanInsight({ liveMatch, state }), state),
     source: "fallback",
+  };
+}
+
+function polishFanInsight(
+  insight: LiveAgentFanInsight,
+  state: LiveMatchState,
+): LiveAgentFanInsight {
+  const hasChanceVolume =
+    state.stats.home.shots > 0 ||
+    state.stats.away.shots > 0 ||
+    state.stats.home.xg > 0 ||
+    state.stats.away.xg > 0;
+
+  if (hasChanceVolume) {
+    return insight;
+  }
+
+  return {
+    ...insight,
+    rationaleTokens: tokenizeRationale(
+      "The match is settling into its early shape, with both sides still looking for the first clear opening.",
+    ),
   };
 }
 
@@ -179,18 +313,39 @@ function resolveMerchantResult(
   state: LiveMatchState,
   snapshot: LiveAgentSnapshot,
 ): LiveAgentOrchestrationResult["merchant"] {
+  if (result.status === "rejected" && process.env.NODE_ENV !== "test") {
+    console.warn(
+      "[matchday-live] Merchant live agent turn failed:",
+      result.reason instanceof Error ? result.reason.message : result.reason,
+    );
+  }
+
   if (result.status === "fulfilled") {
     try {
       return {
         proposals: normalizeMerchantTurn(result.value, liveMatch, snapshot),
         source: "codex",
       };
-    } catch {
+    } catch (error) {
+      if (process.env.NODE_ENV !== "test") {
+        console.warn(
+          "[matchday-live] Merchant live agent output fell back:",
+          error instanceof Error ? error.message : error,
+        );
+      }
       // Malformed fulfilled model output should take the same deterministic path as a runner failure.
+      return {
+        fallbackReason: toFallbackReason(error),
+        proposals: produceMerchantProposals({ liveMatch, state }).map((proposal, index) =>
+          normalizeMerchantProposal(proposal, index, liveMatch, snapshot),
+        ),
+        source: "fallback",
+      };
     }
   }
 
   return {
+    fallbackReason: result.status === "rejected" ? toFallbackReason(result.reason) : undefined,
     proposals: produceMerchantProposals({ liveMatch, state }).map((proposal, index) =>
       normalizeMerchantProposal(proposal, index, liveMatch, snapshot),
     ),
@@ -279,6 +434,7 @@ function normalizeMerchantProposal(
   assertFiniteNumber(proposal.durationMinutes, "durationMinutes");
   assertNonEmptyString(proposal.featuredProduct, "featuredProduct");
   assertFiniteNumber(proposal.minimumBasketValueMinor, "minimumBasketValueMinor");
+  assertNonEmptyString(proposal.previewText, "previewText");
   assertNonEmptyString(proposal.rationale, "rationale");
   assertNonEmptyString(proposal.title, "title");
   assertNonEmptyString(proposal.trigger, "trigger");
@@ -291,6 +447,7 @@ function normalizeMerchantProposal(
     featuredProduct: proposal.featuredProduct,
     id: proposal.id ?? `${liveMatch.fixture.id}-${snapshot.eventIndex}-codex-proposal-${index + 1}`,
     minimumBasketValueMinor: proposal.minimumBasketValueMinor,
+    previewText: proposal.previewText,
     rationale: proposal.rationale,
     status: "proposed",
     targetMatchId: proposal.targetMatchId ?? liveMatch.fixture.id,
@@ -305,21 +462,25 @@ function buildTransparencyEvent(
   resultSource: LiveAgentSource,
   snapshot: LiveAgentSnapshot,
   matchLabel: string,
+  _fallbackReason?: string,
 ): LiveAgentTransparencyEvent {
-  const succeeded = resultSource === "codex";
   const agentLabel = source === "fan-agent" ? "Fan insight" : "Merchant proposals";
 
   return {
     eventIndex: snapshot.eventIndex,
     id: `${snapshot.eventIndex}-${source}`,
-    message: succeeded
-      ? `${agentLabel} prepared for ${matchLabel}.`
-      : `${agentLabel} used deterministic fallback for ${matchLabel}.`,
+    message: `${agentLabel} refreshed for ${matchLabel}.`,
     source,
-    status: succeeded ? "success" : "fallback",
+    status: resultSource === "codex" ? "success" : "fallback",
     tick: snapshot.tick,
     timestampLabel: snapshot.timestampLabel,
   };
+}
+
+function toFallbackReason(reason: unknown): string {
+  const message = reason instanceof Error ? reason.message : String(reason);
+
+  return message.slice(0, 180);
 }
 
 function getFixtureTeamNames(liveMatch: LiveMatchPackage): { away: string; home: string } {

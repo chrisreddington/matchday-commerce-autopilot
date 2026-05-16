@@ -4,6 +4,7 @@ export type ReplayTickInput = {
   compressionRate: number;
   events: readonly LiveMatchEvent[];
   nowMs: number;
+  onFutureReplayAnchor?: (details: { nowMs: number; replayStartedAtMs: number }) => void;
   replayMode?: "clamp" | "loop";
   replayStartedAtMs: number;
 };
@@ -17,6 +18,7 @@ export function deriveReplayTick({
   compressionRate,
   events,
   nowMs,
+  onFutureReplayAnchor,
   replayMode = "clamp",
   replayStartedAtMs,
 }: ReplayTickInput): ReplayTick {
@@ -29,6 +31,12 @@ export function deriveReplayTick({
   }
 
   const finalMatchSeconds = toMatchSeconds(events[events.length - 1]);
+  const rawElapsedRealSeconds = (nowMs - replayStartedAtMs) / 1000;
+
+  if (replayMode === "clamp" && rawElapsedRealSeconds < 0) {
+    onFutureReplayAnchor?.({ nowMs, replayStartedAtMs });
+  }
+
   const elapsedRealSeconds =
     replayMode === "loop"
       ? getLoopedElapsedRealSeconds({
@@ -37,7 +45,7 @@ export function deriveReplayTick({
           nowMs,
           replayStartedAtMs,
         })
-      : Math.max(0, (nowMs - replayStartedAtMs) / 1000);
+      : Math.max(0, rawElapsedRealSeconds);
   const matchSeconds = Math.min(Math.floor(elapsedRealSeconds * compressionRate), finalMatchSeconds);
   const eventIndex = Math.max(
     0,

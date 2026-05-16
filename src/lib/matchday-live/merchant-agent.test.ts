@@ -15,6 +15,7 @@ describe("merchant live agent fallback", () => {
     const proposalText = proposals
       .flatMap((proposal) => [
         proposal.audienceSegment,
+        proposal.previewText,
         proposal.rationale,
         proposal.title,
         proposal.trigger,
@@ -37,6 +38,8 @@ describe("merchant live agent fallback", () => {
     expect(proposals[0]).not.toHaveProperty("minimumBasketValuePounds");
     expect(proposals[0].durationMinutes).toBeGreaterThan(0);
     expect(proposals[0].discountPercent).toBeGreaterThan(0);
+    expect(proposals[0].previewText).toContain(liveMatch.fixture.homeTeamName);
+    expect(proposals[0].previewText).toMatch(/goal|momentum|pressure|supporters/i);
     expect(proposals[0].rationale).toContain(liveMatch.fixture.homeTeamName);
     expect(proposalText).not.toMatch(/\bhome\b|\baway\b/i);
   });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FanLiveTurn, MerchantLiveTurn } from "./codex-live-agents";
-import { orchestrateLiveAgents } from "./agent-orchestrator";
+import { orchestrateFanLiveAgent, orchestrateLiveAgents } from "./agent-orchestrator";
 import { loadLiveMatchPackage } from "./loader";
 import { reduceLiveMatchToIndex } from "./reducer";
 
@@ -63,6 +63,7 @@ describe("live agent orchestrator", () => {
           durationMinutes: 10,
           featuredProduct: "England Home Shirt",
           minimumBasketValueMinor: 7500,
+          previewText: "England supporters get 15% off after the pressure spike.",
           rationale: "Pressure spike.",
           status: "proposed",
           title: "Pressure bundle",
@@ -104,6 +105,57 @@ describe("live agent orchestrator", () => {
     );
   });
 
+  it("uses a shared live-turn batch for default fan and merchant orchestration", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 50);
+    const runLiveTurns = async () => ({
+      fan: {
+        status: "fulfilled" as const,
+        value: {
+          predictedScore: "England 1-0 Croatia",
+          probabilities: { awayWin: 20, draw: 30, homeWin: 50 },
+          rationale: "England pressure is rising.",
+          tournamentImpact: ["England can lead Group L."],
+        },
+      },
+      merchant: {
+        status: "fulfilled" as const,
+        value: {
+          proposals: [
+            {
+              audienceSegment: "England favourite-team segment",
+              autoPublish: false as const,
+              discountPercent: 15,
+              durationMinutes: 10,
+              featuredProduct: "England Home Shirt",
+              minimumBasketValueMinor: 7500,
+              previewText: "England supporters get 15% off after the pressure spike.",
+              rationale: "Pressure spike.",
+              status: "proposed" as const,
+              title: "Pressure bundle",
+              trigger: "Shot",
+            },
+          ],
+        },
+      },
+    });
+
+    const result = await orchestrateLiveAgents({
+      liveMatch,
+      products: ["England Home Shirt"],
+      runLiveTurns,
+      state,
+    });
+
+    expect(result.fan.source).toBe("codex");
+    expect(result.merchant.source).toBe("codex");
+    expect(result.merchant.proposals[0]).toMatchObject({
+      autoPublish: false,
+      title: "Pressure bundle",
+    });
+  });
+
   it("falls back deterministically when Codex turns fail", async () => {
     const liveMatch = await loadLiveMatchPackage("400021507");
     if (!liveMatch) throw new Error("missing live match");
@@ -131,8 +183,16 @@ describe("live agent orchestrator", () => {
     });
     expect(result.transparency).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ source: "fan-agent", status: "fallback" }),
-        expect.objectContaining({ source: "merchant-agent", status: "fallback" }),
+        expect.objectContaining({
+          message: "Fan insight refreshed for England v Croatia.",
+          source: "fan-agent",
+          status: "fallback",
+        }),
+        expect.objectContaining({
+          message: "Merchant proposals refreshed for England v Croatia.",
+          source: "merchant-agent",
+          status: "fallback",
+        }),
       ]),
     );
   });
@@ -162,6 +222,7 @@ describe("live agent orchestrator", () => {
               durationMinutes: 10,
               featuredProduct: "England Home Shirt",
               minimumBasketValueMinor: 7500,
+              previewText: "England supporters get 15% off after the pressure spike.",
               rationale: "Pressure spike.",
               status: "proposed",
               title: "Pressure bundle",
@@ -201,6 +262,7 @@ describe("live agent orchestrator", () => {
             durationMinutes: 10,
             featuredProduct: "England Home Shirt",
             minimumBasketValueMinor: 7500,
+            previewText: "England supporters get 15% off after the pressure spike.",
             rationale: "Pressure spike.",
             status: "proposed",
             title: "Pressure bundle",
@@ -219,6 +281,30 @@ describe("live agent orchestrator", () => {
         expect.objectContaining({ source: "merchant-agent", status: "success" }),
       ]),
     );
+  });
+
+  it("polishes early Codex fan rationale when the match has no chance volume yet", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 0);
+
+    const result = await orchestrateFanLiveAgent({
+      liveMatch,
+      runFanTurn: async () => ({
+        predictedScore: "England 0-0 Croatia",
+        probabilities: { awayWin: 24, draw: 52, homeWin: 24 },
+        rationale:
+          "At 0:00, England v Croatia is still goalless with no shots and 0.00 xG for either side.",
+        tournamentImpact: ["A win here would give England an early grip on Group L."],
+      }),
+      state,
+    });
+
+    const rationale = result.fan.insight.rationaleTokens.join(" ");
+
+    expect(result.fan.source).toBe("codex");
+    expect(rationale).toContain("first clear opening");
+    expect(rationale).not.toMatch(/no shots|0\.00 xG|0 shots|0 on target/i);
   });
 
   it("falls back only merchant proposals when fulfilled merchant output is unusable", async () => {
@@ -278,6 +364,7 @@ describe("live agent orchestrator", () => {
             durationMinutes: 10,
             featuredProduct: "England Home Shirt",
             minimumBasketValueMinor: 7500,
+            previewText: "England supporters get 15% off after the pressure spike.",
             rationale: "Pressure spike.",
             status: "proposed",
             title: "Pressure bundle",
@@ -305,6 +392,7 @@ describe("live agent orchestrator", () => {
             durationMinutes: 10,
             featuredProduct: "England Home Shirt",
             minimumBasketValueMinor: 7500,
+            previewText: "England supporters get 15% off after the pressure spike.",
             rationale: "Pressure spike.",
             status: "proposed",
             title: "Pressure bundle",
@@ -353,6 +441,7 @@ describe("live agent orchestrator", () => {
               durationMinutes: 10,
               featuredProduct: "England Home Shirt",
               minimumBasketValueMinor: 7500,
+              previewText: "England supporters get 15% off after the pressure spike.",
               rationale: "Pressure spike.",
               status: "drafted",
               title: "Pressure bundle",

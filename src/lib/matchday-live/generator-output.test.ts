@@ -98,6 +98,21 @@ describe("generated match event streams", () => {
       });
     }
   });
+
+  it("keeps broadcast-facing static context free of implementation/demo disclaimers", async () => {
+    for (const coverage of getLiveCoverageSummaries()) {
+      const mod = await packages[coverage.matchId as keyof typeof packages]();
+      const liveMatch = validateLiveMatchPackage(mod.default);
+      const visibleContext = [
+        liveMatch.context.lastHeadToHead,
+        ...liveMatch.context.tournamentImpact,
+      ].join(" ");
+
+      expect(visibleContext).not.toMatch(
+        /synthetic|demo context|modelled from|local .*fixture|[a-f0-9]{8}:/i,
+      );
+    }
+  });
 });
 
 function replaySecondFor(event: { minute: number; period: number; second: number }) {

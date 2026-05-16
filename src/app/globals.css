@@ -661,6 +661,53 @@ select {
   white-space: nowrap;
 }
 
+.matchday-live-agent-pills {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.matchday-live-agent-source {
+  align-items: center;
+  background: rgba(255, 248, 234, 0.055);
+  border: 1px solid rgba(255, 248, 234, 0.14);
+  border-radius: 999px;
+  color: rgba(255, 248, 234, 0.82);
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  font-weight: 800;
+  gap: 0.28rem 0.45rem;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.68rem;
+  text-transform: none;
+}
+
+.matchday-live-agent-source small {
+  color: rgba(255, 248, 234, 0.58);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.matchday-live-agent-source[data-status="codex"] {
+  border-color: rgba(155, 231, 181, 0.54);
+  color: #9be7b5;
+}
+
+.matchday-live-agent-source[data-status="fallback"] {
+  border-color: rgba(255, 207, 64, 0.38);
+  color: var(--stadium-gold);
+}
+
+.matchday-live-agent-source[data-status="running"] {
+  border-color: rgba(255, 248, 234, 0.28);
+  color: rgba(255, 248, 234, 0.9);
+}
+
 .matchday-live-pitch {
   aspect-ratio: 3 / 2;
   display: block;
@@ -785,9 +832,12 @@ select {
   border-top: 1px solid rgba(255, 248, 234, 0.12);
   display: grid;
   gap: 0.6rem;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  max-height: 18rem;
   margin-top: 1rem;
+  overflow-y: auto;
   padding-top: 1rem;
+  padding-right: 0.35rem;
+  scrollbar-color: rgba(255, 248, 234, 0.34) transparent;
 }
 
 .matchday-live-timeline__item {
@@ -804,7 +854,7 @@ select {
 .matchday-live-timeline__item span,
 .matchday-live-proposal span,
 .matchday-live-stat span,
-.matchday-live-prediction__score span {
+.matchday-live-prediction__context span {
   color: rgba(255, 248, 234, 0.62);
   display: block;
   font-size: 0.7rem;
@@ -824,6 +874,14 @@ select {
   color: rgba(255, 248, 234, 0.76);
   font-size: 0.8rem;
   margin-top: 0.15rem;
+}
+
+.matchday-live-timeline__item[data-kind="full-time"] {
+  border-left-color: var(--stadium-gold);
+  background: rgba(255, 207, 64, 0.1);
+  border-radius: 10px;
+  padding-block: 0.55rem;
+  padding-right: 0.65rem;
 }
 
 .matchday-live-stat-grid {
@@ -853,24 +911,57 @@ select {
   margin-top: 0.45rem;
 }
 
+.matchday-live-help {
+  align-items: center;
+  background: rgba(255, 248, 234, 0.1);
+  border: 1px solid rgba(255, 248, 234, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 248, 234, 0.82);
+  display: inline-flex;
+  font-size: 0.65rem;
+  font-weight: 950;
+  height: 1rem;
+  justify-content: center;
+  margin-left: 0.35rem;
+  padding: 0;
+  text-transform: none;
+  vertical-align: text-top;
+  width: 1rem;
+}
+
+.matchday-live-help:focus-visible {
+  outline: 2px solid var(--stadium-gold);
+  outline-offset: 2px;
+}
+
 .matchday-live-prediction {
   border-top: 1px solid rgba(255, 248, 234, 0.12);
   margin-top: 1rem;
   padding-top: 1rem;
 }
 
-.matchday-live-prediction__score {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
+.matchday-live-prediction-current {
+  background: rgba(255, 248, 234, 0.045);
+  border: 1px solid rgba(255, 248, 234, 0.1);
+  border-radius: 12px;
+  padding: 0.9rem;
 }
 
-.matchday-live-prediction__score strong {
+.matchday-live-prediction__context {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 248, 234, 0.1);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+}
+
+.matchday-live-prediction__context strong {
   animation: matchday-live-soft-enter 0.72s ease both;
-  color: var(--matchday-highlight, var(--stadium-gold));
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 950;
-  line-height: 0.9;
+  color: rgba(255, 248, 234, 0.86);
+  font-size: 0.86rem;
+  font-weight: 900;
+  line-height: 1.2;
   transition:
     color 0.8s ease,
     opacity 0.8s ease,
@@ -916,18 +1007,15 @@ select {
 
 .matchday-live-token-stream {
   color: rgba(255, 248, 234, 0.82);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  line-height: 1.65;
+  display: block;
+  font-size: 1rem;
+  line-height: 1.58;
   margin-top: 1rem;
 }
 
 .matchday-live-token-stream span {
   animation: matchday-live-token 0.72s ease both;
-  background: rgba(255, 248, 234, 0.08);
-  border-radius: 999px;
-  padding: 0.1rem 0.45rem;
+  display: inline;
 }
 
 .matchday-live-impact {
@@ -937,6 +1025,56 @@ select {
   list-style: disc;
   margin-top: 1rem;
   padding-left: 1rem;
+}
+
+.matchday-live-prediction-log {
+  border-top: 1px solid rgba(255, 248, 234, 0.12);
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  padding-top: 1rem;
+  scrollbar-color: rgba(255, 248, 234, 0.34) transparent;
+}
+
+.matchday-live-prediction-log__entry {
+  background: rgba(255, 248, 234, 0.06);
+  border: 1px solid rgba(255, 248, 234, 0.1);
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+.matchday-live-prediction-log__entry[data-latest="true"] {
+  border-color: rgba(155, 231, 181, 0.35);
+}
+
+.matchday-live-prediction-log__header {
+  align-items: baseline;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.matchday-live-prediction-log__header span,
+.matchday-live-prediction-log__entry > p:first-of-type {
+  color: rgba(255, 248, 234, 0.62);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.matchday-live-prediction-log__header strong {
+  color: rgba(255, 248, 234, 0.82);
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.matchday-live-prediction-log__entry .matchday-live-token-stream {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin-top: 0.45rem;
 }
 
 .matchday-live-proposals {
@@ -957,6 +1095,20 @@ select {
   font-size: 0.86rem;
   line-height: 1.55;
   margin-top: 0.35rem;
+}
+
+.matchday-live-proposal-preview {
+  background: rgba(255, 207, 64, 0.08);
+  border: 1px solid rgba(255, 207, 64, 0.18);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.matchday-live-proposal-preview p {
+  color: rgba(255, 248, 234, 0.88);
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-top: 0.3rem;
 }
 
 .matchday-live-proposal dl {

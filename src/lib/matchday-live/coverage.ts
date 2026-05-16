@@ -9,33 +9,33 @@ export type LiveCoverageSummary = {
   match: TournamentMatch;
   matchId: string;
   primaryTeamCode: TeamCode;
-  replayStartedAt: string;
+  kickoffAt: string;
 };
 
 const liveCoverageConfig = [
   {
     headline: true,
+    kickoffAt: "2026-06-17T20:00:00Z",
     matchId: "400021507",
     primaryTeamCode: "ENG",
-    replayStartedAt: "2026-06-17T20:00:00Z",
   },
   {
     headline: false,
+    kickoffAt: "2026-06-13T01:00:00Z",
     matchId: "400021458",
     primaryTeamCode: "USA",
-    replayStartedAt: "2026-06-13T01:00:00Z",
   },
   {
     headline: false,
+    kickoffAt: "2026-06-13T22:00:00Z",
     matchId: "400021456",
     primaryTeamCode: "BRA",
-    replayStartedAt: "2026-06-13T22:00:00Z",
   },
   {
     headline: false,
+    kickoffAt: "2026-06-14T17:00:00Z",
     matchId: "400021464",
     primaryTeamCode: "GER",
-    replayStartedAt: "2026-06-14T17:00:00Z",
   },
 ] as const;
 

@@ -9,6 +9,7 @@ export type MerchantLiveProposal = {
   featuredProduct: string;
   id: string;
   minimumBasketValueMinor: number;
+  previewText: string;
   rationale: string;
   status: "proposed" | "dismissed" | "drafted";
   targetMatchId: string;
@@ -28,6 +29,10 @@ export function produceMerchantProposals({
   const trigger = currentEvent?.shot?.outcome.name === "Goal" ? "Goal" : "Momentum swing";
   const target = getTargetTeam(liveMatch, state, trigger);
   const discountPercent = trigger === "Goal" ? 15 : 10;
+  const previewText =
+    trigger === "Goal"
+      ? `${target.name} supporters get ${discountPercent}% off match shirts after the goal changed the match.`
+      : `${target.name} supporters get ${discountPercent}% off match shirts while ${state.momentum.label.toLowerCase()} shapes the live pressure.`;
 
   return [
     {
@@ -38,6 +43,7 @@ export function produceMerchantProposals({
       featuredProduct: "Home shirt",
       id: `${liveMatch.fixture.id}-${currentEvent?.index ?? 0}-proposal-1`,
       minimumBasketValueMinor: 7500,
+      previewText,
       rationale: `${trigger} detected; prepare a short draft offer for ${target.name} supporters.`,
       status: "proposed",
       targetMatchId: liveMatch.fixture.id,

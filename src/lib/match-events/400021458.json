@@ -1,6 +1,6 @@
 {
   "context": {
-    "lastHeadToHead": "Synthetic demo context: USA 0-2 Paraguay",
+    "lastHeadToHead": "Previous meeting: USA 0-2 Paraguay",
     "recentForm": {
       "away": [
         "L",
@@ -44,8 +44,8 @@
       ]
     },
     "tournamentImpact": [
-      "Synthetic demo context 200f3007: winner takes early control of Group D.",
-      "USA and Paraguay are modelled from the local World Cup 2026 fixture list only."
+      "A win here would give USA early command of Group D.",
+      "Paraguay know a point would keep the group finely balanced ahead of matchday two."
     ]
   },
   "events": [

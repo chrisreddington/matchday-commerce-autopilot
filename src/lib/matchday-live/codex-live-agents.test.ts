@@ -7,6 +7,7 @@ import {
   parseFanLiveTurn,
   parseMerchantLiveTurn,
   runFanLiveTurn,
+  runLiveAgentTurns,
   runMerchantLiveTurn,
 } from "./codex-live-agents";
 
@@ -112,6 +113,7 @@ describe("Codex live agents", () => {
               featuredProduct: "England Home Shirt",
               id: "model-id-1",
               minimumBasketValueMinor: 7500,
+              previewText: "England supporters get 15% off after the goal.",
               rationale: "Goal spike.",
               status: "drafted",
               targetMatchId: "400021507",
@@ -130,12 +132,65 @@ describe("Codex live agents", () => {
       featuredProduct: "England Home Shirt",
       id: "model-id-1",
       minimumBasketValueMinor: 7500,
+      previewText: "England supporters get 15% off after the goal.",
       rationale: "Goal spike.",
       status: "proposed",
       targetMatchId: "400021507",
       targetTeamCode: "ENG",
       title: "Goal kit bundle",
       trigger: "Goal",
+    });
+  });
+
+  it("accepts numeric merchant fields when Codex serializes them as digit strings", () => {
+    expect(
+      parseMerchantLiveTurn(
+        JSON.stringify({
+          proposals: [
+            {
+              audienceSegment: "England favourite-team segment",
+              discountPercent: "15",
+              durationMinutes: "10",
+              featuredProduct: "England Home Shirt",
+              minimumBasketValueMinor: "7500",
+              previewText: "England supporters get 15% off after the pressure spike.",
+              rationale: "Pressure spike.",
+              title: "Pressure bundle",
+              trigger: "Pressure",
+            },
+          ],
+        }),
+      ).proposals[0],
+    ).toMatchObject({
+      discountPercent: 15,
+      durationMinutes: 10,
+      minimumBasketValueMinor: 7500,
+    });
+  });
+
+  it("parses merchant JSON when Codex wraps it in assistant text", () => {
+    const turn = parseMerchantLiveTurn(`Here is the review-only proposal:
+{
+      "proposals": [
+    {
+      "audienceSegment": "England favourite-team segment",
+      "discountPercent": 12,
+      "durationMinutes": 10,
+      "featuredProduct": "Home shirt",
+      "minimumBasketValueMinor": 7500,
+      "previewText": "England supporters get 12% off Home shirt after the pressure spike.",
+      "rationale": "England pressure is rising.",
+      "title": "Codex pressure bundle",
+      "trigger": "Momentum swing"
+    }
+  ]
+}`);
+
+    expect(turn.proposals[0]).toMatchObject({
+      autoPublish: false,
+      featuredProduct: "Home shirt",
+      status: "proposed",
+      title: "Codex pressure bundle",
     });
   });
 
@@ -197,6 +252,7 @@ describe("Codex live agents", () => {
                 durationMinutes: 10,
                 featuredProduct: "England Home Shirt",
                 minimumBasketValueMinor: 7500,
+                previewText: "England supporters get 15% off after the goal.",
                 rationale: "Goal spike.",
                 title: "Goal kit bundle",
                 trigger: "Goal",
@@ -237,6 +293,7 @@ describe("Codex live agents", () => {
 
     expect(runner).toHaveBeenCalledTimes(2);
     expect(runner.mock.calls[0][0].input).toContain("England v Croatia");
+    expect(runner.mock.calls[0][0]).not.toHaveProperty("model");
     expect(runner.mock.calls[0][0].outputSchema).toBe(fanLiveOutputSchema);
     expect(runner.mock.calls[0][0].outputSchema).toMatchObject({
       properties: {
@@ -253,16 +310,45 @@ describe("Codex live agents", () => {
       type: "object",
     });
     expect(runner.mock.calls[1][0].input).toContain("Never publish");
+    expect(runner.mock.calls[1][0]).not.toHaveProperty("model");
     expect(runner.mock.calls[1][0].outputSchema).toBe(merchantLiveOutputSchema);
     expect(runner.mock.calls[1][0].outputSchema).toMatchObject({
       properties: {
         proposals: expect.objectContaining({
           items: expect.objectContaining({
+            additionalProperties: false,
             properties: expect.objectContaining({
-              autoPublish: expect.objectContaining({ const: false }),
+              audienceSegment: expect.objectContaining({ type: "string" }),
+              autoPublish: expect.objectContaining({ enum: [false], type: "boolean" }),
+              discountPercent: expect.objectContaining({ type: "number" }),
+              durationMinutes: expect.objectContaining({ type: "number" }),
+              featuredProduct: expect.objectContaining({ type: "string" }),
+              id: expect.objectContaining({ type: "string" }),
               minimumBasketValueMinor: expect.objectContaining({ type: "number" }),
-              status: expect.objectContaining({ const: "proposed" }),
+              previewText: expect.objectContaining({ type: "string" }),
+              rationale: expect.objectContaining({ type: "string" }),
+              status: expect.objectContaining({ enum: ["proposed"], type: "string" }),
+              targetMatchId: expect.objectContaining({ type: "string" }),
+              targetTeamCode: expect.objectContaining({ type: ["string", "null"] }),
+              title: expect.objectContaining({ type: "string" }),
+              trigger: expect.objectContaining({ type: "string" }),
             }),
+            required: [
+              "audienceSegment",
+              "autoPublish",
+              "discountPercent",
+              "durationMinutes",
+              "featuredProduct",
+              "id",
+              "minimumBasketValueMinor",
+              "previewText",
+              "rationale",
+              "status",
+              "targetMatchId",
+              "targetTeamCode",
+              "title",
+              "trigger",
+            ],
           }),
         }),
       },
@@ -288,5 +374,89 @@ describe("Codex live agents", () => {
         },
       ),
     ).rejects.toThrow("Codex live turn timed out");
+  });
+
+  it("runs fan and merchant live turns through one shared app-server batch", async () => {
+    const runTurns = vi.fn(
+      async ({ turns }: { turns: readonly { input: string; outputSchema?: unknown }[] }) => {
+        expect(turns).toHaveLength(2);
+
+        return [
+          {
+            events: [],
+            text: JSON.stringify({
+              predictedScore: "England 1-0 Croatia",
+              probabilities: { awayWin: 20, draw: 30, homeWin: 50 },
+              rationale: "England have pressure.",
+              tournamentImpact: ["England move top of Group L."],
+            }),
+            threadId: "thread-live",
+            turnId: "turn-fan",
+          },
+          {
+            events: [],
+            text: JSON.stringify({
+              proposals: [
+                {
+                  audienceSegment: "England favourite-team segment",
+                  autoPublish: false,
+                  discountPercent: 12,
+                  durationMinutes: 10,
+                  featuredProduct: "Home shirt",
+                  id: "model-proposal",
+                  minimumBasketValueMinor: 7500,
+                  previewText: "England supporters get 12% off Home shirt after the pressure spike.",
+                  rationale: "England pressure is growing.",
+                  status: "proposed",
+                  targetMatchId: "400021507",
+                  targetTeamCode: "ENG",
+                  title: "Codex pressure bundle",
+                  trigger: "Momentum swing",
+                },
+              ],
+            }),
+            threadId: "thread-live",
+            turnId: "turn-merchant",
+          },
+        ];
+      },
+    );
+
+    const result = await runLiveAgentTurns(
+      {
+        fanContext: {
+          clockLabel: "22:15",
+          matchLabel: "England v Croatia",
+          recentEvents: ["22' England shot saved"],
+          scoreLabel: "England 0-0 Croatia",
+          statsLabel: "England xG 0.42, Croatia xG 0.18",
+          tournamentContext: ["Winner leads Group L."],
+        },
+        merchantContext: {
+          matchLabel: "England v Croatia",
+          products: ["Home shirt"],
+          recentEvents: ["22' England shot saved"],
+          scoreLabel: "England 0-0 Croatia",
+        },
+      },
+      { runTurns, timeoutMs: 500 },
+    );
+
+    expect(result.fan).toMatchObject({
+      status: "fulfilled",
+      value: { predictedScore: "England 1-0 Croatia" },
+    });
+    expect(result.merchant).toMatchObject({
+      status: "fulfilled",
+      value: {
+        proposals: [expect.objectContaining({ title: "Codex pressure bundle" })],
+      },
+    });
+    expect(runTurns).toHaveBeenCalledWith({
+      turns: [
+        expect.objectContaining({ outputSchema: fanLiveOutputSchema }),
+        expect.objectContaining({ outputSchema: merchantLiveOutputSchema }),
+      ],
+    });
   });
 });

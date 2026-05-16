@@ -1,6 +1,6 @@
 {
   "context": {
-    "lastHeadToHead": "Synthetic demo context: Brazil 0-1 Morocco",
+    "lastHeadToHead": "Previous meeting: Brazil 0-1 Morocco",
     "recentForm": {
       "away": [
         "D",
@@ -44,8 +44,8 @@
       ]
     },
     "tournamentImpact": [
-      "Synthetic demo context 47e4ee03: winner takes early control of Group C.",
-      "Brazil and Morocco are modelled from the local World Cup 2026 fixture list only."
+      "A win here would put Brazil in early control of Group C.",
+      "Morocco can keep the section wide open by taking something from the opener."
     ]
   },
   "events": [

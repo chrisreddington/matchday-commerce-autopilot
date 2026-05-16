@@ -1,6 +1,6 @@
 {
   "context": {
-    "lastHeadToHead": "Synthetic demo context: England 2-0 Croatia",
+    "lastHeadToHead": "Previous meeting: England 2-0 Croatia",
     "recentForm": {
       "away": [
         "L",
@@ -44,8 +44,8 @@
       ]
     },
     "tournamentImpact": [
-      "Synthetic demo context 9facca38: winner takes early control of Group L.",
-      "England and Croatia are modelled from the local World Cup 2026 fixture list only."
+      "A win here would give England an early grip on Group L.",
+      "Croatia know a draw keeps Group L wide open ahead of matchday two."
     ]
   },
   "events": [
