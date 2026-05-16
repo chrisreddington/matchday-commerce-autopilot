@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { matches } from "../src/lib/tournament-data.ts";
 
 const generatorVersion = "1";
 const coveredMatchIds = ["400021507", "400021458", "400021456", "400021464"];
-const outputDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "match-events");
+const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const outputDir = path.join(repoRoot, "src", "lib", "match-events");
+const tournamentDataPath = path.join(repoRoot, "src", "lib", "tournament-data.ts");
 
 const eventTypes = {
   ballReceipt: { id: 42, name: "Ball Receipt" },
@@ -24,6 +25,7 @@ const eventTypes = {
 
 await mkdir(outputDir, { recursive: true });
 
+const matches = await loadMatchesFromTournamentData();
 const manifest = { generatorVersion, matches: [] };
 
 for (const matchId of coveredMatchIds) {
@@ -76,10 +78,17 @@ function buildMatchPackage({ eventCount, fixtureHash, match, random, seed }) {
     reservedSlots,
     takenSlots: goalSlots,
   });
+  const forcedGoalKickIndex = chooseOpenSlot({
+    eventCount,
+    preferred: Math.floor(eventCount * 0.42),
+    reservedSlots: new Set([...reservedSlots, forcedShotIndex, forcedSubstitutionIndex]),
+    takenSlots: goalSlots,
+  });
   const events = [];
 
   for (let index = 1; index <= eventCount; index += 1) {
     const eventKind = chooseEventKind({
+      forcedGoalKickIndex,
       forcedShotIndex,
       forcedSubstitutionIndex,
       goalSlots,
@@ -158,7 +167,15 @@ function chooseOpenSlot({ eventCount, preferred, reservedSlots, takenSlots }) {
   return slot;
 }
 
-function chooseEventKind({ forcedShotIndex, forcedSubstitutionIndex, goalSlots, halfEndIndex, index, random }) {
+function chooseEventKind({
+  forcedGoalKickIndex,
+  forcedShotIndex,
+  forcedSubstitutionIndex,
+  goalSlots,
+  halfEndIndex,
+  index,
+  random,
+}) {
   if (index === 1 || index === halfEndIndex + 1) {
     return "half-start";
   }
@@ -177,6 +194,10 @@ function chooseEventKind({ forcedShotIndex, forcedSubstitutionIndex, goalSlots, 
 
   if (index === forcedSubstitutionIndex) {
     return "substitution";
+  }
+
+  if (index === forcedGoalKickIndex) {
+    return "goal-kick";
   }
 
   const roll = random();
@@ -302,7 +323,7 @@ function buildEvent({ eventKind, index, match, random, team, timing }) {
       end_location: nearbyLocation(location, random),
       outcome: random() > 0.84 ? { id: 9, name: "Incomplete" } : null,
       recipient: playerFor(team, index + 1),
-      type: eventKind === "set-piece" ? setPieceType(random) : undefined,
+      type: eventKind === "goal-kick" ? { id: 64, name: "Goal Kick" } : setPieceTypeFor(eventKind, random),
     },
     type: eventTypes.pass,
   };
@@ -319,21 +340,23 @@ function eventTiming(index, eventCount, halfEndIndex) {
 
   if (index < halfEndIndex) {
     const progress = (index - 1) / Math.max(1, halfEndIndex - 2);
+    const elapsedSeconds = Math.min(45 * 60, Math.floor(progress * 45 * 60));
 
     return {
-      minute: Math.min(45, Math.floor(progress * 45)),
+      minute: Math.floor(elapsedSeconds / 60),
       period: 1,
-      second: Math.floor((progress * 2700) % 60),
+      second: elapsedSeconds % 60,
     };
   }
 
   const secondHalfEvents = eventCount - halfEndIndex - 1;
   const progress = (index - halfEndIndex - 1) / Math.max(1, secondHalfEvents - 1);
+  const elapsedSeconds = Math.min(95 * 60, 45 * 60 + Math.floor(progress * 50 * 60));
 
   return {
-    minute: Math.min(94, 45 + Math.floor(progress * 50)),
+    minute: Math.floor(elapsedSeconds / 60),
     period: 2,
-    second: Math.floor((progress * 3000) % 60),
+    second: elapsedSeconds % 60,
   };
 }
 
@@ -394,11 +417,16 @@ function playerFor(team, index) {
   };
 }
 
-function setPieceType(random) {
+function setPieceTypeFor(eventKind, random) {
+  if (eventKind !== "set-piece") {
+    return undefined;
+  }
+
   const setPieces = [
     { id: 61, name: "Corner" },
     { id: 62, name: "Free Kick" },
     { id: 63, name: "Throw-in" },
+    { id: 64, name: "Goal Kick" },
   ];
 
   return setPieces[Math.floor(random() * setPieces.length)];
@@ -495,4 +523,55 @@ function mulberry32(seed) {
 
 async function writeJson(filePath, value) {
   await writeFile(filePath, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+async function loadMatchesFromTournamentData() {
+  const source = await readFile(tournamentDataPath, "utf8");
+  const marker = "export const matches = ";
+  const markerIndex = source.indexOf(marker);
+
+  if (markerIndex === -1) {
+    throw new Error("Unable to find matches export in tournament-data.ts");
+  }
+
+  const arrayStart = source.indexOf("[", markerIndex + marker.length);
+  const arrayEnd = findMatchingArrayEnd(source, arrayStart);
+
+  return JSON.parse(source.slice(arrayStart, arrayEnd + 1));
+}
+
+function findMatchingArrayEnd(source, arrayStart) {
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let index = arrayStart; index < source.length; index += 1) {
+    const character = source[index];
+
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (character === "\\") {
+        escaped = true;
+      } else if (character === "\"") {
+        inString = false;
+      }
+
+      continue;
+    }
+
+    if (character === "\"") {
+      inString = true;
+    } else if (character === "[") {
+      depth += 1;
+    } else if (character === "]") {
+      depth -= 1;
+
+      if (depth === 0) {
+        return index;
+      }
+    }
+  }
+
+  throw new Error("Unable to parse matches array from tournament-data.ts");
 }

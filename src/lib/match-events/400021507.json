@@ -1712,8 +1712,8 @@
           "name": "Croatia Player 10"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -2009,8 +2009,8 @@
           "name": "Croatia Player 19"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -2260,8 +2260,8 @@
           "name": "England Player 4"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -4495,8 +4495,8 @@
           "name": "Croatia Player 6"
         },
         "type": {
-          "id": 62,
-          "name": "Free Kick"
+          "id": 63,
+          "name": "Throw-in"
         }
       },
       "type": {
@@ -5682,36 +5682,50 @@
       }
     },
     {
-      "id": "67f16f52d929c2d33947ead908ff7d05dff5cfd2d9e7e3d7d3583151417fb77a",
+      "id": "595000298aa7ddb86d5d96ff259f8018bf6b350bbe736d098fe22260361e9ddf",
       "index": 180,
       "location": [
-        5,
-        69
+        11,
+        3
       ],
       "minute": 37,
       "period": 1,
       "player": {
-        "id": 243742519,
-        "name": "Croatia Player 20"
+        "id": 1147047319,
+        "name": "England Player 20"
       },
       "second": 49,
       "team": {
-        "id": 2437425,
-        "name": "Croatia"
+        "id": 11470473,
+        "name": "England"
       },
       "timestamp": "00:37:49.000",
-      "pressure": {},
+      "pass": {
+        "end_location": [
+          18,
+          5
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 1147047320,
+          "name": "England Player 21"
+        },
+        "type": {
+          "id": 64,
+          "name": "Goal Kick"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "1184211bade65ef97e941071c6fcebf03f4b97d5f2e75bc8af221bb6a2a87023",
       "index": 181,
       "location": [
-        18,
-        24
+        12,
+        52
       ],
       "minute": 38,
       "period": 1,
@@ -5735,7 +5749,7 @@
           "id": 97,
           "name": "Goal"
         },
-        "statsbomb_xg": 0.17
+        "statsbomb_xg": 0.35
       },
       "type": {
         "id": 16,
@@ -5743,11 +5757,11 @@
       }
     },
     {
-      "id": "a721198fd6983612e04450b9c4170dcedfafaf3025318a21af77499912f30268",
+      "id": "230fe37cfc51233261c905caae91bcbb46f571ff12512801107890f3c30d6147",
       "index": 182,
       "location": [
-        7,
-        77
+        1,
+        70
       ],
       "minute": 38,
       "period": 1,
@@ -5761,52 +5775,66 @@
         "name": "England"
       },
       "timestamp": "00:38:14.000",
-      "duel": {
+      "pass": {
+        "end_location": [
+          0,
+          71
+        ],
         "outcome": {
-          "id": 13,
-          "name": "Lost"
+          "id": 9,
+          "name": "Incomplete"
         },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
+        "recipient": {
+          "id": 1147047322,
+          "name": "England Player 23"
         }
       },
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "cda6dc7d8abed6e3c49c12c5c06af4fd9a8317d29956d06003a85e1afbcc74b7",
+      "id": "6d8fa9538ef60f78ef583fd90e71c989ffc0001970b4b848d8ad7ed6c8b10e0a",
       "index": 183,
       "location": [
-        69,
-        68
+        1,
+        37
       ],
       "minute": 38,
       "period": 1,
       "player": {
-        "id": 243742522,
-        "name": "Croatia Player 23"
+        "id": 1147047322,
+        "name": "England Player 23"
       },
       "second": 27,
       "team": {
-        "id": 2437425,
-        "name": "Croatia"
+        "id": 11470473,
+        "name": "England"
       },
       "timestamp": "00:38:27.000",
-      "foul_committed": {},
+      "pass": {
+        "end_location": [
+          4,
+          33
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 1147047300,
+          "name": "England Player 1"
+        }
+      },
       "type": {
-        "id": 22,
-        "name": "Foul Committed"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "7ad208b8e42052772cb8f508a7ba3f8379645f6a23cbafb6ed74b72a859e893c",
+      "id": "d249a62bde7bb2fb25c3bb201467e616473f3dc74bb4958dca39bd161a2babb6",
       "index": 184,
       "location": [
-        55,
-        53
+        85,
+        78
       ],
       "minute": 38,
       "period": 1,
@@ -5820,62 +5848,43 @@
         "name": "Croatia"
       },
       "timestamp": "00:38:39.000",
-      "duel": {
-        "outcome": {
-          "id": 13,
-          "name": "Lost"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
-        }
-      },
+      "foul_committed": {},
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "2743e8c461d4129892a189ec676c6dc69df63d3fc2b9c233fd34873bcb47ba9b",
+      "id": "2ea070266f49f2039977afaa566315f2b20794d14fc28be6ac02692bde5eb67b",
       "index": 185,
       "location": [
-        14,
-        57
+        75,
+        28
       ],
       "minute": 38,
       "period": 1,
       "player": {
-        "id": 1147047301,
-        "name": "England Player 2"
+        "id": 243742501,
+        "name": "Croatia Player 2"
       },
       "second": 52,
       "team": {
-        "id": 11470473,
-        "name": "England"
+        "id": 2437425,
+        "name": "Croatia"
       },
       "timestamp": "00:38:52.000",
-      "pass": {
-        "end_location": [
-          23,
-          57
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 1147047302,
-          "name": "England Player 3"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "69f657081ae06af23caba36710cf3f5a06835426ae7718bbc50881dbfb2e6067",
+      "id": "8db2cc96aaebe8477ea5a215125f16990c29a4d38a373c2d9c9a901519365074",
       "index": 186,
       "location": [
-        42,
-        64
+        50,
+        74
       ],
       "minute": 39,
       "period": 1,
@@ -5889,114 +5898,111 @@
         "name": "England"
       },
       "timestamp": "00:39:05.000",
-      "carry": {
-        "end_location": [
-          43,
-          63
-        ]
+      "duel": {
+        "outcome": {
+          "id": 4,
+          "name": "Won"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
+        }
       },
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 4,
+        "name": "Duel"
       }
     },
     {
-      "id": "18071b6ef73de398edc839540bdc3f1b674665713c6f21c07044b83414535767",
+      "id": "3ebcd089bfc7d5a9bae726fe02918b1ba34d1961db9c9338a0616177f33ba70e",
       "index": 187,
       "location": [
-        87,
-        49
+        35,
+        2
       ],
       "minute": 39,
       "period": 1,
       "player": {
-        "id": 1147047303,
-        "name": "England Player 4"
+        "id": 243742503,
+        "name": "Croatia Player 4"
       },
       "second": 17,
-      "team": {
-        "id": 11470473,
-        "name": "England"
-      },
-      "timestamp": "00:39:17.000",
-      "shot": {
-        "end_location": [
-          120,
-          40,
-          1.2
-        ],
-        "outcome": {
-          "id": 98,
-          "name": "Off T"
-        },
-        "statsbomb_xg": 0.09
-      },
-      "type": {
-        "id": 16,
-        "name": "Shot"
-      }
-    },
-    {
-      "id": "b644d6a3a813c59986432a09c30d906afc38c16b6a471b01a97b2489648e970d",
-      "index": 188,
-      "location": [
-        10,
-        39
-      ],
-      "minute": 39,
-      "period": 1,
-      "player": {
-        "id": 243742504,
-        "name": "Croatia Player 5"
-      },
-      "second": 30,
       "team": {
         "id": 2437425,
         "name": "Croatia"
       },
-      "timestamp": "00:39:30.000",
-      "pressure": {},
+      "timestamp": "00:39:17.000",
+      "foul_committed": {},
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "c185861f2a301f5cf84fbc392b08b1bf289e3081eb4ab9134efaea072ba339fd",
-      "index": 189,
+      "id": "aec38bee097d7a2b8dac06244da8283d199673676ee9c86c9d69e16abef889a3",
+      "index": 188,
       "location": [
-        70,
-        37
+        44,
+        6
       ],
       "minute": 39,
       "period": 1,
       "player": {
-        "id": 1147047305,
-        "name": "England Player 6"
+        "id": 1147047304,
+        "name": "England Player 5"
       },
-      "second": 43,
+      "second": 30,
       "team": {
         "id": 11470473,
         "name": "England"
       },
-      "timestamp": "00:39:43.000",
-      "substitution": {
-        "replacement": {
-          "id": 1147047313,
-          "name": "England Player 14"
+      "timestamp": "00:39:30.000",
+      "pass": {
+        "end_location": [
+          44,
+          13
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 1147047305,
+          "name": "England Player 6"
         }
       },
       "type": {
-        "id": 19,
-        "name": "Substitution"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "4381291baaa63416f653c8fb13d3acc1a89078b66e1da8f1d3cb34b483c64885",
+      "id": "08871f8064e669a9004b1334854c141a257916087a06bded84a7087f98c21a05",
+      "index": 189,
+      "location": [
+        51,
+        42
+      ],
+      "minute": 39,
+      "period": 1,
+      "player": {
+        "id": 243742505,
+        "name": "Croatia Player 6"
+      },
+      "second": 43,
+      "team": {
+        "id": 2437425,
+        "name": "Croatia"
+      },
+      "timestamp": "00:39:43.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "413014f1ee7bda1919a52cc36dc9bd4eb5bba29e82918d2725ce95e012c70c17",
       "index": 190,
       "location": [
-        63,
-        76
+        94,
+        41
       ],
       "minute": 39,
       "period": 1,
@@ -6010,15 +6016,9 @@
         "name": "England"
       },
       "timestamp": "00:39:55.000",
-      "carry": {
-        "end_location": [
-          69,
-          76
-        ]
-      },
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
@@ -9000,12 +9000,12 @@
         "id": 1147047311,
         "name": "England Player 12"
       },
-      "second": 40,
+      "second": 39,
       "team": {
         "id": 11470473,
         "name": "England"
       },
-      "timestamp": "00:61:40.000",
+      "timestamp": "00:61:39.000",
       "pass": {
         "end_location": [
           96,
@@ -10915,8 +10915,8 @@
           "name": "England Player 4"
         },
         "type": {
-          "id": 62,
-          "name": "Free Kick"
+          "id": 63,
+          "name": "Throw-in"
         }
       },
       "type": {
@@ -11259,12 +11259,12 @@
         "id": 243742513,
         "name": "Croatia Player 14"
       },
-      "second": 20,
+      "second": 19,
       "team": {
         "id": 2437425,
         "name": "Croatia"
       },
-      "timestamp": "00:78:20.000",
+      "timestamp": "00:78:19.000",
       "carry": {
         "end_location": [
           13,
@@ -11846,8 +11846,8 @@
           "name": "England Player 10"
         },
         "type": {
-          "id": 61,
-          "name": "Corner"
+          "id": 62,
+          "name": "Free Kick"
         }
       },
       "type": {
@@ -13446,7 +13446,7 @@
         86,
         41
       ],
-      "minute": 94,
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 1147047315,
@@ -13457,7 +13457,7 @@
         "id": 11470473,
         "name": "England"
       },
-      "timestamp": "00:94:00.000",
+      "timestamp": "00:95:00.000",
       "shot": {
         "end_location": [
           120,
@@ -13482,18 +13482,18 @@
         59,
         77
       ],
-      "minute": 94,
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 243742516,
         "name": "Croatia Player 17"
       },
-      "second": 14,
+      "second": 0,
       "team": {
         "id": 2437425,
         "name": "Croatia"
       },
-      "timestamp": "00:94:14.000",
+      "timestamp": "00:95:00.000",
       "pass": {
         "end_location": [
           60,

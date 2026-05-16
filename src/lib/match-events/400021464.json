@@ -1,46 +1,46 @@
 {
   "context": {
-    "lastHeadToHead": "Synthetic demo context: Germany 2-0 Curaçao",
+    "lastHeadToHead": "Synthetic demo context: Germany 3-3 Curaçao",
     "recentForm": {
       "away": [
-        "W",
-        "D",
-        "D",
-        "L",
-        "L"
-      ],
-      "home": [
         "D",
         "D",
         "D",
         "W",
         "D"
+      ],
+      "home": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "D"
       ]
     },
     "teamAverages": {
       "away": {
-        "passAccuracy": 86,
-        "possession": 57,
-        "shots": 14,
-        "tackles": 17,
-        "xg": 1.67
-      },
-      "home": {
         "passAccuracy": 89,
         "possession": 47,
         "shots": 13,
         "tackles": 16,
         "xg": 1.2
+      },
+      "home": {
+        "passAccuracy": 81,
+        "possession": 48,
+        "shots": 10,
+        "tackles": 17,
+        "xg": 1.47
       }
     },
     "topScorers": {
       "away": [
-        "Curaçao Player 8",
-        "Curaçao Player 10"
+        "Curaçao Player 10",
+        "Curaçao Player 11"
       ],
       "home": [
-        "Germany Player 8",
-        "Germany Player 12"
+        "Germany Player 9",
+        "Germany Player 10"
       ]
     },
     "tournamentImpact": [
@@ -3408,8 +3408,8 @@
           "name": "Germany Player 16"
         },
         "type": {
-          "id": 62,
-          "name": "Free Kick"
+          "id": 63,
+          "name": "Throw-in"
         }
       },
       "type": {
@@ -4067,8 +4067,8 @@
           "name": "Germany Player 13"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -5168,11 +5168,11 @@
       }
     },
     {
-      "id": "490d3177ce917c161c1bd8e684bb4368ac63e4f6ddd85780ae16a5f9811b5f54",
+      "id": "8644a956f497687f586f857f58fbabfb54c476b7a3f79b7f7840b742e8cc4936",
       "index": 162,
       "location": [
-        28,
-        73
+        120,
+        18
       ],
       "minute": 37,
       "period": 1,
@@ -5186,18 +5186,32 @@
         "name": "Germany"
       },
       "timestamp": "00:37:55.000",
-      "pressure": {},
+      "pass": {
+        "end_location": [
+          120,
+          21
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244202,
+          "name": "Germany Player 3"
+        },
+        "type": {
+          "id": 64,
+          "name": "Goal Kick"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "9bca39aa66074e2ee6617f0461cc01d6c509512ef9548bb145dc8e696f26726f",
+      "id": "45de50bdf50e712bcd3eacecde249edb550bc1067acdffc3207fac31177d9856",
       "index": 163,
       "location": [
-        2,
-        63
+        112,
+        78
       ],
       "minute": 38,
       "period": 1,
@@ -5211,18 +5225,28 @@
         "name": "Germany"
       },
       "timestamp": "00:38:10.000",
-      "pressure": {},
+      "pass": {
+        "end_location": [
+          108,
+          76
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244203,
+          "name": "Germany Player 4"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "9ef8f03fdf79826066f5b31c57502405ad55eb08195781cf16f6a9f0e94bf3f5",
+      "id": "6229a23c49bf040b79cdf5f00a1554fa38b675c8416457678ec9c074cf59af73",
       "index": 164,
       "location": [
-        39,
-        31
+        27,
+        75
       ],
       "minute": 38,
       "period": 1,
@@ -5236,23 +5260,28 @@
         "name": "Germany"
       },
       "timestamp": "00:38:24.000",
-      "substitution": {
-        "replacement": {
-          "id": 582244211,
-          "name": "Germany Player 12"
+      "pass": {
+        "end_location": [
+          25,
+          80
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244204,
+          "name": "Germany Player 5"
         }
       },
       "type": {
-        "id": 19,
-        "name": "Substitution"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "efef54485a32e88be635f28f39be07a8b3766fa5b0a28fdf5aa901e0e5b3e276",
+      "id": "fa85be1c03ac7f8f2664c758d9859d46babb926dad13274a824ede50c513272f",
       "index": 165,
       "location": [
-        71,
-        18
+        56,
+        53
       ],
       "minute": 38,
       "period": 1,
@@ -5266,52 +5295,54 @@
         "name": "Curaçao"
       },
       "timestamp": "00:38:38.000",
-      "pass": {
-        "end_location": [
-          80,
-          17
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156705,
-          "name": "Curaçao Player 6"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "41f8523c6df0c0545cddcbf16425f618af73548fa5d130271b72b97121b0bdb9",
+      "id": "ebb32825cb34c113f812d7c7e969cff04197d82b531e785b6c6a4d9140d480f0",
       "index": 166,
       "location": [
-        57,
-        37
+        21,
+        32
       ],
       "minute": 38,
       "period": 1,
       "player": {
-        "id": 582244205,
-        "name": "Germany Player 6"
+        "id": 437156705,
+        "name": "Curaçao Player 6"
       },
       "second": 52,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:38:52.000",
+      "shot": {
+        "end_location": [
+          0,
+          40,
+          1.2
+        ],
+        "outcome": {
+          "id": 98,
+          "name": "Off T"
+        },
+        "statsbomb_xg": 0.2
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 16,
+        "name": "Shot"
       }
     },
     {
-      "id": "4a61027966e4bb022b80fa761a7faec54e2f363cc66ab3308aaee978ea9d627a",
+      "id": "e9f09431caf3c083ae7a558b38d97f522778b30b48eedc541ebc18c33086778f",
       "index": 167,
       "location": [
-        16,
-        57
+        101,
+        34
       ],
       "minute": 39,
       "period": 1,
@@ -5325,18 +5356,23 @@
         "name": "Germany"
       },
       "timestamp": "00:39:06.000",
-      "pressure": {},
+      "foul_committed": {
+        "card": {
+          "id": 7,
+          "name": "Yellow Card"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "4944ca7161ec119011aed211d4b91fffe92aa670a863c412d594a92b87c8aa3b",
+      "id": "e63a965112ea92b147a7b754c5acee51477d4052a8f09af1791d8ec0e13354ad",
       "index": 168,
       "location": [
-        66,
-        25
+        75,
+        77
       ],
       "minute": 39,
       "period": 1,
@@ -5350,28 +5386,18 @@
         "name": "Curaçao"
       },
       "timestamp": "00:39:20.000",
-      "pass": {
-        "end_location": [
-          69,
-          31
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156708,
-          "name": "Curaçao Player 9"
-        }
-      },
+      "foul_committed": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "5f0a0a0a83a8a300e1f0d3b45ff5d9993a83448e71f8d2fa4ce00139fc0ebfb2",
+      "id": "5fc220a86e4798b33ce5e7edf01e907835e68b6e99c74840cedaa91532b88da4",
       "index": 169,
       "location": [
-        113,
-        70
+        12,
+        1
       ],
       "minute": 39,
       "period": 1,
@@ -5385,43 +5411,62 @@
         "name": "Curaçao"
       },
       "timestamp": "00:39:34.000",
-      "foul_committed": {},
+      "duel": {
+        "outcome": {
+          "id": 13,
+          "name": "Lost"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
+        }
+      },
       "type": {
-        "id": 22,
-        "name": "Foul Committed"
+        "id": 4,
+        "name": "Duel"
       }
     },
     {
-      "id": "a834d03475498eb61c94c45426047c35dedf24a131c5e7c16d8ef517888b7c68",
+      "id": "78eef2db61a2b7b453a4eeb18cb781d68cd3e5647fd018f6bcbb26229b0294fa",
       "index": 170,
       "location": [
-        50,
-        62
+        114,
+        5
       ],
       "minute": 39,
       "period": 1,
       "player": {
-        "id": 582244209,
-        "name": "Germany Player 10"
+        "id": 437156709,
+        "name": "Curaçao Player 10"
       },
       "second": 49,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:39:49.000",
-      "pressure": {},
+      "pass": {
+        "end_location": [
+          118,
+          0
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156710,
+          "name": "Curaçao Player 11"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "6240c34d80d9dcbb0a07d4ba56b2df8276c0cd75330fc78a51ded4d85343f1e7",
       "index": 171,
       "location": [
-        2,
-        0
+        14,
+        58
       ],
       "minute": 40,
       "period": 1,
@@ -5437,13 +5482,10 @@
       "timestamp": "00:40:03.000",
       "pass": {
         "end_location": [
-          0,
-          0
+          4,
+          51
         ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
+        "outcome": null,
         "recipient": {
           "id": 437156711,
           "name": "Curaçao Player 12"
@@ -5458,8 +5500,8 @@
       "id": "ba336bf46422b33bd9fa242620bf617be3d52a2376cf251166bda8107696b499",
       "index": 172,
       "location": [
-        9,
-        59
+        3,
+        17
       ],
       "minute": 40,
       "period": 1,
@@ -5475,8 +5517,8 @@
       "timestamp": "00:40:17.000",
       "pass": {
         "end_location": [
-          1,
-          54
+          0,
+          21
         ],
         "outcome": null,
         "recipient": {
@@ -5490,11 +5532,11 @@
       }
     },
     {
-      "id": "cede8a707aa1dec6104d323d428c0f85b13cb8cd6ef2b201a4dc168fe1a4071a",
+      "id": "b4237e5bb84f5329eda0015d94549eed2637fc48b2cfedd3b638b416fb82cf5d",
       "index": 173,
       "location": [
-        5,
-        39
+        35,
+        20
       ],
       "minute": 40,
       "period": 1,
@@ -5508,27 +5550,18 @@
         "name": "Curaçao"
       },
       "timestamp": "00:40:31.000",
-      "duel": {
-        "outcome": {
-          "id": 13,
-          "name": "Lost"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "97de521713ce8be7d7a1d354cd358cfd376a4b6dde4e29392b8f6e0838f7571d",
+      "id": "5a944bb13fdf60394d15b7d0494fd0b35d4898e7da057bea906f2dad0dde08bd",
       "index": 174,
       "location": [
-        25,
-        5
+        13,
+        15
       ],
       "minute": 40,
       "period": 1,
@@ -5542,52 +5575,58 @@
         "name": "Curaçao"
       },
       "timestamp": "00:40:45.000",
-      "pressure": {},
+      "carry": {
+        "end_location": [
+          20,
+          17
+        ]
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "17de1f8201993a1ae55c79fb7c6a2b7d2d95b83d0c14b2b660c5c386a83d26c2",
+      "id": "60e88cea8709a70b806521b9b3e4cb654cd6b56abce60ef9f65d755258330ef5",
       "index": 175,
       "location": [
-        83,
-        15
+        48,
+        54
       ],
       "minute": 40,
       "period": 1,
       "player": {
-        "id": 582244214,
-        "name": "Germany Player 15"
+        "id": 437156714,
+        "name": "Curaçao Player 15"
       },
       "second": 59,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:40:59.000",
-      "duel": {
-        "outcome": {
-          "id": 13,
-          "name": "Lost"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
+      "pass": {
+        "end_location": [
+          41,
+          51
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156715,
+          "name": "Curaçao Player 16"
         }
       },
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "65c2fb692c536dc9e9db969b558ada6058a57cf3f81eea799e21b2e123bce0ed",
       "index": 176,
       "location": [
-        39,
-        9
+        42,
+        78
       ],
       "minute": 41,
       "period": 1,
@@ -5603,8 +5642,8 @@
       "timestamp": "00:41:13.000",
       "pass": {
         "end_location": [
-          33,
-          15
+          34,
+          80
         ],
         "outcome": null,
         "recipient": {
@@ -5618,46 +5657,36 @@
       }
     },
     {
-      "id": "fd3a65cd84021b72d87138778423a36ddf96f2b3ff7f31317e099509e666e3aa",
+      "id": "04bc7238de9dd1acbae5b35a7e8455a702151782d5f52c7870975b822da173f8",
       "index": 177,
       "location": [
-        48,
-        54
+        90,
+        31
       ],
       "minute": 41,
       "period": 1,
       "player": {
-        "id": 437156716,
-        "name": "Curaçao Player 17"
+        "id": 582244216,
+        "name": "Germany Player 17"
       },
       "second": 27,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:41:27.000",
-      "pass": {
-        "end_location": [
-          41,
-          51
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156717,
-          "name": "Curaçao Player 18"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "395ceab4cdc481825ccab025b646b0fb475eea489291ae130b6eebbb4f1ca448",
+      "id": "ee6995d972782e85a2365f3de4cd6559db4e574010e224b9d7f57fda6396c8ef",
       "index": 178,
       "location": [
-        42,
-        78
+        81,
+        57
       ],
       "minute": 41,
       "period": 1,
@@ -5671,66 +5700,6 @@
         "name": "Germany"
       },
       "timestamp": "00:41:42.000",
-      "pass": {
-        "end_location": [
-          34,
-          80
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244218,
-          "name": "Germany Player 19"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "fb9fb7a4effdf5f326d6d04d84e0d0ca2ec01a9681791a643e65eb9f357983fd",
-      "index": 179,
-      "location": [
-        90,
-        31
-      ],
-      "minute": 41,
-      "period": 1,
-      "player": {
-        "id": 582244218,
-        "name": "Germany Player 19"
-      },
-      "second": 56,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:41:56.000",
-      "pressure": {},
-      "type": {
-        "id": 17,
-        "name": "Pressure"
-      }
-    },
-    {
-      "id": "7993cb3847d2777e23a925023f4966977d114f164262d68fdb2334eb97b433a8",
-      "index": 180,
-      "location": [
-        81,
-        57
-      ],
-      "minute": 42,
-      "period": 1,
-      "player": {
-        "id": 582244219,
-        "name": "Germany Player 20"
-      },
-      "second": 10,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:42:10.000",
       "carry": {
         "end_location": [
           76,
@@ -5743,24 +5712,24 @@
       }
     },
     {
-      "id": "1f9c55b3d28b6d60509b28e834fe687798743b93eb4b5572ada8fcb41d38c282",
-      "index": 181,
+      "id": "a4f132833c9aa6f12226b0b8ae4dff9b3fc61dcf98bea768fe91b83e72bbe80b",
+      "index": 179,
       "location": [
         101,
         34
       ],
-      "minute": 42,
+      "minute": 41,
       "period": 1,
       "player": {
-        "id": 437156720,
-        "name": "Curaçao Player 21"
+        "id": 437156718,
+        "name": "Curaçao Player 19"
       },
-      "second": 24,
+      "second": 56,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:42:24.000",
+      "timestamp": "00:41:56.000",
       "pass": {
         "end_location": [
           103,
@@ -5768,8 +5737,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156721,
-          "name": "Curaçao Player 22"
+          "id": 437156719,
+          "name": "Curaçao Player 20"
         }
       },
       "type": {
@@ -5778,8 +5747,8 @@
       }
     },
     {
-      "id": "352b183523d46dfb4696600353de1122f3d15cf67e303c3c47487c0fceff91fb",
-      "index": 182,
+      "id": "9a87a3cc945971598ffa20c52d4ca99fe1c26fdfc31e69a5ee967b43153aceab",
+      "index": 180,
       "location": [
         65,
         76
@@ -5787,15 +5756,15 @@
       "minute": 42,
       "period": 1,
       "player": {
-        "id": 437156721,
-        "name": "Curaçao Player 22"
+        "id": 437156719,
+        "name": "Curaçao Player 20"
       },
-      "second": 38,
+      "second": 10,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:42:38.000",
+      "timestamp": "00:42:10.000",
       "pressure": {},
       "type": {
         "id": 17,
@@ -5803,8 +5772,8 @@
       }
     },
     {
-      "id": "c64b8a835225fa86ad1fb3c48027dcec5053e84d5b1c6d48bc7cc7ce564c8b9d",
-      "index": 183,
+      "id": "1f9c55b3d28b6d60509b28e834fe687798743b93eb4b5572ada8fcb41d38c282",
+      "index": 181,
       "location": [
         28,
         70
@@ -5812,15 +5781,15 @@
       "minute": 42,
       "period": 1,
       "player": {
-        "id": 582244222,
-        "name": "Germany Player 23"
+        "id": 582244220,
+        "name": "Germany Player 21"
       },
-      "second": 52,
+      "second": 24,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:42:52.000",
+      "timestamp": "00:42:24.000",
       "pass": {
         "end_location": [
           25,
@@ -5831,8 +5800,8 @@
           "name": "Incomplete"
         },
         "recipient": {
-          "id": 582244200,
-          "name": "Germany Player 1"
+          "id": 582244221,
+          "name": "Germany Player 22"
         }
       },
       "type": {
@@ -5841,24 +5810,24 @@
       }
     },
     {
-      "id": "f637749fa42f4b1f36b190f21e622c0dde3b96ade5697e2db24f42f43c94790b",
-      "index": 184,
+      "id": "3b2f9218db5f17006d60708e0cfa9c356cd5df5d60a730931f103cc56a811af7",
+      "index": 182,
       "location": [
         108,
         31
       ],
-      "minute": 43,
+      "minute": 42,
       "period": 1,
       "player": {
-        "id": 582244200,
-        "name": "Germany Player 1"
+        "id": 582244221,
+        "name": "Germany Player 22"
       },
-      "second": 6,
+      "second": 38,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:43:06.000",
+      "timestamp": "00:42:38.000",
       "shot": {
         "end_location": [
           120,
@@ -5877,11 +5846,70 @@
       }
     },
     {
-      "id": "bde5d1db320a8425dec874573f277512fc3af864868344ac32cd6d33474e6e52",
-      "index": 185,
+      "id": "50577f5b1775d017f8ea061abe61daefbe76f6aa9be2bbd494e19e9515460ebc",
+      "index": 183,
       "location": [
         83,
         33
+      ],
+      "minute": 42,
+      "period": 1,
+      "player": {
+        "id": 582244222,
+        "name": "Germany Player 23"
+      },
+      "second": 52,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:42:52.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "5a856de2b84666c7d8f38761f8bbb7b55af4f5e582a6e577477fd4b9d1146473",
+      "index": 184,
+      "location": [
+        39,
+        79
+      ],
+      "minute": 43,
+      "period": 1,
+      "player": {
+        "id": 582244200,
+        "name": "Germany Player 1"
+      },
+      "second": 6,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:43:06.000",
+      "pass": {
+        "end_location": [
+          33,
+          79
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244201,
+          "name": "Germany Player 2"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "76a30da2cd66288fa4a16808e0f682732828be5ee0d87d63084b5867555b8e86",
+      "index": 185,
+      "location": [
+        62,
+        74
       ],
       "minute": 43,
       "period": 1,
@@ -5895,17 +5923,23 @@
         "name": "Germany"
       },
       "timestamp": "00:43:21.000",
+      "substitution": {
+        "replacement": {
+          "id": 582244209,
+          "name": "Germany Player 10"
+        }
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 19,
+        "name": "Substitution"
       }
     },
     {
       "id": "69617e4447ff03be7b14d9d3edfc2c7ed241ca7a75fbf7a8e0c3d3f5760b934e",
       "index": 186,
       "location": [
-        39,
-        79
+        91,
+        73
       ],
       "minute": 43,
       "period": 1,
@@ -5921,8 +5955,8 @@
       "timestamp": "00:43:35.000",
       "pass": {
         "end_location": [
-          33,
-          79
+          90,
+          75
         ],
         "outcome": null,
         "recipient": {
@@ -5936,41 +5970,41 @@
       }
     },
     {
-      "id": "b5c06eed69312946684bcd35c12d500c9b399a81e4fc3c51382a59c33c009ae1",
+      "id": "0e558582e967591b370724a66d5e07447aaad60000dce15bc4d1af4cbd0876a7",
       "index": 187,
       "location": [
-        62,
-        74
+        22,
+        20
       ],
       "minute": 43,
       "period": 1,
       "player": {
-        "id": 582244203,
-        "name": "Germany Player 4"
+        "id": 437156703,
+        "name": "Curaçao Player 4"
       },
       "second": 49,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:43:49.000",
-      "substitution": {
-        "replacement": {
-          "id": 582244211,
-          "name": "Germany Player 12"
-        }
+      "carry": {
+        "end_location": [
+          15,
+          25
+        ]
       },
       "type": {
-        "id": 19,
-        "name": "Substitution"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "aab3a18c5dc5ad9a7ec0313437843dd2919cdc54b5db9e4a0477dc692be4013d",
+      "id": "75593f962e5cd590347545f34e7f2a44234f6ce0b0fa84676ae98e22e659624a",
       "index": 188,
       "location": [
-        91,
-        73
+        65,
+        43
       ],
       "minute": 44,
       "period": 1,
@@ -5984,71 +6018,6 @@
         "name": "Germany"
       },
       "timestamp": "00:44:03.000",
-      "pass": {
-        "end_location": [
-          90,
-          75
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244205,
-          "name": "Germany Player 6"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "fc69fbccf5a62855ae7d53ab9d494a78ebf62c496daebd603241fdfe8715ff2d",
-      "index": 189,
-      "location": [
-        22,
-        20
-      ],
-      "minute": 44,
-      "period": 1,
-      "player": {
-        "id": 437156705,
-        "name": "Curaçao Player 6"
-      },
-      "second": 17,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:44:17.000",
-      "carry": {
-        "end_location": [
-          15,
-          25
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "ddb34cd10466bb964de8eadc70f82af07de3bbadb4d45527800c673acc1fd19e",
-      "index": 190,
-      "location": [
-        65,
-        43
-      ],
-      "minute": 44,
-      "period": 1,
-      "player": {
-        "id": 582244206,
-        "name": "Germany Player 7"
-      },
-      "second": 31,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:44:31.000",
       "carry": {
         "end_location": [
           74,
@@ -6061,8 +6030,8 @@
       }
     },
     {
-      "id": "ef81c050a9001dc5f8ab58cc3c3af15146b56fce3d9b91aa85cd5674334e859e",
-      "index": 191,
+      "id": "fc69fbccf5a62855ae7d53ab9d494a78ebf62c496daebd603241fdfe8715ff2d",
+      "index": 189,
       "location": [
         46,
         36
@@ -6070,15 +6039,15 @@
       "minute": 44,
       "period": 1,
       "player": {
-        "id": 582244207,
-        "name": "Germany Player 8"
+        "id": 582244205,
+        "name": "Germany Player 6"
       },
-      "second": 45,
+      "second": 17,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:44:45.000",
+      "timestamp": "00:44:17.000",
       "carry": {
         "end_location": [
           54,
@@ -6091,11 +6060,77 @@
       }
     },
     {
-      "id": "17224222f141694104113600a21489cd41ebae9f7e0a31700271a332b1d28bd6",
-      "index": 192,
+      "id": "23905cd8a5f862263a6ff628a4d2c47f53fd271169097c2720a7f11500bdb508",
+      "index": 190,
       "location": [
         76,
         77
+      ],
+      "minute": 44,
+      "period": 1,
+      "player": {
+        "id": 437156706,
+        "name": "Curaçao Player 7"
+      },
+      "second": 31,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:44:31.000",
+      "pass": {
+        "end_location": [
+          74,
+          77
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 437156707,
+          "name": "Curaçao Player 8"
+        },
+        "type": {
+          "id": 64,
+          "name": "Goal Kick"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "1aec773fc7520acbc4d39d81624ae3667193363353822cba9442468a9eaa324d",
+      "index": 191,
+      "location": [
+        90,
+        50
+      ],
+      "minute": 44,
+      "period": 1,
+      "player": {
+        "id": 437156707,
+        "name": "Curaçao Player 8"
+      },
+      "second": 45,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:44:45.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "38d45126c2a0b6c463b79e81d7c29276d374ecd28e24e296768847122d76ae7a",
+      "index": 192,
+      "location": [
+        27,
+        75
       ],
       "minute": 45,
       "period": 1,
@@ -6109,27 +6144,15 @@
         "name": "Curaçao"
       },
       "timestamp": "00:45:00.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          74,
-          77
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 437156709,
-          "name": "Curaçao Player 10"
-        },
-        "type": {
-          "id": 63,
-          "name": "Throw-in"
-        }
+          35,
+          75
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
@@ -6165,45 +6188,41 @@
       }
     },
     {
-      "id": "15a04fb7de30ad01423008e253b77d04c6230668e3ea40ca0b11b07005ca5993",
+      "id": "7301682e4d8e53103f888cdf567adb87b9df9a4a8e312ea12d71c518494aa516",
       "index": 195,
       "location": [
-        62,
-        4
+        60,
+        69
       ],
       "minute": 45,
       "period": 2,
       "player": {
-        "id": 582244211,
-        "name": "Germany Player 12"
+        "id": 437156711,
+        "name": "Curaçao Player 12"
       },
       "second": 15,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:45:15.000",
-      "duel": {
-        "outcome": {
-          "id": 13,
-          "name": "Lost"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
-        }
+      "carry": {
+        "end_location": [
+          64,
+          66
+        ]
       },
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "bad58361e37964d16726588c2665b1facda99736a43bddb9b037083208d70a39",
+      "id": "9360107616c64d8a4623f176bf6133c922780eb59a271cdca2a2860b83c93c27",
       "index": 196,
       "location": [
-        58,
-        39
+        53,
+        51
       ],
       "minute": 45,
       "period": 2,
@@ -6217,45 +6236,50 @@
         "name": "Germany"
       },
       "timestamp": "00:45:31.000",
-      "substitution": {
-        "replacement": {
-          "id": 582244220,
-          "name": "Germany Player 21"
+      "pass": {
+        "end_location": [
+          48,
+          52
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244213,
+          "name": "Germany Player 14"
         }
       },
       "type": {
-        "id": 19,
-        "name": "Substitution"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "b277d3562871302216b033e70822317958e19276370b04fcd071e3262bfa845f",
       "index": 197,
       "location": [
-        33,
-        40
+        98,
+        26
       ],
       "minute": 45,
       "period": 2,
       "player": {
-        "id": 437156713,
-        "name": "Curaçao Player 14"
+        "id": 582244213,
+        "name": "Germany Player 14"
       },
       "second": 47,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:45:47.000",
       "pass": {
         "end_location": [
-          40,
-          43
+          92,
+          27
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156714,
-          "name": "Curaçao Player 15"
+          "id": 582244214,
+          "name": "Germany Player 15"
         }
       },
       "type": {
@@ -6267,8 +6291,8 @@
       "id": "bd062d426306b06b2c4d6961844f4ab3ed43967482544000d126d3a0cc3e3e8a",
       "index": 198,
       "location": [
-        53,
-        51
+        32,
+        40
       ],
       "minute": 46,
       "period": 2,
@@ -6284,10 +6308,13 @@
       "timestamp": "00:46:02.000",
       "pass": {
         "end_location": [
-          48,
-          52
+          34,
+          45
         ],
-        "outcome": null,
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
         "recipient": {
           "id": 582244215,
           "name": "Germany Player 16"
@@ -6299,81 +6326,8 @@
       }
     },
     {
-      "id": "cfdce0ce138abf98057ab93d0ae72eefa20a7d2b1cca4f1438802921dba01735",
+      "id": "bda1b15195b774d23a024360e25f976acdbb88cbb44eb36fd48aab991c1aec2a",
       "index": 199,
-      "location": [
-        98,
-        26
-      ],
-      "minute": 46,
-      "period": 2,
-      "player": {
-        "id": 582244215,
-        "name": "Germany Player 16"
-      },
-      "second": 18,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:46:18.000",
-      "pass": {
-        "end_location": [
-          92,
-          27
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244216,
-          "name": "Germany Player 17"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "1af927647fd19810043ef0983044bcde4f93140c74c57ba43d208674acabc5a7",
-      "index": 200,
-      "location": [
-        32,
-        40
-      ],
-      "minute": 46,
-      "period": 2,
-      "player": {
-        "id": 582244216,
-        "name": "Germany Player 17"
-      },
-      "second": 34,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:46:34.000",
-      "pass": {
-        "end_location": [
-          34,
-          45
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 582244217,
-          "name": "Germany Player 18"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "3277756638f6c0f92c93ea7870d8ea6d67df57ec8530680d66510096359464a5",
-      "index": 201,
       "location": [
         31,
         25
@@ -6381,15 +6335,15 @@
       "minute": 46,
       "period": 2,
       "player": {
-        "id": 437156717,
-        "name": "Curaçao Player 18"
+        "id": 437156715,
+        "name": "Curaçao Player 16"
       },
-      "second": 49,
+      "second": 18,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:46:49.000",
+      "timestamp": "00:46:18.000",
       "shot": {
         "end_location": [
           0,
@@ -6408,24 +6362,24 @@
       }
     },
     {
-      "id": "66da1c9f716ea6db458fe549359cccdc22e4741834695028d1e32235a26d1c1d",
-      "index": 202,
+      "id": "4970bb2025d7ede3b31e6a1e17dd56860b83ed900fd867f16e7a5828b21ca1d9",
+      "index": 200,
       "location": [
         99,
         63
       ],
-      "minute": 47,
+      "minute": 46,
       "period": 2,
       "player": {
-        "id": 437156718,
-        "name": "Curaçao Player 19"
+        "id": 437156716,
+        "name": "Curaçao Player 17"
       },
-      "second": 5,
+      "second": 34,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:47:05.000",
+      "timestamp": "00:46:34.000",
       "carry": {
         "end_location": [
           103,
@@ -6438,24 +6392,24 @@
       }
     },
     {
-      "id": "718364ce226b9c87a01863a68d522e25921672493339d6dd40d54573f3a4192c",
-      "index": 203,
+      "id": "7a9b4a1c3815b04c2c26246a2dd169906f1d054b61c5071fa13c9d3955131cbc",
+      "index": 201,
       "location": [
         29,
         47
       ],
-      "minute": 47,
+      "minute": 46,
       "period": 2,
       "player": {
-        "id": 437156719,
-        "name": "Curaçao Player 20"
+        "id": 437156717,
+        "name": "Curaçao Player 18"
       },
-      "second": 21,
+      "second": 49,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:47:21.000",
+      "timestamp": "00:46:49.000",
       "pass": {
         "end_location": [
           33,
@@ -6463,8 +6417,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156720,
-          "name": "Curaçao Player 21"
+          "id": 437156718,
+          "name": "Curaçao Player 19"
         },
         "type": {
           "id": 61,
@@ -6477,11 +6431,84 @@
       }
     },
     {
-      "id": "fbe30b02ccf35acf69cb60591aa05bf373e92a47325deb2c0235754cac1a862e",
-      "index": 204,
+      "id": "482e53cb43e795c94f1a8ab435479c89c6fc78aacd35f51d1daedcd156085b92",
+      "index": 202,
       "location": [
         53,
         39
+      ],
+      "minute": 47,
+      "period": 2,
+      "player": {
+        "id": 582244218,
+        "name": "Germany Player 19"
+      },
+      "second": 5,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:47:05.000",
+      "pass": {
+        "end_location": [
+          45,
+          35
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244219,
+          "name": "Germany Player 20"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "b5abb9d3f14aacf0f634be71e65f0acd1c3728033e5072f7ed4bdce14294c72d",
+      "index": 203,
+      "location": [
+        51,
+        16
+      ],
+      "minute": 47,
+      "period": 2,
+      "player": {
+        "id": 582244219,
+        "name": "Germany Player 20"
+      },
+      "second": 21,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:47:21.000",
+      "pass": {
+        "end_location": [
+          60,
+          21
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 582244220,
+          "name": "Germany Player 21"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "1d8999e979cab48637804a0a0c13111edb10a65bee858a5377457d6cc8522032",
+      "index": 204,
+      "location": [
+        63,
+        77
       ],
       "minute": 47,
       "period": 2,
@@ -6495,28 +6522,23 @@
         "name": "Germany"
       },
       "timestamp": "00:47:37.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          45,
-          35
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244221,
-          "name": "Germany Player 22"
-        }
+          63,
+          75
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "595e2636e57e820c640dc06f7f8eaa933fd28621f4f722cbe2229429115678f5",
+      "id": "239150eb070d98fdec9e17cd67ac245a7f0e5ca3680e4db8e85be388bba8548d",
       "index": 205,
       "location": [
-        51,
-        16
+        4,
+        27
       ],
       "minute": 47,
       "period": 2,
@@ -6530,18 +6552,39 @@
         "name": "Germany"
       },
       "timestamp": "00:47:52.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "d1d67a0a18099e63a835316b4a5c22e8781f9b1cd27ae81c41f2581ae77852c9",
+      "index": 206,
+      "location": [
+        55,
+        41
+      ],
+      "minute": 48,
+      "period": 2,
+      "player": {
+        "id": 437156722,
+        "name": "Curaçao Player 23"
+      },
+      "second": 8,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:48:08.000",
       "pass": {
         "end_location": [
-          60,
-          21
+          61,
+          35
         ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
+        "outcome": null,
         "recipient": {
-          "id": 582244222,
-          "name": "Germany Player 23"
+          "id": 437156700,
+          "name": "Curaçao Player 1"
         }
       },
       "type": {
@@ -6550,65 +6593,46 @@
       }
     },
     {
-      "id": "f858414364528ae8c86bfb5dc862cb7f6424cab30b3707bc5ee497c8edabcfdb",
-      "index": 206,
-      "location": [
-        63,
-        77
-      ],
-      "minute": 48,
-      "period": 2,
-      "player": {
-        "id": 582244222,
-        "name": "Germany Player 23"
-      },
-      "second": 8,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:48:08.000",
-      "carry": {
-        "end_location": [
-          63,
-          75
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "f57f9fc6b742b63a0089ab5263490999cb2a3e1710397bfecc6af0a48a632fa8",
+      "id": "bc009bed02f271072fe09fbfcd784d8b11ab9dedc6dc57c80f773c22b1f6effc",
       "index": 207,
       "location": [
-        4,
-        27
+        77,
+        20
       ],
       "minute": 48,
       "period": 2,
       "player": {
-        "id": 582244200,
-        "name": "Germany Player 1"
+        "id": 437156700,
+        "name": "Curaçao Player 1"
       },
       "second": 24,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:48:24.000",
+      "pass": {
+        "end_location": [
+          82,
+          26
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156701,
+          "name": "Curaçao Player 2"
+        }
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "800dce8036737fc96c53ccf6d67bf6b90c7de2df2b5123d3e6db3898c3ada74d",
+      "id": "5e994c2f5d32d38b86ddb53f32ef05abc45aadbc7b96190d8e0e11670590ee78",
       "index": 208,
       "location": [
-        55,
-        41
+        26,
+        64
       ],
       "minute": 48,
       "period": 2,
@@ -6622,76 +6646,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:48:39.000",
-      "pass": {
-        "end_location": [
-          61,
-          35
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156702,
-          "name": "Curaçao Player 3"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "bad073c8081ee7aa293fd7bae6be5db869669bc890a596553aaa4af0527e467b",
-      "index": 209,
-      "location": [
-        77,
-        20
-      ],
-      "minute": 48,
-      "period": 2,
-      "player": {
-        "id": 437156702,
-        "name": "Curaçao Player 3"
-      },
-      "second": 55,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:48:55.000",
-      "pass": {
-        "end_location": [
-          82,
-          26
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156703,
-          "name": "Curaçao Player 4"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "25d8e0abc1563029affae3abe79b818a82cbd2e3516bd8d37de8ac1014ecc84b",
-      "index": 210,
-      "location": [
-        26,
-        64
-      ],
-      "minute": 49,
-      "period": 2,
-      "player": {
-        "id": 437156703,
-        "name": "Curaçao Player 4"
-      },
-      "second": 11,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:49:11.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -6699,24 +6653,24 @@
       }
     },
     {
-      "id": "732360f410fd2cff06f380543aa2cca44410c7068abeab243769cf952fd8d1e7",
-      "index": 211,
+      "id": "bad073c8081ee7aa293fd7bae6be5db869669bc890a596553aaa4af0527e467b",
+      "index": 209,
       "location": [
         1,
         56
       ],
-      "minute": 49,
+      "minute": 48,
       "period": 2,
       "player": {
-        "id": 582244204,
-        "name": "Germany Player 5"
+        "id": 582244202,
+        "name": "Germany Player 3"
       },
-      "second": 27,
+      "second": 55,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:49:27.000",
+      "timestamp": "00:48:55.000",
       "pass": {
         "end_location": [
           7,
@@ -6724,8 +6678,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244205,
-          "name": "Germany Player 6"
+          "id": 582244203,
+          "name": "Germany Player 4"
         }
       },
       "type": {
@@ -6734,8 +6688,8 @@
       }
     },
     {
-      "id": "8e9f187d8d67376a11a924eb03dd867bf27912fa3d1046d6a11c7181f8c4026d",
-      "index": 212,
+      "id": "efae3879e43ffe8686511435a6473a56793acec9b36c7021d3ccfcba238057df",
+      "index": 210,
       "location": [
         66,
         10
@@ -6743,15 +6697,15 @@
       "minute": 49,
       "period": 2,
       "player": {
-        "id": 582244205,
-        "name": "Germany Player 6"
+        "id": 582244203,
+        "name": "Germany Player 4"
       },
-      "second": 42,
+      "second": 11,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:49:42.000",
+      "timestamp": "00:49:11.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -6768,8 +6722,8 @@
       }
     },
     {
-      "id": "dccede4c8fa59322b9ef7c5a4f0adebb80e9f6a608833e8c8f91081b25bd654e",
-      "index": 213,
+      "id": "97dae1fbb83902d1d2124238b8b606f6bd0a327dd892b744518ce1800914646d",
+      "index": 211,
       "location": [
         90,
         15
@@ -6777,15 +6731,15 @@
       "minute": 49,
       "period": 2,
       "player": {
-        "id": 582244206,
-        "name": "Germany Player 7"
+        "id": 582244204,
+        "name": "Germany Player 5"
       },
-      "second": 58,
+      "second": 27,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:49:58.000",
+      "timestamp": "00:49:27.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -6793,11 +6747,71 @@
       }
     },
     {
-      "id": "a2027faa33d89ddb27226c1319403faab7d22a5474b699c27d5d20a8a58ec72b",
-      "index": 214,
+      "id": "44d148d66aa9b136ddc4ac762bb9653d0013c368988c245bbd4c96dd4b168d4d",
+      "index": 212,
       "location": [
         19,
         58
+      ],
+      "minute": 49,
+      "period": 2,
+      "player": {
+        "id": 582244205,
+        "name": "Germany Player 6"
+      },
+      "second": 42,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:49:42.000",
+      "pass": {
+        "end_location": [
+          10,
+          57
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244206,
+          "name": "Germany Player 7"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "54ee095bcd62295d5a5e5365b8b4187a93e91b28569f29e35812d48377675d01",
+      "index": 213,
+      "location": [
+        47,
+        61
+      ],
+      "minute": 49,
+      "period": 2,
+      "player": {
+        "id": 437156706,
+        "name": "Curaçao Player 7"
+      },
+      "second": 58,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:49:58.000",
+      "pressure": {},
+      "type": {
+        "id": 17,
+        "name": "Pressure"
+      }
+    },
+    {
+      "id": "a2027faa33d89ddb27226c1319403faab7d22a5474b699c27d5d20a8a58ec72b",
+      "index": 214,
+      "location": [
+        34,
+        31
       ],
       "minute": 50,
       "period": 2,
@@ -6813,8 +6827,8 @@
       "timestamp": "00:50:14.000",
       "pass": {
         "end_location": [
-          10,
-          57
+          38,
+          28
         ],
         "outcome": null,
         "recipient": {
@@ -6831,8 +6845,8 @@
       "id": "edb8d39879176c57ebd32ce88ec2a069c472c704d48ffe12166b65d72fd6beae",
       "index": 215,
       "location": [
-        47,
-        61
+        36,
+        37
       ],
       "minute": 50,
       "period": 2,
@@ -6853,11 +6867,11 @@
       }
     },
     {
-      "id": "482cef7d0b9b2eb929b25e61f9b6bb3d9aac2e24db694237b48ac6258b92ae29",
+      "id": "88aa495cb6cf705ab186a364a0aac8a2af29512379b9ad6c689b7449a5f63d8a",
       "index": 216,
       "location": [
-        34,
-        31
+        84,
+        60
       ],
       "minute": 50,
       "period": 2,
@@ -6871,53 +6885,57 @@
         "name": "Germany"
       },
       "timestamp": "00:50:45.000",
-      "pass": {
-        "end_location": [
-          38,
-          28
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244210,
-          "name": "Germany Player 11"
+      "duel": {
+        "outcome": {
+          "id": 13,
+          "name": "Lost"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
         }
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 4,
+        "name": "Duel"
       }
     },
     {
-      "id": "c22a870e013a057cdd6cf8dec8b35f15318e9c60a02d96915f9e448c7d1fbbf8",
+      "id": "99d82839823c7d8afbad6550acc98421c3bc111c824e7feb34b887b0c6ef54cf",
       "index": 217,
       "location": [
-        36,
-        37
+        22,
+        66
       ],
       "minute": 51,
       "period": 2,
       "player": {
-        "id": 437156710,
-        "name": "Curaçao Player 11"
+        "id": 582244210,
+        "name": "Germany Player 11"
       },
       "second": 1,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:51:01.000",
-      "pressure": {},
+      "carry": {
+        "end_location": [
+          25,
+          60
+        ]
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "e8bcf339fbd03c9a882cb15c09daf795dcd63aedae6f272c9e32f270122335e6",
+      "id": "e6cede1adba05455563e992e19e5f52cb7b9052c64114356a72f41ac0311486f",
       "index": 218,
       "location": [
-        84,
-        60
+        20,
+        14
       ],
       "minute": 51,
       "period": 2,
@@ -6931,6 +6949,211 @@
         "name": "Germany"
       },
       "timestamp": "00:51:16.000",
+      "pass": {
+        "end_location": [
+          10,
+          19
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 582244212,
+          "name": "Germany Player 13"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "4e3ba97ebabd6a284411552d507cd257b8863353b4250e1db97e10e8f4bbe3c2",
+      "index": 219,
+      "location": [
+        117,
+        8
+      ],
+      "minute": 51,
+      "period": 2,
+      "player": {
+        "id": 437156712,
+        "name": "Curaçao Player 13"
+      },
+      "second": 32,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:51:32.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "71f755e65a52aa1468b8d07dd03fa09eefd020561eb7442bb6a0a351a76b7c91",
+      "index": 220,
+      "location": [
+        112,
+        77
+      ],
+      "minute": 51,
+      "period": 2,
+      "player": {
+        "id": 437156713,
+        "name": "Curaçao Player 14"
+      },
+      "second": 48,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:51:48.000",
+      "pass": {
+        "end_location": [
+          109,
+          80
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 437156714,
+          "name": "Curaçao Player 15"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "163f67bc0f223a3559dde38dee1cd653d236a5b61d955db61fb4bc11c064b157",
+      "index": 221,
+      "location": [
+        85,
+        13
+      ],
+      "minute": 52,
+      "period": 2,
+      "player": {
+        "id": 582244214,
+        "name": "Germany Player 15"
+      },
+      "second": 4,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:52:04.000",
+      "pass": {
+        "end_location": [
+          94,
+          10
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244215,
+          "name": "Germany Player 16"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "78f7efac37bfdb3e7d7eaab046c7ac0b7d582c36cdad9ef06f690a8d479442ce",
+      "index": 222,
+      "location": [
+        21,
+        23
+      ],
+      "minute": 52,
+      "period": 2,
+      "player": {
+        "id": 582244215,
+        "name": "Germany Player 16"
+      },
+      "second": 19,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:52:19.000",
+      "pass": {
+        "end_location": [
+          30,
+          18
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244216,
+          "name": "Germany Player 17"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "5d4aa805b17abb53d5a538f028d8c62bf24fe4c93e8b266e6b82d19251055f43",
+      "index": 223,
+      "location": [
+        118,
+        7
+      ],
+      "minute": 52,
+      "period": 2,
+      "player": {
+        "id": 437156716,
+        "name": "Curaçao Player 17"
+      },
+      "second": 35,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:52:35.000",
+      "pass": {
+        "end_location": [
+          110,
+          11
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156717,
+          "name": "Curaçao Player 18"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "e678a2d51829f39b6a52cfe2a628e1593e8fbd6ee15ec3f2d4706f394d0f1347",
+      "index": 224,
+      "location": [
+        38,
+        30
+      ],
+      "minute": 52,
+      "period": 2,
+      "player": {
+        "id": 437156717,
+        "name": "Curaçao Player 18"
+      },
+      "second": 51,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:52:51.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -6947,211 +7170,11 @@
       }
     },
     {
-      "id": "571dac0e463adb9b88064e7b020463ff76076b0ac4208ae0042c13f69a752dc6",
-      "index": 219,
-      "location": [
-        22,
-        66
-      ],
-      "minute": 51,
-      "period": 2,
-      "player": {
-        "id": 582244212,
-        "name": "Germany Player 13"
-      },
-      "second": 32,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:51:32.000",
-      "carry": {
-        "end_location": [
-          25,
-          60
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "71f755e65a52aa1468b8d07dd03fa09eefd020561eb7442bb6a0a351a76b7c91",
-      "index": 220,
-      "location": [
-        20,
-        14
-      ],
-      "minute": 51,
-      "period": 2,
-      "player": {
-        "id": 582244213,
-        "name": "Germany Player 14"
-      },
-      "second": 48,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:51:48.000",
-      "pass": {
-        "end_location": [
-          10,
-          19
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 582244214,
-          "name": "Germany Player 15"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "69725d2d5661534697fcfeb059cdad646b7ab22d3509a96b6da448328ba0f59a",
-      "index": 221,
-      "location": [
-        117,
-        8
-      ],
-      "minute": 52,
-      "period": 2,
-      "player": {
-        "id": 437156714,
-        "name": "Curaçao Player 15"
-      },
-      "second": 4,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:52:04.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "78f7efac37bfdb3e7d7eaab046c7ac0b7d582c36cdad9ef06f690a8d479442ce",
-      "index": 222,
-      "location": [
-        112,
-        77
-      ],
-      "minute": 52,
-      "period": 2,
-      "player": {
-        "id": 437156715,
-        "name": "Curaçao Player 16"
-      },
-      "second": 19,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:52:19.000",
-      "pass": {
-        "end_location": [
-          109,
-          80
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 437156716,
-          "name": "Curaçao Player 17"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "5d4aa805b17abb53d5a538f028d8c62bf24fe4c93e8b266e6b82d19251055f43",
-      "index": 223,
-      "location": [
-        85,
-        13
-      ],
-      "minute": 52,
-      "period": 2,
-      "player": {
-        "id": 582244216,
-        "name": "Germany Player 17"
-      },
-      "second": 35,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:52:35.000",
-      "pass": {
-        "end_location": [
-          94,
-          10
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244217,
-          "name": "Germany Player 18"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "787a61a10ac25bc29a68737628dac462561cf204ddb8b15f2f89a184b6a1a787",
-      "index": 224,
-      "location": [
-        21,
-        23
-      ],
-      "minute": 52,
-      "period": 2,
-      "player": {
-        "id": 582244217,
-        "name": "Germany Player 18"
-      },
-      "second": 51,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:52:51.000",
-      "pass": {
-        "end_location": [
-          30,
-          18
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244218,
-          "name": "Germany Player 19"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "bf4c727de4b723a02eff97bb70425a393d9b258540f95cf3152ca6ff8e15fbc6",
+      "id": "5f62fb1b86544043f29d148bed7f80e27c51015a7e85bd4e0c1f219ebc2b657c",
       "index": 225,
       "location": [
-        118,
-        7
+        18,
+        71
       ],
       "minute": 53,
       "period": 2,
@@ -7165,28 +7188,23 @@
         "name": "Curaçao"
       },
       "timestamp": "00:53:06.000",
-      "pass": {
-        "end_location": [
-          110,
-          11
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156719,
-          "name": "Curaçao Player 20"
+      "foul_committed": {
+        "card": {
+          "id": 7,
+          "name": "Yellow Card"
         }
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "1b153c8da6a068ebde18224597868979d6d5f13b40a73f42eeaf506cf9289d93",
+      "id": "6f20490a061cf9928bc188987cbc4ed0597b78f77a4aae611954262e79db90c9",
       "index": 226,
       "location": [
-        38,
-        30
+        41,
+        10
       ],
       "minute": 53,
       "period": 2,
@@ -7200,27 +7218,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:53:22.000",
-      "duel": {
-        "outcome": {
-          "id": 13,
-          "name": "Lost"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
+      "pass": {
+        "end_location": [
+          34,
+          10
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156720,
+          "name": "Curaçao Player 21"
         }
       },
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "89cf8c801af367852766acf6cee1f62a4bd901b87b563a25854182989885b71a",
+      "id": "2ba1b4e91ea08058b40795da4cb0a3dc443fde8837c19816c9790d1c0e59a316",
       "index": 227,
       "location": [
-        18,
-        71
+        79,
+        40
       ],
       "minute": 53,
       "period": 2,
@@ -7234,23 +7253,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:53:38.000",
-      "foul_committed": {
-        "card": {
-          "id": 7,
-          "name": "Yellow Card"
+      "pass": {
+        "end_location": [
+          69,
+          33
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156721,
+          "name": "Curaçao Player 22"
         }
       },
       "type": {
-        "id": 22,
-        "name": "Foul Committed"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "f92a02ce6711686643bc701c49703a57e726442da6632704c6d7e83dfa2d1f77",
+      "id": "b69e3b2de534a945a3bbe32964ebf5da7a6b69b16fb5ed5402aca20f2ff5d6ef",
       "index": 228,
       "location": [
-        41,
-        10
+        30,
+        74
       ],
       "minute": 53,
       "period": 2,
@@ -7264,28 +7288,18 @@
         "name": "Curaçao"
       },
       "timestamp": "00:53:54.000",
-      "pass": {
-        "end_location": [
-          34,
-          10
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156722,
-          "name": "Curaçao Player 23"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "dbdf78a4fdb9615cf1ecebefd9495601ebf343d198091596d177b05a39f174d7",
+      "id": "4aa17efdc70d0ecf76a03ef1fea031e4c73f36ddcb39fef0aa205f29a65a8f14",
       "index": 229,
       "location": [
-        79,
-        40
+        20,
+        66
       ],
       "minute": 54,
       "period": 2,
@@ -7299,39 +7313,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:54:09.000",
-      "pass": {
-        "end_location": [
-          69,
-          33
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156700,
-          "name": "Curaçao Player 1"
-        }
-      },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
       "id": "a695cfedf1514355a6800978e1a9cb6039a0bd5c0806abceba5c999d526fa0e4",
       "index": 230,
       "location": [
-        30,
-        74
+        16,
+        26
       ],
       "minute": 54,
       "period": 2,
       "player": {
-        "id": 437156700,
-        "name": "Curaçao Player 1"
+        "id": 582244200,
+        "name": "Germany Player 1"
       },
       "second": 25,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:54:25.000",
       "pressure": {},
@@ -7341,35 +7344,41 @@
       }
     },
     {
-      "id": "5c163c6d1f598c3a6dc3aab78a0a967ffd7d1397fb76cf01a7511234fba69fcd",
+      "id": "01a2ec40c40522d689ba95f094376e10d7bde70ef0ffb03f5fa007835f694bf1",
       "index": 231,
       "location": [
-        20,
-        66
+        12,
+        50
       ],
       "minute": 54,
       "period": 2,
       "player": {
-        "id": 437156701,
-        "name": "Curaçao Player 2"
+        "id": 582244201,
+        "name": "Germany Player 2"
       },
       "second": 41,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:54:41.000",
+      "carry": {
+        "end_location": [
+          7,
+          46
+        ]
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "8155653b73637b5762d9d924be544dc27be711db12b6564cb7fb752af216a600",
+      "id": "8c26bcc122b85634122bbd66a398368a0e99da11c9af64b51e539f800557a9b4",
       "index": 232,
       "location": [
-        16,
-        26
+        110,
+        80
       ],
       "minute": 54,
       "period": 2,
@@ -7383,18 +7392,23 @@
         "name": "Germany"
       },
       "timestamp": "00:54:56.000",
-      "pressure": {},
+      "carry": {
+        "end_location": [
+          108,
+          74
+        ]
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "d8c4f87f3c24f564beb8fdc3d32dcda16f527046faad242eef20ca87af3e62a5",
+      "id": "a92e509f761525874a9ee636827d01a5f15391b2c6f7363dfadd42922bf7e421",
       "index": 233,
       "location": [
-        12,
-        50
+        15,
+        78
       ],
       "minute": 55,
       "period": 2,
@@ -7408,66 +7422,6 @@
         "name": "Germany"
       },
       "timestamp": "00:55:12.000",
-      "carry": {
-        "end_location": [
-          7,
-          46
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "3a64c43b6319cd426ccc6615ccd15491f10d93ab23c967ccf3bdc29866bfc405",
-      "index": 234,
-      "location": [
-        110,
-        80
-      ],
-      "minute": 55,
-      "period": 2,
-      "player": {
-        "id": 582244204,
-        "name": "Germany Player 5"
-      },
-      "second": 28,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:55:28.000",
-      "carry": {
-        "end_location": [
-          108,
-          74
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "ca09e124c2f876c13d32cc717241b7d84e41ee0366bd2259db9d619ce10fd8bc",
-      "index": 235,
-      "location": [
-        15,
-        78
-      ],
-      "minute": 55,
-      "period": 2,
-      "player": {
-        "id": 582244205,
-        "name": "Germany Player 6"
-      },
-      "second": 43,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:55:43.000",
       "pass": {
         "end_location": [
           18,
@@ -7475,8 +7429,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244206,
-          "name": "Germany Player 7"
+          "id": 582244204,
+          "name": "Germany Player 5"
         }
       },
       "type": {
@@ -7485,8 +7439,8 @@
       }
     },
     {
-      "id": "c2f380b5a92f886df80062fd34327d59f66a79f561caa51dbfdec1db02f7d161",
-      "index": 236,
+      "id": "20425759cd6f7f47dfa7839a8625ab395d4639adaf5a9a7b92b107aa6e224048",
+      "index": 234,
       "location": [
         80,
         61
@@ -7494,39 +7448,39 @@
       "minute": 55,
       "period": 2,
       "player": {
-        "id": 437156706,
-        "name": "Curaçao Player 7"
+        "id": 437156704,
+        "name": "Curaçao Player 5"
       },
-      "second": 59,
+      "second": 28,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:55:59.000",
+      "timestamp": "00:55:28.000",
       "type": {
         "id": 42,
         "name": "Ball Receipt"
       }
     },
     {
-      "id": "cf491a077197f459aac0a71b96c1fed4cf486211e3aec7bfac120b8bc8b08c69",
-      "index": 237,
+      "id": "ca09e124c2f876c13d32cc717241b7d84e41ee0366bd2259db9d619ce10fd8bc",
+      "index": 235,
       "location": [
         108,
         6
       ],
-      "minute": 56,
+      "minute": 55,
       "period": 2,
       "player": {
-        "id": 437156707,
-        "name": "Curaçao Player 8"
+        "id": 437156705,
+        "name": "Curaçao Player 6"
       },
-      "second": 15,
+      "second": 43,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:56:15.000",
+      "timestamp": "00:55:43.000",
       "pass": {
         "end_location": [
           109,
@@ -7534,8 +7488,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156708,
-          "name": "Curaçao Player 9"
+          "id": 437156706,
+          "name": "Curaçao Player 7"
         }
       },
       "type": {
@@ -7544,11 +7498,79 @@
       }
     },
     {
-      "id": "bb81c79a114a470a631cf833eeb4ac5bc8af334624be48b8983162982c6f3764",
-      "index": 238,
+      "id": "2e447ffba11e90d48be59f476cefbe48ed88118416551d2eff7cf9ed92cff02e",
+      "index": 236,
       "location": [
         101,
         40
+      ],
+      "minute": 55,
+      "period": 2,
+      "player": {
+        "id": 582244206,
+        "name": "Germany Player 7"
+      },
+      "second": 59,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:55:59.000",
+      "carry": {
+        "end_location": [
+          97,
+          37
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "cf491a077197f459aac0a71b96c1fed4cf486211e3aec7bfac120b8bc8b08c69",
+      "index": 237,
+      "location": [
+        118,
+        78
+      ],
+      "minute": 56,
+      "period": 2,
+      "player": {
+        "id": 582244207,
+        "name": "Germany Player 8"
+      },
+      "second": 15,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:56:15.000",
+      "pass": {
+        "end_location": [
+          109,
+          76
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 582244208,
+          "name": "Germany Player 9"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "8108a7319c221e4cac71c0559507b0897bca59aabc42344c681a5039dad129da",
+      "index": 238,
+      "location": [
+        79,
+        76
       ],
       "minute": 56,
       "period": 2,
@@ -7562,48 +7584,39 @@
         "name": "Germany"
       },
       "timestamp": "00:56:31.000",
-      "carry": {
-        "end_location": [
-          97,
-          37
-        ]
-      },
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
       "id": "f4e42611379c8b41e11bd2414d25f592d462d50f68c57f1aa62df30ac97c9699",
       "index": 239,
       "location": [
-        118,
-        78
+        47,
+        70
       ],
       "minute": 56,
       "period": 2,
       "player": {
-        "id": 582244209,
-        "name": "Germany Player 10"
+        "id": 437156709,
+        "name": "Curaçao Player 10"
       },
       "second": 46,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:56:46.000",
       "pass": {
         "end_location": [
-          109,
-          76
+          43,
+          78
         ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
+        "outcome": null,
         "recipient": {
-          "id": 582244210,
-          "name": "Germany Player 11"
+          "id": 437156710,
+          "name": "Curaçao Player 11"
         }
       },
       "type": {
@@ -7612,35 +7625,41 @@
       }
     },
     {
-      "id": "3d24c7ba2274a0d17729ded77e540ed96d7217ffbb1a2f5fd075ec636de70963",
+      "id": "c9d3fad54d18553c8eefaf9c775d195ed2129dd134197882c9caad3e27483a4c",
       "index": 240,
       "location": [
-        79,
-        76
+        22,
+        43
       ],
       "minute": 57,
       "period": 2,
       "player": {
-        "id": 582244210,
-        "name": "Germany Player 11"
+        "id": 437156710,
+        "name": "Curaçao Player 11"
       },
       "second": 2,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:57:02.000",
+      "carry": {
+        "end_location": [
+          16,
+          40
+        ]
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
       "id": "6eeafa6afefdeb027ff080c071c7cd7db7b69742da43217e1c033ca9e83dbdb2",
       "index": 241,
       "location": [
-        47,
-        70
+        57,
+        28
       ],
       "minute": 57,
       "period": 2,
@@ -7656,8 +7675,8 @@
       "timestamp": "00:57:18.000",
       "pass": {
         "end_location": [
-          43,
-          78
+          54,
+          30
         ],
         "outcome": null,
         "recipient": {
@@ -7671,11 +7690,11 @@
       }
     },
     {
-      "id": "b049ae78bec5a09670faee883543039fd7180ed7c60246d933e4438fabdd45f1",
+      "id": "e6de3496d37aa37a3408df5440b18a82ed260c7d4a80d7199cc7551ecf7192ad",
       "index": 242,
       "location": [
-        22,
-        43
+        63,
+        31
       ],
       "minute": 57,
       "period": 2,
@@ -7689,71 +7708,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:57:33.000",
-      "carry": {
-        "end_location": [
-          16,
-          40
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "f02a8cce883e1443375a3a20e319320cd36aee035cd70056dded62db398eb6a4",
-      "index": 243,
-      "location": [
-        57,
-        28
-      ],
-      "minute": 57,
-      "period": 2,
-      "player": {
-        "id": 437156713,
-        "name": "Curaçao Player 14"
-      },
-      "second": 49,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:57:49.000",
-      "pass": {
-        "end_location": [
-          54,
-          30
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156714,
-          "name": "Curaçao Player 15"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "9622f709b62638f6999a0e5e939467278e66be62f1b5c315e983cdbb903a0692",
-      "index": 244,
-      "location": [
-        63,
-        31
-      ],
-      "minute": 58,
-      "period": 2,
-      "player": {
-        "id": 437156714,
-        "name": "Curaçao Player 15"
-      },
-      "second": 5,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:58:05.000",
       "pass": {
         "end_location": [
           64,
@@ -7761,8 +7715,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156715,
-          "name": "Curaçao Player 16"
+          "id": 437156713,
+          "name": "Curaçao Player 14"
         }
       },
       "type": {
@@ -7771,11 +7725,71 @@
       }
     },
     {
-      "id": "ead3577fe770b4cecac63cba646c00908cf244e7960627c65eb37812b109c09a",
-      "index": 245,
+      "id": "f02a8cce883e1443375a3a20e319320cd36aee035cd70056dded62db398eb6a4",
+      "index": 243,
       "location": [
         17,
         67
+      ],
+      "minute": 57,
+      "period": 2,
+      "player": {
+        "id": 582244213,
+        "name": "Germany Player 14"
+      },
+      "second": 49,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:57:49.000",
+      "pass": {
+        "end_location": [
+          11,
+          73
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244214,
+          "name": "Germany Player 15"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "9c6925e350a79191f590afcde56f53ce398e42c42ce67ae82df40b86c7f3a1fb",
+      "index": 244,
+      "location": [
+        52,
+        78
+      ],
+      "minute": 58,
+      "period": 2,
+      "player": {
+        "id": 582244214,
+        "name": "Germany Player 15"
+      },
+      "second": 5,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:58:05.000",
+      "foul_committed": {},
+      "type": {
+        "id": 22,
+        "name": "Foul Committed"
+      }
+    },
+    {
+      "id": "ead3577fe770b4cecac63cba646c00908cf244e7960627c65eb37812b109c09a",
+      "index": 245,
+      "location": [
+        1,
+        26
       ],
       "minute": 58,
       "period": 2,
@@ -7791,8 +7805,8 @@
       "timestamp": "00:58:21.000",
       "pass": {
         "end_location": [
-          11,
-          73
+          4,
+          21
         ],
         "outcome": null,
         "recipient": {
@@ -7806,11 +7820,11 @@
       }
     },
     {
-      "id": "976a3ce048daa71b1ffff433f6028073ad4dda30c8571d38d2794c63c318cf91",
+      "id": "8ed0461def04d88e4f89c0fc718b45773edda48038396c060b96642aa52ff3ea",
       "index": 246,
       "location": [
-        52,
-        78
+        5,
+        18
       ],
       "minute": 58,
       "period": 2,
@@ -7824,18 +7838,31 @@
         "name": "Germany"
       },
       "timestamp": "00:58:36.000",
-      "foul_committed": {},
+      "pass": {
+        "end_location": [
+          0,
+          18
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 582244217,
+          "name": "Germany Player 18"
+        }
+      },
       "type": {
-        "id": 22,
-        "name": "Foul Committed"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "601d5d1a159c05a93721dd50a903511e62fc1d94af5063f4b14c36cc0d61b751",
       "index": 247,
       "location": [
-        66,
-        0
+        11,
+        51
       ],
       "minute": 58,
       "period": 2,
@@ -7861,78 +7888,8 @@
       }
     },
     {
-      "id": "2c7e1f51f79b97a6d52f8fadf68ebb7cf603461846365a19fd19869b94b17801",
+      "id": "fb738df92faa478c8dbd01e6f44341b649c4b67f09b400605516691eede36135",
       "index": 248,
-      "location": [
-        21,
-        43
-      ],
-      "minute": 59,
-      "period": 2,
-      "player": {
-        "id": 582244218,
-        "name": "Germany Player 19"
-      },
-      "second": 8,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:59:08.000",
-      "pass": {
-        "end_location": [
-          13,
-          49
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244219,
-          "name": "Germany Player 20"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "33c845877faf5dda0dfced809327ebd756970b41f3cf94f7223ee0cd2277824d",
-      "index": 249,
-      "location": [
-        59,
-        74
-      ],
-      "minute": 59,
-      "period": 2,
-      "player": {
-        "id": 437156719,
-        "name": "Curaçao Player 20"
-      },
-      "second": 23,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:59:23.000",
-      "pass": {
-        "end_location": [
-          58,
-          67
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156720,
-          "name": "Curaçao Player 21"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "66b99b961f39247185e9ebaf63a0d640ee0d792da927b35b5e72fcd8c1735dc4",
-      "index": 250,
       "location": [
         76,
         38
@@ -7940,15 +7897,15 @@
       "minute": 59,
       "period": 2,
       "player": {
-        "id": 437156720,
-        "name": "Curaçao Player 21"
+        "id": 437156718,
+        "name": "Curaçao Player 19"
       },
-      "second": 39,
+      "second": 8,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:59:39.000",
+      "timestamp": "00:59:08.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -7965,11 +7922,71 @@
       }
     },
     {
-      "id": "a47da2411f2c9839fe8f466ea438c025f0688b6644beecbca955fa7247ae3aaa",
-      "index": 251,
+      "id": "33c845877faf5dda0dfced809327ebd756970b41f3cf94f7223ee0cd2277824d",
+      "index": 249,
       "location": [
         10,
         65
+      ],
+      "minute": 59,
+      "period": 2,
+      "player": {
+        "id": 437156719,
+        "name": "Curaçao Player 20"
+      },
+      "second": 23,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:59:23.000",
+      "pass": {
+        "end_location": [
+          10,
+          60
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156720,
+          "name": "Curaçao Player 21"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "156367db05f3e88e1f42c16db5eed0202da0a90f7c6bab4f7abf09c7f9383590",
+      "index": 250,
+      "location": [
+        35,
+        1
+      ],
+      "minute": 59,
+      "period": 2,
+      "player": {
+        "id": 582244220,
+        "name": "Germany Player 21"
+      },
+      "second": 39,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:59:39.000",
+      "pressure": {},
+      "type": {
+        "id": 17,
+        "name": "Pressure"
+      }
+    },
+    {
+      "id": "7f79d42c8c974480688197c899e9fd471f959de9a43ad67ba8cd50069799d474",
+      "index": 251,
+      "location": [
+        61,
+        14
       ],
       "minute": 59,
       "period": 2,
@@ -7983,28 +8000,17 @@
         "name": "Curaçao"
       },
       "timestamp": "00:59:55.000",
-      "pass": {
-        "end_location": [
-          10,
-          60
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156722,
-          "name": "Curaçao Player 23"
-        }
-      },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
-      "id": "699e0d7f022355a189141adc37794834538e95a171d92d8ec39fc2933de5a966",
+      "id": "8043245beb5efdb14df42970901e8460df96a267037c41bd93df158d0307ff1d",
       "index": 252,
       "location": [
-        35,
-        1
+        60,
+        72
       ],
       "minute": 60,
       "period": 2,
@@ -8018,18 +8024,28 @@
         "name": "Germany"
       },
       "timestamp": "00:60:10.000",
-      "pressure": {},
+      "pass": {
+        "end_location": [
+          58,
+          80
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244200,
+          "name": "Germany Player 1"
+        }
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "3fc32a245482f08e6e91fe900dee81103fbb2e2c9cc0786fb1d1545ef41d88a1",
+      "id": "4bd09d26063deb8e67328bf46f6ea9c9afde72b6853c2ecc1ad3415039a60524",
       "index": 253,
       "location": [
-        61,
-        14
+        43,
+        46
       ],
       "minute": 60,
       "period": 2,
@@ -8043,39 +8059,40 @@
         "name": "Curaçao"
       },
       "timestamp": "00:60:26.000",
+      "pressure": {},
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
       "id": "b4c391c156c5e64191c99d39e5166062492425a2ecd314850c4b75e8f3dab991",
       "index": 254,
       "location": [
-        60,
-        72
+        27,
+        62
       ],
       "minute": 60,
       "period": 2,
       "player": {
-        "id": 582244201,
-        "name": "Germany Player 2"
+        "id": 437156701,
+        "name": "Curaçao Player 2"
       },
       "second": 42,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:60:42.000",
       "pass": {
         "end_location": [
-          58,
-          80
+          17,
+          61
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244202,
-          "name": "Germany Player 3"
+          "id": 437156702,
+          "name": "Curaçao Player 3"
         }
       },
       "type": {
@@ -8087,8 +8104,8 @@
       "id": "df5efc17827bb3a3ca59d7089e4b4d4c61efb6a29f49005c9425f6ffceac928e",
       "index": 255,
       "location": [
-        97,
-        43
+        108,
+        38
       ],
       "minute": 60,
       "period": 2,
@@ -8112,7 +8129,7 @@
           "id": 97,
           "name": "Goal"
         },
-        "statsbomb_xg": 0.06
+        "statsbomb_xg": 0.26
       },
       "type": {
         "id": 16,
@@ -8120,11 +8137,11 @@
       }
     },
     {
-      "id": "aa5f7e40b9149b5208316d73a0e74de677fe6ef4e57ac802e7026db9ef8eabe9",
+      "id": "99d2dcafc1b7d28300cbd87f05f6468102eaea344fca6d9f03c905d3642a1d8d",
       "index": 256,
       "location": [
-        93,
-        2
+        26,
+        43
       ],
       "minute": 61,
       "period": 2,
@@ -8138,31 +8155,29 @@
         "name": "Curaçao"
       },
       "timestamp": "00:61:13.000",
-      "pass": {
+      "shot": {
         "end_location": [
-          91,
-          0
+          0,
+          40,
+          1.2
         ],
         "outcome": {
-          "id": 9,
-          "name": "Incomplete"
+          "id": 98,
+          "name": "Off T"
         },
-        "recipient": {
-          "id": 437156704,
-          "name": "Curaçao Player 5"
-        }
+        "statsbomb_xg": 0.27
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 16,
+        "name": "Shot"
       }
     },
     {
-      "id": "9000b2893fd8f3a69d0ad4e9d4e672cf00d36cd09e9af5f7943d828b138324c9",
+      "id": "20533a8281ad00265e6e45ae400c78890d8e35babb0f94334d0c4ab649a92945",
       "index": 257,
       "location": [
-        96,
-        37
+        116,
+        26
       ],
       "minute": 61,
       "period": 2,
@@ -8176,54 +8191,40 @@
         "name": "Germany"
       },
       "timestamp": "00:61:29.000",
-      "shot": {
-        "end_location": [
-          120,
-          40,
-          1.2
-        ],
-        "outcome": {
-          "id": 100,
-          "name": "Saved"
-        },
-        "statsbomb_xg": 0.16
-      },
+      "foul_committed": {},
       "type": {
-        "id": 16,
-        "name": "Shot"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
       "id": "cb54d699772a8fed6ad5b290a93e8d0c6de1d2495d44bf5be690334741f4ed6b",
       "index": 258,
       "location": [
-        70,
-        76
+        71,
+        66
       ],
       "minute": 61,
       "period": 2,
       "player": {
-        "id": 582244205,
-        "name": "Germany Player 6"
+        "id": 437156705,
+        "name": "Curaçao Player 6"
       },
       "second": 45,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:61:45.000",
       "pass": {
         "end_location": [
-          78,
-          76
+          73,
+          64
         ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
+        "outcome": null,
         "recipient": {
-          "id": 582244206,
-          "name": "Germany Player 7"
+          "id": 437156706,
+          "name": "Curaçao Player 7"
         }
       },
       "type": {
@@ -8232,11 +8233,11 @@
       }
     },
     {
-      "id": "8009ae05df141a6ca79e81b96cc7d27357cd060e2dba50cb1187690db2861280",
+      "id": "160accde1ca2910161893124e97cb1516ca092be0274132d0b394af9191d2747",
       "index": 259,
       "location": [
-        23,
-        15
+        60,
+        59
       ],
       "minute": 62,
       "period": 2,
@@ -8250,28 +8251,18 @@
         "name": "Germany"
       },
       "timestamp": "00:62:00.000",
-      "pass": {
-        "end_location": [
-          25,
-          20
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244207,
-          "name": "Germany Player 8"
-        }
-      },
+      "pressure": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 17,
+        "name": "Pressure"
       }
     },
     {
-      "id": "bea2370a0b0e9a2cdadd747ca7cfbd9e73e64cd84975172d6c182e9d503c109d",
+      "id": "7e3bc9dbfac650d0738544151f63a1c65d339b678d9a85b2f5a9eeb979789774",
       "index": 260,
       "location": [
-        80,
-        70
+        34,
+        55
       ],
       "minute": 62,
       "period": 2,
@@ -8285,28 +8276,18 @@
         "name": "Curaçao"
       },
       "timestamp": "00:62:16.000",
-      "pass": {
-        "end_location": [
-          80,
-          74
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156708,
-          "name": "Curaçao Player 9"
-        }
-      },
+      "foul_committed": {},
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
       "id": "90d404914e7547b5c66130996f9935597b5297a4bc3a45078476186858fd6304",
       "index": 261,
       "location": [
-        82,
-        20
+        99,
+        26
       ],
       "minute": 62,
       "period": 2,
@@ -8322,8 +8303,8 @@
       "timestamp": "00:62:32.000",
       "pass": {
         "end_location": [
-          73,
-          13
+          107,
+          29
         ],
         "outcome": null,
         "recipient": {
@@ -8340,30 +8321,30 @@
       "id": "1fb6e01099cf9c2aca9fb24dfbb2873d9f9aabf0e04ceefb7138699c6ac71e6b",
       "index": 262,
       "location": [
-        85,
-        34
+        68,
+        13
       ],
       "minute": 62,
       "period": 2,
       "player": {
-        "id": 582244209,
-        "name": "Germany Player 10"
+        "id": 437156709,
+        "name": "Curaçao Player 10"
       },
       "second": 48,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:62:48.000",
       "pass": {
         "end_location": [
-          79,
-          29
+          61,
+          8
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244210,
-          "name": "Germany Player 11"
+          "id": 437156710,
+          "name": "Curaçao Player 11"
         }
       },
       "type": {
@@ -8375,8 +8356,8 @@
       "id": "8fa295f19ab05a1139f6333c05d2d92a1cb8bae3a0367fdd26bc2bf38eceacba",
       "index": 263,
       "location": [
-        23,
-        54
+        2,
+        17
       ],
       "minute": 63,
       "period": 2,
@@ -8392,8 +8373,8 @@
       "timestamp": "00:63:03.000",
       "pass": {
         "end_location": [
-          19,
-          53
+          6,
+          23
         ],
         "outcome": null,
         "recipient": {
@@ -8410,33 +8391,30 @@
       "id": "ee31d8201f263a22ca057e8f455629827311790e0f7bb563b85e8f205a48570e",
       "index": 264,
       "location": [
-        103,
-        5
+        105,
+        11
       ],
       "minute": 63,
       "period": 2,
       "player": {
-        "id": 582244211,
-        "name": "Germany Player 12"
+        "id": 437156711,
+        "name": "Curaçao Player 12"
       },
       "second": 19,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:63:19.000",
       "pass": {
         "end_location": [
-          96,
-          0
+          95,
+          14
         ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
+        "outcome": null,
         "recipient": {
-          "id": 582244212,
-          "name": "Germany Player 13"
+          "id": 437156712,
+          "name": "Curaçao Player 13"
         }
       },
       "type": {
@@ -8445,11 +8423,11 @@
       }
     },
     {
-      "id": "568abdebd6d77cc0ce94bffdd7a5eaff850064a36f17f64f6b51fd80a5362caa",
+      "id": "dd83512ca10cbbe6faea6cdca7fbe7fad9451fa80b09175b6c67d1b5cd231dbd",
       "index": 265,
       "location": [
-        81,
-        30
+        53,
+        52
       ],
       "minute": 63,
       "period": 2,
@@ -8465,13 +8443,17 @@
       "timestamp": "00:63:35.000",
       "pass": {
         "end_location": [
-          91,
-          27
+          60,
+          51
         ],
         "outcome": null,
         "recipient": {
           "id": 437156713,
           "name": "Curaçao Player 14"
+        },
+        "type": {
+          "id": 63,
+          "name": "Throw-in"
         }
       },
       "type": {
@@ -8480,36 +8462,47 @@
       }
     },
     {
-      "id": "f6f3c692737a5bd0fe27603c6c4afe1074aabeb24e5b2046484ecc3ff6ef3243",
+      "id": "6a77b50c6fd064afc37d10fd82ca49d461703e233b8b0f30465b2dd210f0d854",
       "index": 266,
       "location": [
-        50,
-        35
+        12,
+        20
       ],
       "minute": 63,
       "period": 2,
       "player": {
-        "id": 582244213,
-        "name": "Germany Player 14"
+        "id": 437156713,
+        "name": "Curaçao Player 14"
       },
       "second": 50,
       "team": {
-        "id": 5822442,
-        "name": "Germany"
+        "id": 4371567,
+        "name": "Curaçao"
       },
       "timestamp": "00:63:50.000",
-      "pressure": {},
+      "shot": {
+        "end_location": [
+          0,
+          40,
+          1.2
+        ],
+        "outcome": {
+          "id": 100,
+          "name": "Saved"
+        },
+        "statsbomb_xg": 0.12
+      },
       "type": {
-        "id": 17,
-        "name": "Pressure"
+        "id": 16,
+        "name": "Shot"
       }
     },
     {
-      "id": "595d854c5fbe5db2306f815346d96dbdfc03a7dbb167ba828675c65c489ef533",
+      "id": "c7c0109177870ce59a2cc732dc0f2bb56f531e2f28978c6317f5b66c2e8df451",
       "index": 267,
       "location": [
-        56,
-        45
+        71,
+        33
       ],
       "minute": 64,
       "period": 2,
@@ -8523,73 +8516,20 @@
         "name": "Germany"
       },
       "timestamp": "00:64:06.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "c665b247100e10f5a74764b3d91e0b75fa97e5729a80ddbe8275402e0c669017",
-      "index": 268,
-      "location": [
-        31,
-        1
-      ],
-      "minute": 64,
-      "period": 2,
-      "player": {
-        "id": 582244215,
-        "name": "Germany Player 16"
-      },
-      "second": 22,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:64:22.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          28,
-          1
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244216,
-          "name": "Germany Player 17"
-        }
+          72,
+          36
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "13de77a785af95d44212e2224ff4470476f01867a6a6f55d281fb6fdde94caff",
-      "index": 269,
-      "location": [
-        67,
-        54
-      ],
-      "minute": 64,
-      "period": 2,
-      "player": {
-        "id": 437156716,
-        "name": "Curaçao Player 17"
-      },
-      "second": 38,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:64:38.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "6732aaeac66c5e001991c26932fa42d26ee2bdebb1400618e7b830f332edea1c",
-      "index": 270,
+      "id": "f504bd2e234d080ffdc9ec163c3150af9acda3adb356090886d4798ea3ff80e9",
+      "index": 268,
       "location": [
         109,
         9
@@ -8597,15 +8537,15 @@
       "minute": 64,
       "period": 2,
       "player": {
-        "id": 437156717,
-        "name": "Curaçao Player 18"
+        "id": 437156715,
+        "name": "Curaçao Player 16"
       },
-      "second": 53,
+      "second": 22,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:64:53.000",
+      "timestamp": "00:64:22.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -8622,24 +8562,24 @@
       }
     },
     {
-      "id": "974972dce5e61a176ee95c2dc792cc38c4d14088c614897b52176ebbd422c36c",
-      "index": 271,
+      "id": "256fed9c59f315dff8cfeeb8bbcb7b61fcd8669419a48c094f8f84054901959d",
+      "index": 269,
       "location": [
         23,
         53
       ],
-      "minute": 65,
+      "minute": 64,
       "period": 2,
       "player": {
-        "id": 437156718,
-        "name": "Curaçao Player 19"
+        "id": 437156716,
+        "name": "Curaçao Player 17"
       },
-      "second": 9,
+      "second": 38,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:65:09.000",
+      "timestamp": "00:64:38.000",
       "pass": {
         "end_location": [
           17,
@@ -8647,8 +8587,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156719,
-          "name": "Curaçao Player 20"
+          "id": 437156717,
+          "name": "Curaçao Player 18"
         }
       },
       "type": {
@@ -8657,24 +8597,24 @@
       }
     },
     {
-      "id": "5d722dcdce3b33783b94ab308f1696026421cee00e6e2ffc011b4702ff52efd9",
-      "index": 272,
+      "id": "79797696596acdd92a75ffa760492f7cb2a1857749fb14665e8937edc7d97eb9",
+      "index": 270,
       "location": [
         90,
         10
       ],
-      "minute": 65,
+      "minute": 64,
       "period": 2,
       "player": {
-        "id": 582244219,
-        "name": "Germany Player 20"
+        "id": 582244217,
+        "name": "Germany Player 18"
       },
-      "second": 25,
+      "second": 53,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:65:25.000",
+      "timestamp": "00:64:53.000",
       "pressure": {},
       "type": {
         "id": 17,
@@ -8682,11 +8622,71 @@
       }
     },
     {
-      "id": "6192123d986e1e203be2f7c81d226ec1a9cefbabc7b4464371a1786c348de1f9",
-      "index": 273,
+      "id": "3c97588b25b530588da404429e4d10ceeac1327d457197766557afa85e734f34",
+      "index": 271,
       "location": [
         9,
         18
+      ],
+      "minute": 65,
+      "period": 2,
+      "player": {
+        "id": 582244218,
+        "name": "Germany Player 19"
+      },
+      "second": 9,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:65:09.000",
+      "carry": {
+        "end_location": [
+          0,
+          15
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "16cca5ac35378d648702221cd5927ef04e7e2b3b9c9076bb94c0e3ded7fa6566",
+      "index": 272,
+      "location": [
+        42,
+        27
+      ],
+      "minute": 65,
+      "period": 2,
+      "player": {
+        "id": 437156719,
+        "name": "Curaçao Player 20"
+      },
+      "second": 25,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:65:25.000",
+      "carry": {
+        "end_location": [
+          41,
+          28
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "5bd9b15a17ae9f1c0b3028ac1873a8840549ff8a31ef654eafbe5c500b6fe1ca",
+      "index": 273,
+      "location": [
+        75,
+        3
       ],
       "minute": 65,
       "period": 2,
@@ -8700,23 +8700,18 @@
         "name": "Germany"
       },
       "timestamp": "00:65:40.000",
-      "carry": {
-        "end_location": [
-          0,
-          15
-        ]
-      },
+      "foul_committed": {},
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "176869bd4264103740b9d39fa519ef179f92717ade6ed8bf59249589e99d925a",
+      "id": "08a6d16844c7bea81de42547e23c562c8a16b715d791c139158592bd0a92d955",
       "index": 274,
       "location": [
-        42,
-        27
+        116,
+        13
       ],
       "minute": 65,
       "period": 2,
@@ -8730,23 +8725,27 @@
         "name": "Curaçao"
       },
       "timestamp": "00:65:56.000",
-      "carry": {
-        "end_location": [
-          41,
-          28
-        ]
+      "duel": {
+        "outcome": {
+          "id": 4,
+          "name": "Won"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
+        }
       },
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 4,
+        "name": "Duel"
       }
     },
     {
       "id": "3f9443703b1710fe8ee1580cc8107148cb864d72d74c2adbae3bfd32d2a093c2",
       "index": 275,
       "location": [
-        75,
-        3
+        80,
+        66
       ],
       "minute": 66,
       "period": 2,
@@ -8767,11 +8766,11 @@
       }
     },
     {
-      "id": "5a0f24ddf273a638599eff7f793a37f0b7c506d32492a02457494b0146f9e298",
+      "id": "8ea7272c6d20b0874b0a148e53d11565ee89aeb63e828882f3e9f86dd90cfc6b",
       "index": 276,
       "location": [
-        116,
-        13
+        118,
+        70
       ],
       "minute": 66,
       "period": 2,
@@ -8785,27 +8784,23 @@
         "name": "Curaçao"
       },
       "timestamp": "00:66:27.000",
-      "duel": {
-        "outcome": {
-          "id": 4,
-          "name": "Won"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
+      "substitution": {
+        "replacement": {
+          "id": 437156708,
+          "name": "Curaçao Player 9"
         }
       },
       "type": {
-        "id": 4,
-        "name": "Duel"
+        "id": 19,
+        "name": "Substitution"
       }
     },
     {
       "id": "f474a1ba20b1f6f8ed7ea0905ab4278a7c89dddb7576a8489c99ab60cac6234d",
       "index": 277,
       "location": [
-        88,
-        58
+        111,
+        44
       ],
       "minute": 66,
       "period": 2,
@@ -8826,10 +8821,10 @@
           1.2
         ],
         "outcome": {
-          "id": 100,
-          "name": "Saved"
+          "id": 98,
+          "name": "Off T"
         },
-        "statsbomb_xg": 0.12
+        "statsbomb_xg": 0.06
       },
       "type": {
         "id": 16,
@@ -8837,10 +8832,10 @@
       }
     },
     {
-      "id": "5aad8a08dec3f75956b86b8d61f11a238828ab7a34401b5faa4b1b0331b4f3ce",
+      "id": "0d3b4cf39b51a92bda2f790feceb9acc82f324a622cdeb18f03fc091ea9a7f98",
       "index": 278,
       "location": [
-        105,
+        81,
         16
       ],
       "minute": 66,
@@ -8855,32 +8850,23 @@
         "name": "Germany"
       },
       "timestamp": "00:66:59.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          106,
-          12
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244203,
-          "name": "Germany Player 4"
-        },
-        "type": {
-          "id": 62,
-          "name": "Free Kick"
-        }
+          72,
+          15
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
       "id": "91104fe0c4b38e36e51643a1314f30e1b5ab33a5d6eec583ba54964aa12d677e",
       "index": 279,
       "location": [
-        101,
-        54
+        33,
+        9
       ],
       "minute": 67,
       "period": 2,
@@ -8896,8 +8882,8 @@
       "timestamp": "00:67:15.000",
       "pass": {
         "end_location": [
-          95,
-          47
+          34,
+          7
         ],
         "outcome": null,
         "recipient": {
@@ -8911,43 +8897,8 @@
       }
     },
     {
-      "id": "8a7924d17d20e89330d880e25489a69097f67283f5ca25055fb69fc931c000fd",
+      "id": "38803aa6d12e890e9b7e756bccb8eedd93d3b95961ed9c997a35771f55ce4432",
       "index": 280,
-      "location": [
-        33,
-        9
-      ],
-      "minute": 67,
-      "period": 2,
-      "player": {
-        "id": 582244204,
-        "name": "Germany Player 5"
-      },
-      "second": 30,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:67:30.000",
-      "pass": {
-        "end_location": [
-          34,
-          7
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244205,
-          "name": "Germany Player 6"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "d90db81e335859c9c7e993019614475a132c91ea3b15a31b502f88a492e78ba1",
-      "index": 281,
       "location": [
         104,
         28
@@ -8955,15 +8906,15 @@
       "minute": 67,
       "period": 2,
       "player": {
-        "id": 437156705,
-        "name": "Curaçao Player 6"
+        "id": 437156704,
+        "name": "Curaçao Player 5"
       },
-      "second": 46,
+      "second": 30,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:67:46.000",
+      "timestamp": "00:67:30.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -8971,11 +8922,35 @@
       }
     },
     {
-      "id": "03006524c7990bb245e4f139fdedb33a4e3212b1a840cbfd2a16271b4da3a16d",
-      "index": 282,
+      "id": "b4ee55494dae430ccc09c51d26519d3e540081b5f8fa36cf6422891aac83c641",
+      "index": 281,
       "location": [
         111,
         79
+      ],
+      "minute": 67,
+      "period": 2,
+      "player": {
+        "id": 582244205,
+        "name": "Germany Player 6"
+      },
+      "second": 46,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:67:46.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "1ff63d8828e9e7b48e0ebdf4281d96b43ed12a6a714da18331ac2d8f2e4b3cb8",
+      "index": 282,
+      "location": [
+        119,
+        73
       ],
       "minute": 68,
       "period": 2,
@@ -8989,30 +8964,6 @@
         "name": "Germany"
       },
       "timestamp": "00:68:02.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "84b1fd161830e797921f6688c22b1736bf044b891e3fc242594de70f5173c4f3",
-      "index": 283,
-      "location": [
-        119,
-        73
-      ],
-      "minute": 68,
-      "period": 2,
-      "player": {
-        "id": 582244207,
-        "name": "Germany Player 8"
-      },
-      "second": 17,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:68:17.000",
       "carry": {
         "end_location": [
           120,
@@ -9025,8 +8976,8 @@
       }
     },
     {
-      "id": "df47022d5df118f1a2885fd6ebc82ffd8740ce5b38ba9c82e54953a57a6ae78d",
-      "index": 284,
+      "id": "df414522c0664373a71753aa326ff93a5f5fccc47a4e36d8f18f449ff9555abc",
+      "index": 283,
       "location": [
         34,
         29
@@ -9034,15 +8985,15 @@
       "minute": 68,
       "period": 2,
       "player": {
-        "id": 437156708,
-        "name": "Curaçao Player 9"
+        "id": 437156707,
+        "name": "Curaçao Player 8"
       },
-      "second": 33,
+      "second": 17,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:68:33.000",
+      "timestamp": "00:68:17.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -9059,8 +9010,8 @@
       }
     },
     {
-      "id": "0f3ab9316e8ac4ff96151515e4042eb6256dd208921539f2b175cb4dbc8e8c2c",
-      "index": 285,
+      "id": "f827d42e1a5c8982517b938dae8649543f471d16d758a81257b263e534ca3577",
+      "index": 284,
       "location": [
         23,
         38
@@ -9068,19 +9019,19 @@
       "minute": 68,
       "period": 2,
       "player": {
-        "id": 582244209,
-        "name": "Germany Player 10"
+        "id": 582244208,
+        "name": "Germany Player 9"
       },
-      "second": 49,
+      "second": 33,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:68:49.000",
+      "timestamp": "00:68:33.000",
       "substitution": {
         "replacement": {
-          "id": 582244217,
-          "name": "Germany Player 18"
+          "id": 582244216,
+          "name": "Germany Player 17"
         }
       },
       "type": {
@@ -9089,24 +9040,24 @@
       }
     },
     {
-      "id": "a2bd166466ef5b4bcc999feffc4f82ed7d21cd440132f1e1c708a0a8db1d0925",
-      "index": 286,
+      "id": "44b350779e40a78449b39450a75d3a1b210e7e435bb21fb60da174443e32cd2a",
+      "index": 285,
       "location": [
         34,
         2
       ],
-      "minute": 69,
+      "minute": 68,
       "period": 2,
       "player": {
-        "id": 437156710,
-        "name": "Curaçao Player 11"
+        "id": 437156709,
+        "name": "Curaçao Player 10"
       },
-      "second": 5,
+      "second": 49,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:69:05.000",
+      "timestamp": "00:68:49.000",
       "pass": {
         "end_location": [
           42,
@@ -9114,8 +9065,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156711,
-          "name": "Curaçao Player 12"
+          "id": 437156710,
+          "name": "Curaçao Player 11"
         }
       },
       "type": {
@@ -9124,11 +9075,46 @@
       }
     },
     {
-      "id": "fcf5d25f55c98faf8b5af73af56da30ce6f2538a23d4cebee914d17735f143e8",
-      "index": 287,
+      "id": "a2bd166466ef5b4bcc999feffc4f82ed7d21cd440132f1e1c708a0a8db1d0925",
+      "index": 286,
       "location": [
         26,
         13
+      ],
+      "minute": 69,
+      "period": 2,
+      "player": {
+        "id": 582244210,
+        "name": "Germany Player 11"
+      },
+      "second": 5,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:69:05.000",
+      "pass": {
+        "end_location": [
+          31,
+          20
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244211,
+          "name": "Germany Player 12"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "110fa3d2e4b2ea70e0dd70186e7e605bea2b11fa4a834e4940fe8cf8e8fe320c",
+      "index": 287,
+      "location": [
+        117,
+        29
       ],
       "minute": 69,
       "period": 2,
@@ -9142,28 +9128,23 @@
         "name": "Germany"
       },
       "timestamp": "00:69:20.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          31,
-          20
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244212,
-          "name": "Germany Player 13"
-        }
+          112,
+          35
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "33fc3e571b9c384a60af96b178ec515639c26c65d708c72fa3b82867ba7301d7",
+      "id": "12b3b0bb42cdedd5c5d475706270c59a373010ba35ac335a95772b7615c0a7bf",
       "index": 288,
       "location": [
-        117,
-        29
+        60,
+        33
       ],
       "minute": 69,
       "period": 2,
@@ -9177,23 +9158,18 @@
         "name": "Germany"
       },
       "timestamp": "00:69:36.000",
-      "carry": {
-        "end_location": [
-          112,
-          35
-        ]
-      },
+      "foul_committed": {},
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
-      "id": "5df9bb768081065e4d05f5ac08460e9e8ff00d830802a0edd3427abb595d7c16",
+      "id": "7fa29724660425bc7a9a00360dc5b23fee73ff7b6358d59213bf40c016632896",
       "index": 289,
       "location": [
-        60,
-        33
+        116,
+        14
       ],
       "minute": 69,
       "period": 2,
@@ -9207,31 +9183,6 @@
         "name": "Germany"
       },
       "timestamp": "00:69:52.000",
-      "foul_committed": {},
-      "type": {
-        "id": 22,
-        "name": "Foul Committed"
-      }
-    },
-    {
-      "id": "0496751c7352e555db31544a4ae013bbf4968df523399738d51c7b9f4454c7fe",
-      "index": 290,
-      "location": [
-        116,
-        14
-      ],
-      "minute": 70,
-      "period": 2,
-      "player": {
-        "id": 582244214,
-        "name": "Germany Player 15"
-      },
-      "second": 7,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:70:07.000",
       "carry": {
         "end_location": [
           115,
@@ -9244,11 +9195,36 @@
       }
     },
     {
-      "id": "67f915c6bd4ffafb38f98c40bf0601dd7687f080067f326a2f497d52e4531da6",
-      "index": 291,
+      "id": "979467704139372b0ffb0615ab4cce57b85b628b0ba3861ebef07e8cfddbf303",
+      "index": 290,
       "location": [
         41,
         39
+      ],
+      "minute": 70,
+      "period": 2,
+      "player": {
+        "id": 437156714,
+        "name": "Curaçao Player 15"
+      },
+      "second": 7,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:70:07.000",
+      "pressure": {},
+      "type": {
+        "id": 17,
+        "name": "Pressure"
+      }
+    },
+    {
+      "id": "67f915c6bd4ffafb38f98c40bf0601dd7687f080067f326a2f497d52e4531da6",
+      "index": 291,
+      "location": [
+        28,
+        49
       ],
       "minute": 70,
       "period": 2,
@@ -9269,11 +9245,11 @@
       }
     },
     {
-      "id": "8e804083120b5ea3d8286c75d3fba6cf805b9d5d82bec3db34c8b4891a0c9352",
+      "id": "08b83e6aad876d214fbd81bb01df674334565ea63ad6dea1032fb8f6242b077f",
       "index": 292,
       "location": [
-        28,
-        49
+        32,
+        20
       ],
       "minute": 70,
       "period": 2,
@@ -9287,31 +9263,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:70:39.000",
-      "pressure": {},
-      "type": {
-        "id": 17,
-        "name": "Pressure"
-      }
-    },
-    {
-      "id": "5a56e5102574b5dbe8d5d5b2399de85e4748f7d2dbda8be30ac3f8d9a0ab25aa",
-      "index": 293,
-      "location": [
-        32,
-        20
-      ],
-      "minute": 70,
-      "period": 2,
-      "player": {
-        "id": 437156717,
-        "name": "Curaçao Player 18"
-      },
-      "second": 54,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:70:54.000",
       "shot": {
         "end_location": [
           0,
@@ -9330,11 +9281,46 @@
       }
     },
     {
-      "id": "2606333c320671bfe9253e636a487f39f3b154593ed470494fd3de68431fd7ba",
-      "index": 294,
+      "id": "974fdf38a93fc9d2be46b06a1cafb32a6e7abd946a3bf68c19c22f9507ae5c68",
+      "index": 293,
       "location": [
         40,
         69
+      ],
+      "minute": 70,
+      "period": 2,
+      "player": {
+        "id": 437156717,
+        "name": "Curaçao Player 18"
+      },
+      "second": 54,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:70:54.000",
+      "pass": {
+        "end_location": [
+          43,
+          71
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156718,
+          "name": "Curaçao Player 19"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "2606333c320671bfe9253e636a487f39f3b154593ed470494fd3de68431fd7ba",
+      "index": 294,
+      "location": [
+        17,
+        8
       ],
       "minute": 71,
       "period": 2,
@@ -9350,8 +9336,8 @@
       "timestamp": "00:71:10.000",
       "pass": {
         "end_location": [
-          43,
-          71
+          18,
+          9
         ],
         "outcome": null,
         "recipient": {
@@ -9368,8 +9354,8 @@
       "id": "e34dceb4ad039fbc15e03766078d4f6a133361a9e2b01b8caa7875868855df4e",
       "index": 295,
       "location": [
-        17,
-        8
+        71,
+        54
       ],
       "minute": 71,
       "period": 2,
@@ -9385,8 +9371,8 @@
       "timestamp": "00:71:26.000",
       "pass": {
         "end_location": [
-          18,
-          9
+          68,
+          49
         ],
         "outcome": null,
         "recipient": {
@@ -9400,43 +9386,8 @@
       }
     },
     {
-      "id": "a2b4b4b36aed622088b7e8e11e1d188e42e4ea6e496af1593a9a1f4a034fdd17",
+      "id": "6f7fce562ed3492e6d68b4737c189c39e0b6c4eb53420d8150bb664901f8e135",
       "index": 296,
-      "location": [
-        71,
-        54
-      ],
-      "minute": 71,
-      "period": 2,
-      "player": {
-        "id": 437156720,
-        "name": "Curaçao Player 21"
-      },
-      "second": 42,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:71:42.000",
-      "pass": {
-        "end_location": [
-          68,
-          49
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156721,
-          "name": "Curaçao Player 22"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "670bf3987ddcc974fb6230f3ff88c7fa3f089418d7564cfbfdb3e51e05114175",
-      "index": 297,
       "location": [
         81,
         56
@@ -9444,15 +9395,15 @@
       "minute": 71,
       "period": 2,
       "player": {
-        "id": 582244221,
-        "name": "Germany Player 22"
+        "id": 582244220,
+        "name": "Germany Player 21"
       },
-      "second": 57,
+      "second": 42,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:71:57.000",
+      "timestamp": "00:71:42.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -9469,11 +9420,41 @@
       }
     },
     {
-      "id": "270577de5824b4c62b39bebe75fa6dfe6cf14d5efb25418d960635382f1b568f",
-      "index": 298,
+      "id": "e00803e6c2dc95f7fe0fee1f751e38b5c326752e776e17ef6fd745f761d5abfc",
+      "index": 297,
       "location": [
         70,
         30
+      ],
+      "minute": 71,
+      "period": 2,
+      "player": {
+        "id": 437156721,
+        "name": "Curaçao Player 22"
+      },
+      "second": 57,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:71:57.000",
+      "carry": {
+        "end_location": [
+          62,
+          22
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "b8d1a5cc240df863b405e37b99c75e42ab74471d8b081749a3b6b22ad9fd4906",
+      "index": 298,
+      "location": [
+        42,
+        47
       ],
       "minute": 72,
       "period": 2,
@@ -9487,44 +9468,14 @@
         "name": "Curaçao"
       },
       "timestamp": "00:72:13.000",
-      "carry": {
-        "end_location": [
-          62,
-          22
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "ec0f296e8ac85ca71428ec44fa3d39a9240aff77589ea32c0b8f31c51825a787",
-      "index": 299,
-      "location": [
-        42,
-        47
-      ],
-      "minute": 72,
-      "period": 2,
-      "player": {
-        "id": 437156700,
-        "name": "Curaçao Player 1"
-      },
-      "second": 29,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:72:29.000",
       "type": {
         "id": 42,
         "name": "Ball Receipt"
       }
     },
     {
-      "id": "c5a6a241080d4496025927b46d037d3a8910c26a9ff40ccdbb3977203e279bbf",
-      "index": 300,
+      "id": "79d0edfc8c73bb82914427a6a387bde63d3ac36556b7bb9cff84d9044f2138fa",
+      "index": 299,
       "location": [
         16,
         38
@@ -9532,15 +9483,15 @@
       "minute": 72,
       "period": 2,
       "player": {
-        "id": 582244201,
-        "name": "Germany Player 2"
+        "id": 582244200,
+        "name": "Germany Player 1"
       },
-      "second": 44,
+      "second": 29,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:72:44.000",
+      "timestamp": "00:72:29.000",
       "pass": {
         "end_location": [
           12,
@@ -9551,8 +9502,8 @@
           "name": "Incomplete"
         },
         "recipient": {
-          "id": 582244202,
-          "name": "Germany Player 3"
+          "id": 582244201,
+          "name": "Germany Player 2"
         }
       },
       "type": {
@@ -9561,11 +9512,35 @@
       }
     },
     {
-      "id": "8a235b84b8a23a757fda72dd708e96c5c77f16e18a5ef11de6c3be9911550726",
-      "index": 301,
+      "id": "597bd58c866e67820f093dd8c808b785c41139143cf4f8625db75f3660be6017",
+      "index": 300,
       "location": [
         102,
         15
+      ],
+      "minute": 72,
+      "period": 2,
+      "player": {
+        "id": 437156701,
+        "name": "Curaçao Player 2"
+      },
+      "second": 44,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:72:44.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "a5e8c9b0f5d2d474104fdd9b1138815a63ffd873bf061963fc8d87ddde5f08e0",
+      "index": 301,
+      "location": [
+        26,
+        79
       ],
       "minute": 73,
       "period": 2,
@@ -9579,17 +9554,23 @@
         "name": "Curaçao"
       },
       "timestamp": "00:73:00.000",
+      "carry": {
+        "end_location": [
+          21,
+          80
+        ]
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "54e92dac24f314af23ce76a712c3dec412b5237f668a161eab315bda859c5571",
+      "id": "d77572a9bb95387b375d8257932efd516e9ebff40528be4c15da0f63d4f84076",
       "index": 302,
       "location": [
-        26,
-        79
+        19,
+        37
       ],
       "minute": 73,
       "period": 2,
@@ -9603,36 +9584,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:73:16.000",
-      "carry": {
-        "end_location": [
-          21,
-          80
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "46722523ded0b23892e33e31f63359a0a30a6c4b2f88c729e0078f8fbb9502c7",
-      "index": 303,
-      "location": [
-        19,
-        37
-      ],
-      "minute": 73,
-      "period": 2,
-      "player": {
-        "id": 437156704,
-        "name": "Curaçao Player 5"
-      },
-      "second": 32,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:73:32.000",
       "shot": {
         "end_location": [
           0,
@@ -9651,8 +9602,8 @@
       }
     },
     {
-      "id": "66c5817088f12b3eaec04f6aec099ddd3de9358f5ad297e75b402ce3c9690144",
-      "index": 304,
+      "id": "13f397f03fe5cda4d6df25725841f47195f597af63d5f7839015457d63c0bd98",
+      "index": 303,
       "location": [
         18,
         11
@@ -9660,15 +9611,15 @@
       "minute": 73,
       "period": 2,
       "player": {
-        "id": 582244205,
-        "name": "Germany Player 6"
+        "id": 582244204,
+        "name": "Germany Player 5"
       },
-      "second": 47,
+      "second": 32,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:73:47.000",
+      "timestamp": "00:73:32.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -9685,24 +9636,24 @@
       }
     },
     {
-      "id": "cd7b5619a14c50accac1fbb24b825bce1b767088806c076cf74f01ed1216439c",
-      "index": 305,
+      "id": "95a06bafb59922a27079340d4acebe9bdd85a61d84eacff8e3cf27728934b442",
+      "index": 304,
       "location": [
         81,
         26
       ],
-      "minute": 74,
+      "minute": 73,
       "period": 2,
       "player": {
-        "id": 437156706,
-        "name": "Curaçao Player 7"
+        "id": 437156705,
+        "name": "Curaçao Player 6"
       },
-      "second": 3,
+      "second": 47,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:74:03.000",
+      "timestamp": "00:73:47.000",
       "pass": {
         "end_location": [
           74,
@@ -9710,8 +9661,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156707,
-          "name": "Curaçao Player 8"
+          "id": 437156706,
+          "name": "Curaçao Player 7"
         }
       },
       "type": {
@@ -9720,11 +9671,35 @@
       }
     },
     {
-      "id": "f34503be4201cf9d3d253691662d32e6fd40dd5fc05dc1b8927068b2c5601de5",
-      "index": 306,
+      "id": "e1c172b4c0e0f5e24abd6e440bb19e34596716aadbab7208cb56be2f846c8866",
+      "index": 305,
       "location": [
         79,
         25
+      ],
+      "minute": 74,
+      "period": 2,
+      "player": {
+        "id": 582244206,
+        "name": "Germany Player 7"
+      },
+      "second": 3,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:74:03.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "685d8fc4b7200368efd0568f071bc5d9293a7165e76bef13fb3768e44be74648",
+      "index": 306,
+      "location": [
+        49,
+        46
       ],
       "minute": 74,
       "period": 2,
@@ -9738,17 +9713,18 @@
         "name": "Germany"
       },
       "timestamp": "00:74:19.000",
+      "foul_committed": {},
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 22,
+        "name": "Foul Committed"
       }
     },
     {
       "id": "04f05cbfb258fe24ec68974c47e8e96446b1276276c88f0b7459e0666391cc93",
       "index": 307,
       "location": [
-        16,
-        43
+        22,
+        27
       ],
       "minute": 74,
       "period": 2,
@@ -9772,7 +9748,7 @@
           "id": 97,
           "name": "Goal"
         },
-        "statsbomb_xg": 0.29
+        "statsbomb_xg": 0.17
       },
       "type": {
         "id": 16,
@@ -9780,49 +9756,24 @@
       }
     },
     {
-      "id": "c43b145395267dbebebd1ed7a4699e6ad1981743ae60bb87d4151f62eb5df7f4",
+      "id": "d232a8df2a208ed2d50ed9d0fc4b0c95c6514a8dd4d275bcd235acfaa7722b02",
       "index": 308,
-      "location": [
-        74,
-        14
-      ],
-      "minute": 74,
-      "period": 2,
-      "player": {
-        "id": 437156709,
-        "name": "Curaçao Player 10"
-      },
-      "second": 50,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:74:50.000",
-      "foul_committed": {},
-      "type": {
-        "id": 22,
-        "name": "Foul Committed"
-      }
-    },
-    {
-      "id": "04b145d707cc012e85cb314ea9f819133e5adc3a170f617b21232e10b2b42c0a",
-      "index": 309,
       "location": [
         107,
         35
       ],
-      "minute": 75,
+      "minute": 74,
       "period": 2,
       "player": {
-        "id": 582244210,
-        "name": "Germany Player 11"
+        "id": 582244209,
+        "name": "Germany Player 10"
       },
-      "second": 6,
+      "second": 50,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:75:06.000",
+      "timestamp": "00:74:50.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -9839,11 +9790,46 @@
       }
     },
     {
-      "id": "cfc2bfcd78a74d3c887a77f0199acea3acf89b1fe97ebf6667106220ac0e56d2",
-      "index": 310,
+      "id": "22430a4e12c615e73c8977020bb399e4d8a438808446d9280d266532ecdda8f3",
+      "index": 309,
       "location": [
         36,
         54
+      ],
+      "minute": 75,
+      "period": 2,
+      "player": {
+        "id": 437156710,
+        "name": "Curaçao Player 11"
+      },
+      "second": 6,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:75:06.000",
+      "pass": {
+        "end_location": [
+          45,
+          48
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156711,
+          "name": "Curaçao Player 12"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "cfc2bfcd78a74d3c887a77f0199acea3acf89b1fe97ebf6667106220ac0e56d2",
+      "index": 310,
+      "location": [
+        106,
+        5
       ],
       "minute": 75,
       "period": 2,
@@ -9859,8 +9845,8 @@
       "timestamp": "00:75:21.000",
       "pass": {
         "end_location": [
-          45,
-          48
+          112,
+          6
         ],
         "outcome": null,
         "recipient": {
@@ -9877,8 +9863,8 @@
       "id": "10450919cba4a682257b66b10450a62c45702e429773c4773bb918527b83f753",
       "index": 311,
       "location": [
-        106,
-        5
+        6,
+        76
       ],
       "minute": 75,
       "period": 2,
@@ -9894,10 +9880,13 @@
       "timestamp": "00:75:37.000",
       "pass": {
         "end_location": [
-          112,
-          6
+          7,
+          80
         ],
-        "outcome": null,
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
         "recipient": {
           "id": 437156713,
           "name": "Curaçao Player 14"
@@ -9909,11 +9898,11 @@
       }
     },
     {
-      "id": "0b8137b93499bbd4b34f23d0e175cd41cac3a2caeb24e241017fc10a50d7b939",
+      "id": "11ecd88e8f84c087e928799540c671e44681534cca255732465aeeee39d9a715",
       "index": 312,
       "location": [
-        6,
-        76
+        103,
+        15
       ],
       "minute": 75,
       "period": 2,
@@ -9927,31 +9916,17 @@
         "name": "Curaçao"
       },
       "timestamp": "00:75:53.000",
-      "pass": {
-        "end_location": [
-          7,
-          80
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 437156714,
-          "name": "Curaçao Player 15"
-        }
-      },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
-      "id": "8330d1910641a4bf59180e06bcf42245d9832b2562467d436ae3d995f9f23409",
+      "id": "b098040ae2831ed8b39e3b84d9f270dd07fc8ad62652763dc0fcb9e60e3d11a2",
       "index": 313,
       "location": [
-        103,
-        15
+        104,
+        49
       ],
       "minute": 76,
       "period": 2,
@@ -9966,16 +9941,16 @@
       },
       "timestamp": "00:76:09.000",
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 23,
+        "name": "Goal Keeper"
       }
     },
     {
-      "id": "42f63507f3f7ed9afffc3dea3736734338c4bc990232d5c664fb2fd45b421739",
+      "id": "694c8167ecd45541885051dbbf50ab2106cbbe84227d36297a85cca980df51d2",
       "index": 314,
       "location": [
-        104,
-        49
+        86,
+        78
       ],
       "minute": 76,
       "period": 2,
@@ -9989,17 +9964,31 @@
         "name": "Curaçao"
       },
       "timestamp": "00:76:24.000",
+      "pass": {
+        "end_location": [
+          92,
+          80
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 437156716,
+          "name": "Curaçao Player 17"
+        }
+      },
       "type": {
-        "id": 23,
-        "name": "Goal Keeper"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "6115ba65d53572450b4a76cf7ab144c2e3df7b0a33bcb675eb52e8983cca6c27",
+      "id": "525a593a5a8ebbaf9be66c9ef513914932e5dfd7afcb324d7b251a8ce4651d91",
       "index": 315,
       "location": [
-        86,
-        78
+        12,
+        4
       ],
       "minute": 76,
       "period": 2,
@@ -10013,44 +10002,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:76:40.000",
-      "pass": {
-        "end_location": [
-          92,
-          80
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 437156717,
-          "name": "Curaçao Player 18"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "98afa0e1741f9c6f6f3674c67c372ac5e1e2d8e8682d1ee54a19c85313271b13",
-      "index": 316,
-      "location": [
-        12,
-        4
-      ],
-      "minute": 76,
-      "period": 2,
-      "player": {
-        "id": 437156717,
-        "name": "Curaçao Player 18"
-      },
-      "second": 56,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:76:56.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -10067,11 +10018,41 @@
       }
     },
     {
-      "id": "c409a4d743438996521510e113b5591e2fdf9119f513b57d3f1cb04dceddee44",
-      "index": 317,
+      "id": "fc6315f5f3424f980bf996e581c7eb13806eeadee5532f6bcdbadd884a409da9",
+      "index": 316,
       "location": [
         64,
         69
+      ],
+      "minute": 76,
+      "period": 2,
+      "player": {
+        "id": 437156717,
+        "name": "Curaçao Player 18"
+      },
+      "second": 56,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:76:56.000",
+      "carry": {
+        "end_location": [
+          71,
+          75
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "c409a4d743438996521510e113b5591e2fdf9119f513b57d3f1cb04dceddee44",
+      "index": 317,
+      "location": [
+        15,
+        37
       ],
       "minute": 77,
       "period": 2,
@@ -10087,8 +10068,8 @@
       "timestamp": "00:77:11.000",
       "carry": {
         "end_location": [
-          71,
-          75
+          8,
+          40
         ]
       },
       "type": {
@@ -10097,11 +10078,11 @@
       }
     },
     {
-      "id": "4dcd34776ef298d0e3983c6b4596f5a7cdeebc1d1457048ad520e05c75049c2e",
+      "id": "85d837c6f19e05211fca39cc27e12d2e7ec771c6b52fdbe93149477e8fa791c4",
       "index": 318,
       "location": [
-        15,
-        37
+        104,
+        70
       ],
       "minute": 77,
       "period": 2,
@@ -10115,36 +10096,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:77:27.000",
-      "carry": {
-        "end_location": [
-          8,
-          40
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "5783698b14077e245cddee0b19bba90978ff17fd733eb6efda33af4a78af3514",
-      "index": 319,
-      "location": [
-        104,
-        70
-      ],
-      "minute": 77,
-      "period": 2,
-      "player": {
-        "id": 437156720,
-        "name": "Curaçao Player 21"
-      },
-      "second": 43,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:77:43.000",
       "pass": {
         "end_location": [
           111,
@@ -10152,12 +10103,47 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156721,
-          "name": "Curaçao Player 22"
+          "id": 437156720,
+          "name": "Curaçao Player 21"
         },
         "type": {
-          "id": 62,
-          "name": "Free Kick"
+          "id": 63,
+          "name": "Throw-in"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "796b5c62f7e899b522e1ec804bb38d2c47f81bd00dd3ad7af2eda4896ec87074",
+      "index": 319,
+      "location": [
+        76,
+        17
+      ],
+      "minute": 77,
+      "period": 2,
+      "player": {
+        "id": 582244220,
+        "name": "Germany Player 21"
+      },
+      "second": 43,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:77:43.000",
+      "pass": {
+        "end_location": [
+          80,
+          18
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244221,
+          "name": "Germany Player 22"
         }
       },
       "type": {
@@ -10169,8 +10155,8 @@
       "id": "e920596a86a4bde7865365fdf769df14c82b3bfc85fe6c284536e97ad9c74fbc",
       "index": 320,
       "location": [
-        76,
-        17
+        39,
+        35
       ],
       "minute": 77,
       "period": 2,
@@ -10186,8 +10172,8 @@
       "timestamp": "00:77:59.000",
       "pass": {
         "end_location": [
-          80,
-          18
+          39,
+          28
         ],
         "outcome": null,
         "recipient": {
@@ -10204,56 +10190,21 @@
       "id": "ff3c6b74f805100004c0a71e8138c021513b32638cb518e544c7b6c88fdaecb2",
       "index": 321,
       "location": [
-        39,
-        35
-      ],
-      "minute": 78,
-      "period": 2,
-      "player": {
-        "id": 582244222,
-        "name": "Germany Player 23"
-      },
-      "second": 14,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:78:14.000",
-      "pass": {
-        "end_location": [
-          39,
-          28
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244200,
-          "name": "Germany Player 1"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "0b055704ed03a0f6f363b00a7141d0f663a9d89e05c8a5c8c175b6ba293d6d7c",
-      "index": 322,
-      "location": [
         103,
         71
       ],
       "minute": 78,
       "period": 2,
       "player": {
-        "id": 437156700,
-        "name": "Curaçao Player 1"
+        "id": 437156722,
+        "name": "Curaçao Player 23"
       },
-      "second": 30,
+      "second": 14,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:78:30.000",
+      "timestamp": "00:78:14.000",
       "pass": {
         "end_location": [
           100,
@@ -10261,8 +10212,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156701,
-          "name": "Curaçao Player 2"
+          "id": 437156700,
+          "name": "Curaçao Player 1"
         }
       },
       "type": {
@@ -10271,8 +10222,8 @@
       }
     },
     {
-      "id": "d49f3942caab56051234fc7f7e047a12e85c512f078e3d311593c09812fe867f",
-      "index": 323,
+      "id": "bd6fd7bbd63dec6e139505afe08e29800e7c042ff90ccf9f1793321d9674ad64",
+      "index": 322,
       "location": [
         27,
         41
@@ -10280,15 +10231,15 @@
       "minute": 78,
       "period": 2,
       "player": {
-        "id": 582244201,
-        "name": "Germany Player 2"
+        "id": 582244200,
+        "name": "Germany Player 1"
       },
-      "second": 46,
+      "second": 30,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:78:46.000",
+      "timestamp": "00:78:30.000",
       "pressure": {},
       "type": {
         "id": 17,
@@ -10296,11 +10247,35 @@
       }
     },
     {
-      "id": "f0a93479d8850242ec04a9791a50395d69d823cb26e05c8edee42d58d73375ee",
-      "index": 324,
+      "id": "98e4e773043a4a469b78b4af2ec39f682d9f9226ab7f5bdec36a73fb9c2ebe7e",
+      "index": 323,
       "location": [
         23,
         74
+      ],
+      "minute": 78,
+      "period": 2,
+      "player": {
+        "id": 437156701,
+        "name": "Curaçao Player 2"
+      },
+      "second": 46,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:78:46.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "fe82420d1e5389d0ce59cd7ec420dfd7ac001be8a5bf6f40f0ef92b1b24ae9c4",
+      "index": 324,
+      "location": [
+        38,
+        45
       ],
       "minute": 79,
       "period": 2,
@@ -10314,17 +10289,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:79:01.000",
+      "pass": {
+        "end_location": [
+          41,
+          50
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156703,
+          "name": "Curaçao Player 4"
+        }
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "6d01a04689136b4474c272210e000e8c43362abd935047e65a4e0869756694e9",
       "index": 325,
       "location": [
-        38,
-        45
+        53,
+        29
       ],
       "minute": 79,
       "period": 2,
@@ -10340,8 +10326,8 @@
       "timestamp": "00:79:17.000",
       "pass": {
         "end_location": [
-          41,
-          50
+          61,
+          29
         ],
         "outcome": null,
         "recipient": {
@@ -10358,30 +10344,30 @@
       "id": "682910da1c1e293f5cec61e48b7278b7f1fe4cc5407da0b08b5074de4d97f33a",
       "index": 326,
       "location": [
-        53,
-        29
+        34,
+        46
       ],
       "minute": 79,
       "period": 2,
       "player": {
-        "id": 437156704,
-        "name": "Curaçao Player 5"
+        "id": 582244204,
+        "name": "Germany Player 5"
       },
       "second": 33,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:79:33.000",
       "pass": {
         "end_location": [
-          61,
-          29
+          31,
+          38
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156705,
-          "name": "Curaçao Player 6"
+          "id": 582244205,
+          "name": "Germany Player 6"
         }
       },
       "type": {
@@ -10390,11 +10376,11 @@
       }
     },
     {
-      "id": "5ef9362180b2a17802943d25e65cd2b1e6a83f27a05e5116e6fb11fe9d662c58",
+      "id": "1a6adc5d80429fe98a499132aec08525069ed914671eec60e98380ad0ccacff4",
       "index": 327,
       "location": [
-        34,
-        46
+        119,
+        17
       ],
       "minute": 79,
       "period": 2,
@@ -10408,15 +10394,42 @@
         "name": "Germany"
       },
       "timestamp": "00:79:49.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "bf20de8b86261acb990b06e2ad0eced7fbf4d2330fcf23342727f62cdba26adc",
+      "index": 328,
+      "location": [
+        22,
+        12
+      ],
+      "minute": 80,
+      "period": 2,
+      "player": {
+        "id": 437156706,
+        "name": "Curaçao Player 7"
+      },
+      "second": 4,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:80:04.000",
       "pass": {
         "end_location": [
-          31,
-          38
+          23,
+          17
         ],
-        "outcome": null,
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
         "recipient": {
-          "id": 582244206,
-          "name": "Germany Player 7"
+          "id": 437156707,
+          "name": "Curaçao Player 8"
         }
       },
       "type": {
@@ -10425,35 +10438,11 @@
       }
     },
     {
-      "id": "4ada5897a61c10508ec7078a97f95e711a6dfdd19e514e0a856019714f455a69",
-      "index": 328,
-      "location": [
-        119,
-        17
-      ],
-      "minute": 80,
-      "period": 2,
-      "player": {
-        "id": 582244206,
-        "name": "Germany Player 7"
-      },
-      "second": 4,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:80:04.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "3351b74f7dd750d4bc392e007df73387215d13f0e8ce09f01ae8ead1595e0d75",
+      "id": "7091abceae97a5474f0739657dca94c9d47737295d552fec9c8827c16a11a715",
       "index": 329,
       "location": [
-        22,
-        12
+        73,
+        76
       ],
       "minute": 80,
       "period": 2,
@@ -10467,31 +10456,17 @@
         "name": "Curaçao"
       },
       "timestamp": "00:80:20.000",
-      "pass": {
-        "end_location": [
-          23,
-          17
-        ],
-        "outcome": {
-          "id": 9,
-          "name": "Incomplete"
-        },
-        "recipient": {
-          "id": 437156708,
-          "name": "Curaçao Player 9"
-        }
-      },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
-      "id": "0771f0bb14d85960fb28dd8d5a82fed4828d6ef8537dc98b43324c5c19a089eb",
+      "id": "27b212dbb301773fb52ddc3ac5a03bfdd9c264f4430c25a93eea7b0401cc4345",
       "index": 330,
       "location": [
-        73,
-        76
+        113,
+        75
       ],
       "minute": 80,
       "period": 2,
@@ -10505,17 +10480,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:80:36.000",
+      "pass": {
+        "end_location": [
+          112,
+          76
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156709,
+          "name": "Curaçao Player 10"
+        }
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
       "id": "c2aff2604711b6f651128d9599e4eadf33cd0c4ea4dd279436c62839fd827c14",
       "index": 331,
       "location": [
-        113,
-        75
+        84,
+        37
       ],
       "minute": 80,
       "period": 2,
@@ -10531,8 +10517,8 @@
       "timestamp": "00:80:51.000",
       "pass": {
         "end_location": [
-          112,
-          76
+          74,
+          38
         ],
         "outcome": null,
         "recipient": {
@@ -10546,46 +10532,45 @@
       }
     },
     {
-      "id": "e246596e20e3800cafde7e620383351155179e8f5be1a1b4a280e8ead4edd599",
+      "id": "c83eaac2cda05762042d03cfb8953e3dd35cbe49bd3c716a2e69faebdac3a1ab",
       "index": 332,
       "location": [
-        84,
-        37
+        96,
+        7
       ],
       "minute": 81,
       "period": 2,
       "player": {
-        "id": 437156710,
-        "name": "Curaçao Player 11"
+        "id": 582244210,
+        "name": "Germany Player 11"
       },
       "second": 7,
       "team": {
-        "id": 4371567,
-        "name": "Curaçao"
+        "id": 5822442,
+        "name": "Germany"
       },
       "timestamp": "00:81:07.000",
-      "pass": {
-        "end_location": [
-          74,
-          38
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156711,
-          "name": "Curaçao Player 12"
+      "duel": {
+        "outcome": {
+          "id": 4,
+          "name": "Won"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
         }
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 4,
+        "name": "Duel"
       }
     },
     {
-      "id": "f398bf1bcd54f93c06d41d870fe34424393b9b5c7ab3ef0b3d6f33a087493692",
+      "id": "97abe613ad92be8b129ff3a4d3d8c720ec5d8ce39645e7358e00188fe9850517",
       "index": 333,
       "location": [
-        96,
-        7
+        55,
+        14
       ],
       "minute": 81,
       "period": 2,
@@ -10599,40 +10584,6 @@
         "name": "Germany"
       },
       "timestamp": "00:81:23.000",
-      "duel": {
-        "outcome": {
-          "id": 4,
-          "name": "Won"
-        },
-        "type": {
-          "id": 11,
-          "name": "Tackle"
-        }
-      },
-      "type": {
-        "id": 4,
-        "name": "Duel"
-      }
-    },
-    {
-      "id": "19a07fa9a95ccdcd1b383fb0c068f115760528cee1516ce9e6cd2f378e09ec5a",
-      "index": 334,
-      "location": [
-        55,
-        14
-      ],
-      "minute": 81,
-      "period": 2,
-      "player": {
-        "id": 582244212,
-        "name": "Germany Player 13"
-      },
-      "second": 38,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:81:38.000",
       "pass": {
         "end_location": [
           52,
@@ -10640,8 +10591,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244213,
-          "name": "Germany Player 14"
+          "id": 582244212,
+          "name": "Germany Player 13"
         }
       },
       "type": {
@@ -10650,8 +10601,8 @@
       }
     },
     {
-      "id": "9f3df76448b285df787f4560e3d6da47e07a123435f948be4eba1fad96cd2a66",
-      "index": 335,
+      "id": "19a07fa9a95ccdcd1b383fb0c068f115760528cee1516ce9e6cd2f378e09ec5a",
+      "index": 334,
       "location": [
         119,
         44
@@ -10659,15 +10610,15 @@
       "minute": 81,
       "period": 2,
       "player": {
-        "id": 437156713,
-        "name": "Curaçao Player 14"
+        "id": 437156712,
+        "name": "Curaçao Player 13"
       },
-      "second": 54,
+      "second": 38,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:81:54.000",
+      "timestamp": "00:81:38.000",
       "pass": {
         "end_location": [
           118,
@@ -10675,8 +10626,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156714,
-          "name": "Curaçao Player 15"
+          "id": 437156713,
+          "name": "Curaçao Player 14"
         }
       },
       "type": {
@@ -10685,24 +10636,24 @@
       }
     },
     {
-      "id": "668c58223d5467b00e627e51e70f2fc119f432580e462286f4197e0c7d0d3a26",
-      "index": 336,
+      "id": "a8a15f0dad8d9891bc85be918aeff2ac9c51aab4389a458358c322b437b33bf8",
+      "index": 335,
       "location": [
         8,
         15
       ],
-      "minute": 82,
+      "minute": 81,
       "period": 2,
       "player": {
-        "id": 582244214,
-        "name": "Germany Player 15"
+        "id": 582244213,
+        "name": "Germany Player 14"
       },
-      "second": 10,
+      "second": 54,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:82:10.000",
+      "timestamp": "00:81:54.000",
       "carry": {
         "end_location": [
           0,
@@ -10715,8 +10666,8 @@
       }
     },
     {
-      "id": "640fd92b4309e6850fb6d867c1451fabebf283dc2b455f0309374b220c42be5c",
-      "index": 337,
+      "id": "074a6574387fa36139024010c1d184b3ff8663bbf78db836feb73f3957985cb6",
+      "index": 336,
       "location": [
         93,
         49
@@ -10724,15 +10675,15 @@
       "minute": 82,
       "period": 2,
       "player": {
-        "id": 437156715,
-        "name": "Curaçao Player 16"
+        "id": 437156714,
+        "name": "Curaçao Player 15"
       },
-      "second": 26,
+      "second": 10,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:82:26.000",
+      "timestamp": "00:82:10.000",
       "pass": {
         "end_location": [
           94,
@@ -10740,8 +10691,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156716,
-          "name": "Curaçao Player 17"
+          "id": 437156715,
+          "name": "Curaçao Player 16"
         }
       },
       "type": {
@@ -10750,11 +10701,46 @@
       }
     },
     {
-      "id": "3e04cd0687acb3bfd5ef67eac8a4145f3a0c463a13239056e62ed83705f891ad",
-      "index": 338,
+      "id": "640fd92b4309e6850fb6d867c1451fabebf283dc2b455f0309374b220c42be5c",
+      "index": 337,
       "location": [
         4,
         77
+      ],
+      "minute": 82,
+      "period": 2,
+      "player": {
+        "id": 582244215,
+        "name": "Germany Player 16"
+      },
+      "second": 26,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:82:26.000",
+      "pass": {
+        "end_location": [
+          0,
+          80
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244216,
+          "name": "Germany Player 17"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "bbdc90ade2ea466f06bb37ca5defc2521b5806c8e1bf9374c2f9908a02150a51",
+      "index": 338,
+      "location": [
+        69,
+        48
       ],
       "minute": 82,
       "period": 2,
@@ -10768,41 +10754,6 @@
         "name": "Germany"
       },
       "timestamp": "00:82:41.000",
-      "pass": {
-        "end_location": [
-          0,
-          80
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244217,
-          "name": "Germany Player 18"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "81944a2110d50979c59519294c2e25250a589e52e8d1478761a3357f6594f37b",
-      "index": 339,
-      "location": [
-        69,
-        48
-      ],
-      "minute": 82,
-      "period": 2,
-      "player": {
-        "id": 582244217,
-        "name": "Germany Player 18"
-      },
-      "second": 57,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:82:57.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -10819,11 +10770,46 @@
       }
     },
     {
-      "id": "fe44053e354209697fe3edc808bf9147cf17a528278b513459609ce90d7c4bd4",
-      "index": 340,
+      "id": "ff3bf0127b2208c1722fc40dde63c81b20c077dbc343e422e23f703beb6b5181",
+      "index": 339,
       "location": [
         69,
         34
+      ],
+      "minute": 82,
+      "period": 2,
+      "player": {
+        "id": 437156717,
+        "name": "Curaçao Player 18"
+      },
+      "second": 57,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:82:57.000",
+      "pass": {
+        "end_location": [
+          70,
+          38
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156718,
+          "name": "Curaçao Player 19"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "387266181652128f70e921152bc4ec03c47d32120bf624cd68596ddb0094b9ce",
+      "index": 340,
+      "location": [
+        23,
+        18
       ],
       "minute": 83,
       "period": 2,
@@ -10837,41 +10823,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:83:13.000",
-      "pass": {
-        "end_location": [
-          70,
-          38
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156719,
-          "name": "Curaçao Player 20"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "3dc5e6f3b52f818f5f7aac89b317e5267dc82d1a6935888e857ea23498de4d5e",
-      "index": 341,
-      "location": [
-        23,
-        18
-      ],
-      "minute": 83,
-      "period": 2,
-      "player": {
-        "id": 437156719,
-        "name": "Curaçao Player 20"
-      },
-      "second": 28,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:83:28.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -10879,8 +10830,8 @@
       }
     },
     {
-      "id": "b6751c7699098a8930965788f88edc173c1b4708007956b07ce269101299335f",
-      "index": 342,
+      "id": "037690788a0b71fe03546ec30159d5546cacee4087f95d1bf44b283b597b1f92",
+      "index": 341,
       "location": [
         27,
         65
@@ -10888,15 +10839,15 @@
       "minute": 83,
       "period": 2,
       "player": {
-        "id": 582244220,
-        "name": "Germany Player 21"
+        "id": 582244219,
+        "name": "Germany Player 20"
       },
-      "second": 44,
+      "second": 28,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:83:44.000",
+      "timestamp": "00:83:28.000",
       "pass": {
         "end_location": [
           30,
@@ -10904,8 +10855,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244221,
-          "name": "Germany Player 22"
+          "id": 582244220,
+          "name": "Germany Player 21"
         }
       },
       "type": {
@@ -10914,24 +10865,24 @@
       }
     },
     {
-      "id": "74ead18da97d5fe2e14dd94a1c1e87b4fbf24ef698e2df7093bad35d546b6f1e",
-      "index": 343,
+      "id": "9be45f437289b0a03b4c1be7db21a41b891a077877995a3451682e50a97f2628",
+      "index": 342,
       "location": [
         12,
         35
       ],
-      "minute": 84,
+      "minute": 83,
       "period": 2,
       "player": {
-        "id": 437156721,
-        "name": "Curaçao Player 22"
+        "id": 437156720,
+        "name": "Curaçao Player 21"
       },
-      "second": 0,
+      "second": 44,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:84:00.000",
+      "timestamp": "00:83:44.000",
       "shot": {
         "end_location": [
           0,
@@ -10950,11 +10901,46 @@
       }
     },
     {
-      "id": "538f1997bcde440079540cdce8777929fe55843b37bc4f136c47a6b81cd92a59",
-      "index": 344,
+      "id": "0e5b0f2d76c0565c49023e60ee5ad834911f6802076504562c3386f7b42e1944",
+      "index": 343,
       "location": [
         81,
         22
+      ],
+      "minute": 84,
+      "period": 2,
+      "player": {
+        "id": 582244221,
+        "name": "Germany Player 22"
+      },
+      "second": 0,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:84:00.000",
+      "pass": {
+        "end_location": [
+          76,
+          24
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244222,
+          "name": "Germany Player 23"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "538f1997bcde440079540cdce8777929fe55843b37bc4f136c47a6b81cd92a59",
+      "index": 344,
+      "location": [
+        96,
+        79
       ],
       "minute": 84,
       "period": 2,
@@ -10970,8 +10956,8 @@
       "timestamp": "00:84:16.000",
       "pass": {
         "end_location": [
-          76,
-          24
+          102,
+          77
         ],
         "outcome": null,
         "recipient": {
@@ -10985,11 +10971,11 @@
       }
     },
     {
-      "id": "51942f882bee523e3bd96e32867a65ad514ca44668080943f3d3b46573871895",
+      "id": "73f90d0dc3f1733316a3e5f439bde2a93db3a851d642b99d66bdcd5e879edd42",
       "index": 345,
       "location": [
-        96,
-        79
+        64,
+        0
       ],
       "minute": 84,
       "period": 2,
@@ -11003,28 +10989,23 @@
         "name": "Germany"
       },
       "timestamp": "00:84:31.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          102,
-          77
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244201,
-          "name": "Germany Player 2"
-        }
+          73,
+          5
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
       "id": "677b81c48a11785d4c40629aa74d02db527d3891c238ebda5eba958e0807fcef",
       "index": 346,
       "location": [
-        64,
-        0
+        11,
+        53
       ],
       "minute": 84,
       "period": 2,
@@ -11040,36 +11021,6 @@
       "timestamp": "00:84:47.000",
       "carry": {
         "end_location": [
-          73,
-          5
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "24af4dea4991588488d922953eda2516ac8e648243ac3dfe1a79b6fb558ecaea",
-      "index": 347,
-      "location": [
-        11,
-        53
-      ],
-      "minute": 85,
-      "period": 2,
-      "player": {
-        "id": 582244202,
-        "name": "Germany Player 3"
-      },
-      "second": 3,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:85:03.000",
-      "carry": {
-        "end_location": [
           2,
           53
         ]
@@ -11080,11 +11031,47 @@
       }
     },
     {
-      "id": "5516ce085ec56f442e86c4227d9f35af039a78ed723c0b510e49f12e10bd93a2",
-      "index": 348,
+      "id": "80a81c29a93c86185c2daff9e9365a9be764c7613cd8897c47fe900bbc74989c",
+      "index": 347,
       "location": [
         5,
         22
+      ],
+      "minute": 85,
+      "period": 2,
+      "player": {
+        "id": 437156702,
+        "name": "Curaçao Player 3"
+      },
+      "second": 3,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:85:03.000",
+      "shot": {
+        "end_location": [
+          0,
+          40,
+          1.2
+        ],
+        "outcome": {
+          "id": 98,
+          "name": "Off T"
+        },
+        "statsbomb_xg": 0.05
+      },
+      "type": {
+        "id": 16,
+        "name": "Shot"
+      }
+    },
+    {
+      "id": "5516ce085ec56f442e86c4227d9f35af039a78ed723c0b510e49f12e10bd93a2",
+      "index": 348,
+      "location": [
+        21,
+        30
       ],
       "minute": 85,
       "period": 2,
@@ -11105,10 +11092,10 @@
           1.2
         ],
         "outcome": {
-          "id": 98,
-          "name": "Off T"
+          "id": 100,
+          "name": "Saved"
         },
-        "statsbomb_xg": 0.05
+        "statsbomb_xg": 0.2
       },
       "type": {
         "id": 16,
@@ -11116,11 +11103,11 @@
       }
     },
     {
-      "id": "cf758034ffe8e6187580823ea5d7c835726ea4dd379a08e07b8c52d82ef393cf",
+      "id": "376059afd4d1355f8b9d6e1e53fa10b75d8057075e699d2816db0f3b62d8ce9c",
       "index": 349,
       "location": [
-        21,
-        30
+        98,
+        20
       ],
       "minute": 85,
       "period": 2,
@@ -11134,29 +11121,17 @@
         "name": "Curaçao"
       },
       "timestamp": "00:85:34.000",
-      "shot": {
-        "end_location": [
-          0,
-          40,
-          1.2
-        ],
-        "outcome": {
-          "id": 100,
-          "name": "Saved"
-        },
-        "statsbomb_xg": 0.2
-      },
       "type": {
-        "id": 16,
-        "name": "Shot"
+        "id": 42,
+        "name": "Ball Receipt"
       }
     },
     {
-      "id": "b9400f20b336d1556c2c4c235787ca26c1dcdc49fc4701c44d9c9699dab058f6",
+      "id": "b4ff4eb0a1d52cbd4da9c156bb3871ef9cea8e85663799d22af83474749b321b",
       "index": 350,
       "location": [
-        98,
-        20
+        24,
+        41
       ],
       "minute": 85,
       "period": 2,
@@ -11170,17 +11145,28 @@
         "name": "Curaçao"
       },
       "timestamp": "00:85:50.000",
+      "pass": {
+        "end_location": [
+          32,
+          34
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156706,
+          "name": "Curaçao Player 7"
+        }
+      },
       "type": {
-        "id": 42,
-        "name": "Ball Receipt"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
-      "id": "65d1ee837791eaa5e9cdb02e8784369a48be413026490fa439c84d555b41c450",
+      "id": "aa3d5b055e532b4b5a995be16fd86822497fef1c6d89f359d9f6d8458403b211",
       "index": 351,
       "location": [
-        24,
-        41
+        25,
+        18
       ],
       "minute": 86,
       "period": 2,
@@ -11194,41 +11180,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:86:05.000",
-      "pass": {
-        "end_location": [
-          32,
-          34
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156707,
-          "name": "Curaçao Player 8"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "6574a3b22087653fc7cbcee6ab8c14cda95e727c41f5382756e2cb3ec824c679",
-      "index": 352,
-      "location": [
-        25,
-        18
-      ],
-      "minute": 86,
-      "period": 2,
-      "player": {
-        "id": 437156707,
-        "name": "Curaçao Player 8"
-      },
-      "second": 21,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:86:21.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -11245,8 +11196,8 @@
       }
     },
     {
-      "id": "b4a96157d3b20a46bbc1da2446b0cf54f08b79045d5090c42714e902525e54f7",
-      "index": 353,
+      "id": "3689e42b79e1def666efdbcf880e4340520b93fe4c08317555f462abbce6b113",
+      "index": 352,
       "location": [
         27,
         72
@@ -11254,23 +11205,23 @@
       "minute": 86,
       "period": 2,
       "player": {
-        "id": 582244208,
-        "name": "Germany Player 9"
+        "id": 582244207,
+        "name": "Germany Player 8"
       },
-      "second": 37,
+      "second": 21,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:86:37.000",
+      "timestamp": "00:86:21.000",
       "type": {
         "id": 42,
         "name": "Ball Receipt"
       }
     },
     {
-      "id": "140671629d4f861693f4f64527c88f4d18c62a1e4bf1bd1322c56289fb04d28e",
-      "index": 354,
+      "id": "f2427a560f602cfb0f1f412c9f78b8b254587b39ff476a8ceb572693a66137ce",
+      "index": 353,
       "location": [
         90,
         64
@@ -11278,15 +11229,15 @@
       "minute": 86,
       "period": 2,
       "player": {
-        "id": 437156709,
-        "name": "Curaçao Player 10"
+        "id": 437156708,
+        "name": "Curaçao Player 9"
       },
-      "second": 53,
+      "second": 37,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:86:53.000",
+      "timestamp": "00:86:37.000",
       "pass": {
         "end_location": [
           98,
@@ -11294,8 +11245,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156710,
-          "name": "Curaçao Player 11"
+          "id": 437156709,
+          "name": "Curaçao Player 10"
         }
       },
       "type": {
@@ -11304,24 +11255,24 @@
       }
     },
     {
-      "id": "890fd6f4b30ca06549bd5f47595ed0e664949c82cf5b8d607aa77ba80e098859",
-      "index": 355,
+      "id": "1186d96f2f375cb042a49bd7c6e96559e89542661efb62afb53ce6ba4416e915",
+      "index": 354,
       "location": [
         48,
         72
       ],
-      "minute": 87,
+      "minute": 86,
       "period": 2,
       "player": {
-        "id": 582244210,
-        "name": "Germany Player 11"
+        "id": 582244209,
+        "name": "Germany Player 10"
       },
-      "second": 8,
+      "second": 53,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:87:08.000",
+      "timestamp": "00:86:53.000",
       "pressure": {},
       "type": {
         "id": 17,
@@ -11329,8 +11280,8 @@
       }
     },
     {
-      "id": "59c23f1554d17ebaa25dd1793385adb556575b55896d3c6fbda4304a42caad0f",
-      "index": 356,
+      "id": "9c35849c6fdd43441882c26801391a57bebc7b8ecda6e4358a1a98e1175bd7f2",
+      "index": 355,
       "location": [
         17,
         57
@@ -11338,15 +11289,15 @@
       "minute": 87,
       "period": 2,
       "player": {
-        "id": 437156711,
-        "name": "Curaçao Player 12"
+        "id": 437156710,
+        "name": "Curaçao Player 11"
       },
-      "second": 24,
+      "second": 8,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:87:24.000",
+      "timestamp": "00:87:08.000",
       "shot": {
         "end_location": [
           0,
@@ -11365,8 +11316,8 @@
       }
     },
     {
-      "id": "11efa5bacaea0f47cd30c180ccff859e52e5d5f98af31a5dfdd202582b56188d",
-      "index": 357,
+      "id": "36cd828eca38cc554e4d60a29c1c89a628b10cac34cee641989c334f687e0273",
+      "index": 356,
       "location": [
         72,
         4
@@ -11374,15 +11325,15 @@
       "minute": 87,
       "period": 2,
       "player": {
-        "id": 437156712,
-        "name": "Curaçao Player 13"
+        "id": 437156711,
+        "name": "Curaçao Player 12"
       },
-      "second": 40,
+      "second": 24,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:87:40.000",
+      "timestamp": "00:87:24.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -11390,11 +11341,46 @@
       }
     },
     {
-      "id": "5fa5eb474f91c68178b7054d9cf46c89db2898e73ee862b1141b7cb869b2f942",
-      "index": 358,
+      "id": "4b21425472cc1a0c4757ba3ea8b513a73297589bdfb37ba72b5040fe1180ab9a",
+      "index": 357,
       "location": [
         9,
         52
+      ],
+      "minute": 87,
+      "period": 2,
+      "player": {
+        "id": 582244212,
+        "name": "Germany Player 13"
+      },
+      "second": 40,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:87:40.000",
+      "pass": {
+        "end_location": [
+          17,
+          48
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 582244213,
+          "name": "Germany Player 14"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "5fa5eb474f91c68178b7054d9cf46c89db2898e73ee862b1141b7cb869b2f942",
+      "index": 358,
+      "location": [
+        50,
+        56
       ],
       "minute": 87,
       "period": 2,
@@ -11410,8 +11396,8 @@
       "timestamp": "00:87:55.000",
       "pass": {
         "end_location": [
-          17,
-          48
+          43,
+          63
         ],
         "outcome": null,
         "recipient": {
@@ -11425,11 +11411,11 @@
       }
     },
     {
-      "id": "555cb37bc1ecafc6e5aa5a3731f482085da5ddd3057d36a8ce634a64352b337a",
+      "id": "6bf4e2d32d0270b9b50d2a5d66fe57233894e36d2f88b1b2c96a692c0c7c1b1b",
       "index": 359,
       "location": [
-        50,
-        56
+        58,
+        42
       ],
       "minute": 88,
       "period": 2,
@@ -11443,28 +11429,23 @@
         "name": "Germany"
       },
       "timestamp": "00:88:11.000",
-      "pass": {
+      "carry": {
         "end_location": [
-          43,
-          63
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 582244215,
-          "name": "Germany Player 16"
-        }
+          64,
+          42
+        ]
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 43,
+        "name": "Carry"
       }
     },
     {
-      "id": "87073fc46d4f5e47fadfdafc655d257cb19b8b87932ef4b1236a5e5f50dceb43",
+      "id": "d004bbd7db8bcef5651370ac305ae6fda5ed0592129ccbb5dc0715cc5d7793be",
       "index": 360,
       "location": [
-        58,
-        42
+        27,
+        50
       ],
       "minute": 88,
       "period": 2,
@@ -11478,36 +11459,6 @@
         "name": "Germany"
       },
       "timestamp": "00:88:27.000",
-      "carry": {
-        "end_location": [
-          64,
-          42
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "ec320fad7891441eaed3a210535dd63cea5d71feb69c473f3652d031ea6ecbad",
-      "index": 361,
-      "location": [
-        27,
-        50
-      ],
-      "minute": 88,
-      "period": 2,
-      "player": {
-        "id": 582244216,
-        "name": "Germany Player 17"
-      },
-      "second": 43,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:88:43.000",
       "pass": {
         "end_location": [
           18,
@@ -11515,8 +11466,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244217,
-          "name": "Germany Player 18"
+          "id": 582244216,
+          "name": "Germany Player 17"
         }
       },
       "type": {
@@ -11525,8 +11476,8 @@
       }
     },
     {
-      "id": "99cdba4e0688cc69d95822b8d6bc47db9eb5c346c18c79664277de2191e033bf",
-      "index": 362,
+      "id": "32b654aa014c12ab1b8e4814a867e41f0efdeab3a0c43d6982d146115b9239cb",
+      "index": 361,
       "location": [
         43,
         78
@@ -11534,15 +11485,15 @@
       "minute": 88,
       "period": 2,
       "player": {
-        "id": 437156717,
-        "name": "Curaçao Player 18"
+        "id": 437156716,
+        "name": "Curaçao Player 17"
       },
-      "second": 58,
+      "second": 43,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:88:58.000",
+      "timestamp": "00:88:43.000",
       "carry": {
         "end_location": [
           42,
@@ -11555,24 +11506,24 @@
       }
     },
     {
-      "id": "6233420dcf05337124923c9dfc70b927dce0693fc4a53d1631a37c805dcee53a",
-      "index": 363,
+      "id": "13d2ea789de19aa7099e43948b0f19efea5d38bcfec7d6d104c488ff0982715e",
+      "index": 362,
       "location": [
         73,
         37
       ],
-      "minute": 89,
+      "minute": 88,
       "period": 2,
       "player": {
-        "id": 582244218,
-        "name": "Germany Player 19"
+        "id": 582244217,
+        "name": "Germany Player 18"
       },
-      "second": 14,
+      "second": 58,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:89:14.000",
+      "timestamp": "00:88:58.000",
       "duel": {
         "outcome": {
           "id": 4,
@@ -11589,8 +11540,8 @@
       }
     },
     {
-      "id": "ac1846e51abcafe7eef1f0f59803e412e8a0f72df958a468fdac301a2e166402",
-      "index": 364,
+      "id": "fee804e9e2815891c6638951026f5fd3e6c62c8f2bbc42a5153c685bf5751e7f",
+      "index": 363,
       "location": [
         34,
         22
@@ -11598,15 +11549,15 @@
       "minute": 89,
       "period": 2,
       "player": {
-        "id": 582244219,
-        "name": "Germany Player 20"
+        "id": 582244218,
+        "name": "Germany Player 19"
       },
-      "second": 30,
+      "second": 14,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:89:30.000",
+      "timestamp": "00:89:14.000",
       "foul_committed": {
         "card": {
           "id": 7,
@@ -11619,8 +11570,8 @@
       }
     },
     {
-      "id": "ad415b05282daf8553b094baa69669ec0a117f2407f1c9619c3a10394322881b",
-      "index": 365,
+      "id": "c0184acb60278ca6a21dd3dc7c9312f530e46bb63ed7fbd15e6b1982b17e4886",
+      "index": 364,
       "location": [
         80,
         43
@@ -11628,15 +11579,15 @@
       "minute": 89,
       "period": 2,
       "player": {
-        "id": 437156720,
-        "name": "Curaçao Player 21"
+        "id": 437156719,
+        "name": "Curaçao Player 20"
       },
-      "second": 45,
+      "second": 30,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:89:45.000",
+      "timestamp": "00:89:30.000",
       "pass": {
         "end_location": [
           86,
@@ -11644,8 +11595,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 437156721,
-          "name": "Curaçao Player 22"
+          "id": 437156720,
+          "name": "Curaçao Player 21"
         }
       },
       "type": {
@@ -11654,35 +11605,65 @@
       }
     },
     {
-      "id": "898d7f068f4e7e7a95da887d8eff3d726237baa060df7541106539b5f1432b0c",
-      "index": 366,
+      "id": "d579023041f16d3d748fee4204bc07e83c995e8136145a56476ed1c7a95ac6e9",
+      "index": 365,
       "location": [
         71,
         36
       ],
-      "minute": 90,
+      "minute": 89,
       "period": 2,
       "player": {
-        "id": 582244221,
-        "name": "Germany Player 22"
+        "id": 582244220,
+        "name": "Germany Player 21"
       },
-      "second": 1,
+      "second": 45,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:90:01.000",
+      "timestamp": "00:89:45.000",
       "type": {
         "id": 42,
         "name": "Ball Receipt"
       }
     },
     {
-      "id": "2ac776e1e88a6f42d82fb2ec35a2bb1cebb74c93583c6f258ba60e57efc3e7e9",
-      "index": 367,
+      "id": "906144ee72e8dc7d893aab2bf6694012347867e09896f4c5fcc0b06c0f1e779f",
+      "index": 366,
       "location": [
         89,
         41
+      ],
+      "minute": 90,
+      "period": 2,
+      "player": {
+        "id": 437156721,
+        "name": "Curaçao Player 22"
+      },
+      "second": 1,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:90:01.000",
+      "carry": {
+        "end_location": [
+          87,
+          34
+        ]
+      },
+      "type": {
+        "id": 43,
+        "name": "Carry"
+      }
+    },
+    {
+      "id": "93dc372a3cf28debb57cb4d732661d7877aa289d9e6ba515fd678eabbfe250d3",
+      "index": 367,
+      "location": [
+        54,
+        0
       ],
       "minute": 90,
       "period": 2,
@@ -11696,36 +11677,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:90:17.000",
-      "carry": {
-        "end_location": [
-          87,
-          34
-        ]
-      },
-      "type": {
-        "id": 43,
-        "name": "Carry"
-      }
-    },
-    {
-      "id": "60b6a89d9840f5030eec828d5f773d04a3787f97ca42ee9f695996c3914744d1",
-      "index": 368,
-      "location": [
-        54,
-        0
-      ],
-      "minute": 90,
-      "period": 2,
-      "player": {
-        "id": 437156700,
-        "name": "Curaçao Player 1"
-      },
-      "second": 32,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:90:32.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -11742,8 +11693,8 @@
       }
     },
     {
-      "id": "17b7b50e248211586a938a565cd97cd0cfe67a04390010418be1d5d6cd1b19b5",
-      "index": 369,
+      "id": "b954ccc4745cd3eec74aba81cef09e697b626acdbdbfd8fb67ee84c15ef234b1",
+      "index": 368,
       "location": [
         87,
         15
@@ -11751,15 +11702,15 @@
       "minute": 90,
       "period": 2,
       "player": {
-        "id": 582244201,
-        "name": "Germany Player 2"
+        "id": 582244200,
+        "name": "Germany Player 1"
       },
-      "second": 48,
+      "second": 32,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:90:48.000",
+      "timestamp": "00:90:32.000",
       "carry": {
         "end_location": [
           84,
@@ -11772,11 +11723,46 @@
       }
     },
     {
-      "id": "072370ed5748c7a9280de2fa5d4cf5b7d35fd6fbd96f0f680c1ea4caa868940d",
-      "index": 370,
+      "id": "51f37035b2d58240390dbdef8301a07f0d424ac5190249284311bd2dd7380a8c",
+      "index": 369,
       "location": [
         111,
         70
+      ],
+      "minute": 90,
+      "period": 2,
+      "player": {
+        "id": 437156701,
+        "name": "Curaçao Player 2"
+      },
+      "second": 48,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:90:48.000",
+      "pass": {
+        "end_location": [
+          101,
+          76
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156702,
+          "name": "Curaçao Player 3"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "d443c905a8f60f89a3398947ef0f734dd66f824b58d0de428460375111818ae1",
+      "index": 370,
+      "location": [
+        32,
+        64
       ],
       "minute": 91,
       "period": 2,
@@ -11790,41 +11776,6 @@
         "name": "Curaçao"
       },
       "timestamp": "00:91:04.000",
-      "pass": {
-        "end_location": [
-          101,
-          76
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156703,
-          "name": "Curaçao Player 4"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "fafc2771f39a01b41c72ec0688e1e8645cd377e64801a1e261a6d437f969ad68",
-      "index": 371,
-      "location": [
-        32,
-        64
-      ],
-      "minute": 91,
-      "period": 2,
-      "player": {
-        "id": 437156703,
-        "name": "Curaçao Player 4"
-      },
-      "second": 20,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:91:20.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -11841,8 +11792,8 @@
       }
     },
     {
-      "id": "06a9dd5b3d9655eb6a6614bcf88a1a3ec4439772263570223f7d327aa9ca889d",
-      "index": 372,
+      "id": "593a97fe00c9cd4a9ad55eaa9e2095c0ecc749682204f5fc577a6541abfb743c",
+      "index": 371,
       "location": [
         30,
         6
@@ -11850,15 +11801,15 @@
       "minute": 91,
       "period": 2,
       "player": {
-        "id": 582244204,
-        "name": "Germany Player 5"
+        "id": 582244203,
+        "name": "Germany Player 4"
       },
-      "second": 35,
+      "second": 20,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:91:35.000",
+      "timestamp": "00:91:20.000",
       "carry": {
         "end_location": [
           32,
@@ -11871,11 +11822,46 @@
       }
     },
     {
-      "id": "e378f3d4f2a2bfbd7bd152092b4c57dbe1e7ea7db915c6e52ca50b2881cd4289",
-      "index": 373,
+      "id": "98b544d55472156ac490f31fb23acdbb7d5b21cddf819e537281bcd797b20a1e",
+      "index": 372,
       "location": [
         92,
         10
+      ],
+      "minute": 91,
+      "period": 2,
+      "player": {
+        "id": 437156704,
+        "name": "Curaçao Player 5"
+      },
+      "second": 35,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:91:35.000",
+      "pass": {
+        "end_location": [
+          85,
+          4
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156705,
+          "name": "Curaçao Player 6"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "d7344ffa13610b7df8a2b7111079099ff910a937fa8273fca441b33af31e1826",
+      "index": 373,
+      "location": [
+        100,
+        19
       ],
       "minute": 91,
       "period": 2,
@@ -11889,49 +11875,14 @@
         "name": "Curaçao"
       },
       "timestamp": "00:91:51.000",
-      "pass": {
-        "end_location": [
-          85,
-          4
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156706,
-          "name": "Curaçao Player 7"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "37bd8d1079feb7791953fa62f172b5042f054b08aa90ae3919e4c682f8c6266c",
-      "index": 374,
-      "location": [
-        100,
-        19
-      ],
-      "minute": 92,
-      "period": 2,
-      "player": {
-        "id": 437156706,
-        "name": "Curaçao Player 7"
-      },
-      "second": 7,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:92:07.000",
       "type": {
         "id": 42,
         "name": "Ball Receipt"
       }
     },
     {
-      "id": "3cf34b58d7dcc1bdd56000cb171f6f0e6d6753ffff96237cc9dc4b861c2d4a88",
-      "index": 375,
+      "id": "cbba6f5e577ab3553f0c9e4b8f087b1713eea04988981118bda472774ac151b8",
+      "index": 374,
       "location": [
         88,
         62
@@ -11939,15 +11890,15 @@
       "minute": 92,
       "period": 2,
       "player": {
-        "id": 582244207,
-        "name": "Germany Player 8"
+        "id": 582244206,
+        "name": "Germany Player 7"
       },
-      "second": 22,
+      "second": 7,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:92:22.000",
+      "timestamp": "00:92:07.000",
       "foul_committed": {},
       "type": {
         "id": 22,
@@ -11955,8 +11906,8 @@
       }
     },
     {
-      "id": "a836bd480e206e7e2ab3cac237b95f00f64060baa2540f02a15af9f3f51652e1",
-      "index": 376,
+      "id": "102f15924f4527da4aebe71bf9445f1d8a5635eaf5b3cd49a6e380c5c773d868",
+      "index": 375,
       "location": [
         42,
         52
@@ -11964,15 +11915,15 @@
       "minute": 92,
       "period": 2,
       "player": {
-        "id": 437156708,
-        "name": "Curaçao Player 9"
+        "id": 437156707,
+        "name": "Curaçao Player 8"
       },
-      "second": 38,
+      "second": 22,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:92:38.000",
+      "timestamp": "00:92:22.000",
       "carry": {
         "end_location": [
           33,
@@ -11985,8 +11936,8 @@
       }
     },
     {
-      "id": "d1e074b6c66f88e43eb33a3110298c9977c4cdb34f11ec9c5df275959577306c",
-      "index": 377,
+      "id": "b13c3ea8ae686b0168f9ab50613e6c0b7437c79199635391918666f72d321326",
+      "index": 376,
       "location": [
         99,
         14
@@ -11994,15 +11945,15 @@
       "minute": 92,
       "period": 2,
       "player": {
-        "id": 582244209,
-        "name": "Germany Player 10"
+        "id": 582244208,
+        "name": "Germany Player 9"
       },
-      "second": 54,
+      "second": 38,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:92:54.000",
+      "timestamp": "00:92:38.000",
       "pass": {
         "end_location": [
           102,
@@ -12010,8 +11961,8 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244210,
-          "name": "Germany Player 11"
+          "id": 582244209,
+          "name": "Germany Player 10"
         }
       },
       "type": {
@@ -12020,24 +11971,24 @@
       }
     },
     {
-      "id": "138a53ae72b73bff613b5d0a112a0dabb7030141a78ee1e48f8ec41e50fb34f2",
-      "index": 378,
+      "id": "4f5da8380e80d1c267901b5ee00df433b569293ecd27b8efa3a37291df32b909",
+      "index": 377,
       "location": [
         21,
         62
       ],
-      "minute": 93,
+      "minute": 92,
       "period": 2,
       "player": {
-        "id": 437156710,
-        "name": "Curaçao Player 11"
+        "id": 437156709,
+        "name": "Curaçao Player 10"
       },
-      "second": 10,
+      "second": 54,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:93:10.000",
+      "timestamp": "00:92:54.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -12054,11 +12005,35 @@
       }
     },
     {
-      "id": "3d7e74f6e581670c558bbce3959564791e37c64d79aa1c00985751acf66ca62c",
-      "index": 379,
+      "id": "b362d83b8e575d394c48dc36c71314fbcd8a5d7d7b62f6ace9381c5c2638899e",
+      "index": 378,
       "location": [
         51,
         17
+      ],
+      "minute": 93,
+      "period": 2,
+      "player": {
+        "id": 582244210,
+        "name": "Germany Player 11"
+      },
+      "second": 10,
+      "team": {
+        "id": 5822442,
+        "name": "Germany"
+      },
+      "timestamp": "00:93:10.000",
+      "type": {
+        "id": 42,
+        "name": "Ball Receipt"
+      }
+    },
+    {
+      "id": "6459064321ab8be213d6a5b6d73275fd052a06b18492ccbe4fcf235dce6dbc77",
+      "index": 379,
+      "location": [
+        97,
+        32
       ],
       "minute": 93,
       "period": 2,
@@ -12072,30 +12047,6 @@
         "name": "Germany"
       },
       "timestamp": "00:93:25.000",
-      "type": {
-        "id": 42,
-        "name": "Ball Receipt"
-      }
-    },
-    {
-      "id": "c8286427f4b82287905793e9182901e975c09b733c4f6a75ca2d19a3f3bf0e65",
-      "index": 380,
-      "location": [
-        97,
-        32
-      ],
-      "minute": 93,
-      "period": 2,
-      "player": {
-        "id": 582244212,
-        "name": "Germany Player 13"
-      },
-      "second": 41,
-      "team": {
-        "id": 5822442,
-        "name": "Germany"
-      },
-      "timestamp": "00:93:41.000",
       "pass": {
         "end_location": [
           87,
@@ -12103,8 +12054,43 @@
         ],
         "outcome": null,
         "recipient": {
-          "id": 582244213,
-          "name": "Germany Player 14"
+          "id": 582244212,
+          "name": "Germany Player 13"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "c8286427f4b82287905793e9182901e975c09b733c4f6a75ca2d19a3f3bf0e65",
+      "index": 380,
+      "location": [
+        26,
+        52
+      ],
+      "minute": 93,
+      "period": 2,
+      "player": {
+        "id": 437156712,
+        "name": "Curaçao Player 13"
+      },
+      "second": 41,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:93:41.000",
+      "pass": {
+        "end_location": [
+          34,
+          44
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156713,
+          "name": "Curaçao Player 14"
         }
       },
       "type": {
@@ -12116,8 +12102,8 @@
       "id": "2094b46b890ba9240f54166e2dc1b5f7fa1553c1bbbc107fc06e0a8cb117750a",
       "index": 381,
       "location": [
-        26,
-        52
+        40,
+        69
       ],
       "minute": 93,
       "period": 2,
@@ -12133,8 +12119,8 @@
       "timestamp": "00:93:57.000",
       "pass": {
         "end_location": [
-          34,
-          44
+          47,
+          66
         ],
         "outcome": null,
         "recipient": {
@@ -12148,43 +12134,8 @@
       }
     },
     {
-      "id": "3665f5225e77741a58e47e190d1c4bd5b7fd392cc154441c7c3260a65f2b79df",
+      "id": "74035cd1a88f5d65ebaa687fd81a79797c80f7c9a5c5a2db7009ec80fb23906a",
       "index": 382,
-      "location": [
-        40,
-        69
-      ],
-      "minute": 94,
-      "period": 2,
-      "player": {
-        "id": 437156714,
-        "name": "Curaçao Player 15"
-      },
-      "second": 12,
-      "team": {
-        "id": 4371567,
-        "name": "Curaçao"
-      },
-      "timestamp": "00:94:12.000",
-      "pass": {
-        "end_location": [
-          47,
-          66
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156715,
-          "name": "Curaçao Player 16"
-        }
-      },
-      "type": {
-        "id": 30,
-        "name": "Pass"
-      }
-    },
-    {
-      "id": "b7805ba52038f73f5bd938701f2c97650b2b38d8c5360e1e1b6b52c78b6faf12",
-      "index": 383,
       "location": [
         101,
         20
@@ -12192,15 +12143,15 @@
       "minute": 94,
       "period": 2,
       "player": {
-        "id": 582244215,
-        "name": "Germany Player 16"
+        "id": 582244214,
+        "name": "Germany Player 15"
       },
-      "second": 28,
+      "second": 12,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:94:28.000",
+      "timestamp": "00:94:12.000",
       "duel": {
         "outcome": {
           "id": 13,
@@ -12217,8 +12168,8 @@
       }
     },
     {
-      "id": "1ebcee38a6acbe445bb0ccbfbb3c9d46827b408311da9b126ec40ec434cc6eeb",
-      "index": 384,
+      "id": "06a4365258e67fe18ace73f8bb73fdf4d06c657d2994a2d990f372dd2ab01b55",
+      "index": 383,
       "location": [
         18,
         36
@@ -12226,15 +12177,15 @@
       "minute": 94,
       "period": 2,
       "player": {
-        "id": 582244216,
-        "name": "Germany Player 17"
+        "id": 582244215,
+        "name": "Germany Player 16"
       },
-      "second": 44,
+      "second": 28,
       "team": {
         "id": 5822442,
         "name": "Germany"
       },
-      "timestamp": "00:94:44.000",
+      "timestamp": "00:94:28.000",
       "pressure": {},
       "type": {
         "id": 17,
@@ -12242,13 +12193,48 @@
       }
     },
     {
-      "id": "8a9617b6402265580d1a4d3d89c3bd956a13c317db850b893517eb6e1879d9d7",
-      "index": 385,
+      "id": "a803c36e951c0f1691be6fb64c3a968c7afdbeb69811de723116daf97754242b",
+      "index": 384,
       "location": [
         11,
         74
       ],
       "minute": 94,
+      "period": 2,
+      "player": {
+        "id": 437156716,
+        "name": "Curaçao Player 17"
+      },
+      "second": 44,
+      "team": {
+        "id": 4371567,
+        "name": "Curaçao"
+      },
+      "timestamp": "00:94:44.000",
+      "pass": {
+        "end_location": [
+          17,
+          76
+        ],
+        "outcome": null,
+        "recipient": {
+          "id": 437156717,
+          "name": "Curaçao Player 18"
+        }
+      },
+      "type": {
+        "id": 30,
+        "name": "Pass"
+      }
+    },
+    {
+      "id": "8a9617b6402265580d1a4d3d89c3bd956a13c317db850b893517eb6e1879d9d7",
+      "index": 385,
+      "location": [
+        36,
+        67
+      ],
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 437156717,
@@ -12259,11 +12245,11 @@
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:94:00.000",
+      "timestamp": "00:95:00.000",
       "pass": {
         "end_location": [
-          17,
-          76
+          29,
+          74
         ],
         "outcome": null,
         "recipient": {
@@ -12277,38 +12263,37 @@
       }
     },
     {
-      "id": "f2b8dfd36881a16f3d4c006c68f15fe69df01487e6316c7429800519b360e58e",
+      "id": "f6b3b3380b2fd5fd15043fc20c01f9618ec653c82969c55cc6e1858fbcfc67a8",
       "index": 386,
       "location": [
-        36,
-        67
+        12,
+        53
       ],
-      "minute": 94,
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 437156718,
         "name": "Curaçao Player 19"
       },
-      "second": 15,
+      "second": 0,
       "team": {
         "id": 4371567,
         "name": "Curaçao"
       },
-      "timestamp": "00:94:15.000",
-      "pass": {
-        "end_location": [
-          29,
-          74
-        ],
-        "outcome": null,
-        "recipient": {
-          "id": 437156719,
-          "name": "Curaçao Player 20"
+      "timestamp": "00:95:00.000",
+      "duel": {
+        "outcome": {
+          "id": 13,
+          "name": "Lost"
+        },
+        "type": {
+          "id": 11,
+          "name": "Tackle"
         }
       },
       "type": {
-        "id": 30,
-        "name": "Pass"
+        "id": 4,
+        "name": "Duel"
       }
     }
   ],

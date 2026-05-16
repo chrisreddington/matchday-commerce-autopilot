@@ -43,6 +43,7 @@ describe("generated match event streams", () => {
       expect(liveMatch.events.some((event) => event.type.name === "Half End")).toBe(true);
       expect(liveMatch.events.some((event) => event.type.name === "Shot")).toBe(true);
       expect(liveMatch.events.some((event) => event.type.name === "Substitution")).toBe(true);
+      expect(liveMatch.events.some((event) => event.pass?.type?.name === "Goal Kick")).toBe(true);
 
       for (const event of liveMatch.events) {
         const locations = [event.location, event.pass?.end_location, event.carry?.end_location, event.shot?.end_location];
@@ -67,6 +68,45 @@ describe("generated match event streams", () => {
 
       expect(homeGoals).toBe(liveMatch.generated.scoreline.home);
       expect(awayGoals).toBe(liveMatch.generated.scoreline.away);
+
+      const eventIds = new Set<string>();
+      let previousReplaySecond = -1;
+      let previousTimestampSecond = -1;
+      const halfEndIndex = liveMatch.events.findIndex((event) => event.type.name === "Half End");
+
+      expect(halfEndIndex).toBeGreaterThan(0);
+      expect(halfEndIndex).toBeLessThan(liveMatch.events.length - 1);
+      expect(liveMatch.events[halfEndIndex - 1].period).toBe(1);
+      expect(liveMatch.events[halfEndIndex].period).toBe(1);
+      expect(liveMatch.events[halfEndIndex + 1].period).toBe(2);
+      expect(liveMatch.events[halfEndIndex + 1].type.name).toBe("Half Start");
+
+      liveMatch.events.forEach((event, index) => {
+        expect(event.index).toBe(index + 1);
+        expect(eventIds.has(event.id)).toBe(false);
+        eventIds.add(event.id);
+
+        const replaySecond = replaySecondFor(event);
+        const timestampSecond = timestampSecondFor(event.timestamp);
+
+        expect(replaySecond).toBeGreaterThanOrEqual(previousReplaySecond);
+        expect(timestampSecond).toBeGreaterThanOrEqual(previousTimestampSecond);
+        previousReplaySecond = replaySecond;
+        previousTimestampSecond = timestampSecond;
+      });
     }
   });
 });
+
+function replaySecondFor(event: { minute: number; period: number; second: number }) {
+  const periodOffset = event.period === 1 ? 0 : 45 * 60;
+  const periodMinute = event.period === 1 ? event.minute : Math.max(0, event.minute - 45);
+
+  return periodOffset + periodMinute * 60 + event.second;
+}
+
+function timestampSecondFor(timestamp: string) {
+  const parts = timestamp.split(":").map((part) => Number.parseInt(part, 10));
+
+  return parts[0] * 60 * 60 + parts[1] * 60 + parts[2];
+}

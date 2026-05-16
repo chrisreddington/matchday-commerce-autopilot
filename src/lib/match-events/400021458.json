@@ -3046,8 +3046,8 @@
           "name": "USA Player 5"
         },
         "type": {
-          "id": 62,
-          "name": "Free Kick"
+          "id": 63,
+          "name": "Throw-in"
         }
       },
       "type": {
@@ -5803,11 +5803,11 @@
       }
     },
     {
-      "id": "c8fbfb8bb26b57e76457c23feebbd104c5a9969686b2e8f9f3f53a2a94e85e48",
+      "id": "b00e3870ee271b05c2f52d880904363d7bc910e718169b83838eaf35309d9247",
       "index": 184,
       "location": [
-        64,
-        29
+        15,
+        43
       ],
       "minute": 37,
       "period": 1,
@@ -5821,15 +5821,27 @@
         "name": "Paraguay"
       },
       "timestamp": "00:37:46.000",
-      "carry": {
+      "pass": {
         "end_location": [
-          71,
-          36
-        ]
+          12,
+          49
+        ],
+        "outcome": {
+          "id": 9,
+          "name": "Incomplete"
+        },
+        "recipient": {
+          "id": 585345001,
+          "name": "Paraguay Player 2"
+        },
+        "type": {
+          "id": 64,
+          "name": "Goal Kick"
+        }
       },
       "type": {
-        "id": 43,
-        "name": "Carry"
+        "id": 30,
+        "name": "Pass"
       }
     },
     {
@@ -7373,8 +7385,8 @@
           "name": "Paraguay Player 8"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -7581,8 +7593,8 @@
           "name": "Paraguay Player 14"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -12868,8 +12880,8 @@
           "name": "USA Player 20"
         },
         "type": {
-          "id": 63,
-          "name": "Throw-in"
+          "id": 64,
+          "name": "Goal Kick"
         }
       },
       "type": {
@@ -13798,7 +13810,7 @@
         48,
         19
       ],
-      "minute": 94,
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 1116433902,
@@ -13809,7 +13821,7 @@
         "id": 11164339,
         "name": "USA"
       },
-      "timestamp": "00:94:00.000",
+      "timestamp": "00:95:00.000",
       "pass": {
         "end_location": [
           54,
@@ -13833,18 +13845,18 @@
         97,
         7
       ],
-      "minute": 94,
+      "minute": 95,
       "period": 2,
       "player": {
         "id": 585345003,
         "name": "Paraguay Player 4"
       },
-      "second": 13,
+      "second": 0,
       "team": {
         "id": 5853450,
         "name": "Paraguay"
       },
-      "timestamp": "00:94:13.000",
+      "timestamp": "00:95:00.000",
       "pass": {
         "end_location": [
           105,
