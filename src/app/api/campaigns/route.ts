@@ -5,8 +5,9 @@ import {
   getAppDatabase,
   getTenantNameById,
   listCampaignsForTenant,
+  updateCampaignRecord,
 } from "@/lib/db";
-import { MatchResult } from "@/lib/campaigns";
+import { normalizeMatchResult, type MatchResult } from "@/lib/campaigns";
 import { canAccessAdmin } from "@/lib/authz";
 import { getMatchById, getTeamByCode } from "@/lib/tournament";
 
@@ -59,6 +60,44 @@ export async function POST(request: NextRequest) {
   }
 }
 
+export async function PUT(request: NextRequest) {
+  const user = await getCampaignUser();
+
+  if (!user) {
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  }
+
+  if (!canAccessAdmin(user) || !user.tenantId) {
+    return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+  }
+
+  try {
+    const body = (await request.json()) as Record<string, unknown>;
+    const campaignId = requiredString(body.id, "Campaign id");
+    const db = getAppDatabase();
+    const tenantId = user.tenantId;
+    const updatedCampaign = updateCampaignRecord(
+      db,
+      { id: user.id, role: user.role, tenantId },
+      campaignId,
+      parseCampaignInput(body),
+    );
+    const campaigns = listCampaignsForTenant(db, tenantId);
+
+    return NextResponse.json({
+      campaigns: [
+        updatedCampaign,
+        ...campaigns.filter((campaign) => campaign.id !== updatedCampaign.id),
+      ],
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Campaign update failed";
+    const status = message === "Forbidden" ? 403 : message === "Campaign not found" ? 404 : 400;
+
+    return NextResponse.json({ message }, { status });
+  }
+}
+
 function parseCampaignInput(body: Record<string, unknown>) {
   return {
     name: requiredString(body.name, "Campaign name"),
@@ -74,8 +113,10 @@ function parseCampaignInput(body: Record<string, unknown>) {
 }
 
 function parseResult(value: unknown): MatchResult {
-  if (value === "home-win" || value === "away-win" || value === "draw") {
-    return value;
+  const result = normalizeMatchResult(value);
+
+  if (result) {
+    return result;
   }
 
   throw new Error("Match result is required");

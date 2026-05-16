@@ -1,7 +1,11 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { getAppDatabase } from "@/lib/db";
-import { authenticateStoredUser, ensureDemoMerchandiser } from "@/lib/users";
+import {
+  authenticateStoredUser,
+  ensureDemoMerchandiser,
+  findUserById,
+} from "@/lib/users";
 import type { UserRole } from "@/lib/users";
 
 export type AppRole = "fan" | "merchandiser" | "viewer";
@@ -86,10 +90,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           role?: UserRole;
           tenantId?: string | null;
         };
+        const storedUser = token.sub
+          ? findUserById(getAppDatabase(), token.sub)
+          : null;
 
         session.user.id = token.sub ?? "";
-        session.user.role = appToken.role ?? "fan";
-        session.user.tenantId = appToken.tenantId ?? null;
+        session.user.name = storedUser?.name ?? session.user.name;
+        session.user.email = storedUser?.email ?? session.user.email;
+        session.user.role = storedUser?.role ?? appToken.role ?? "fan";
+        session.user.tenantId = storedUser?.tenantId ?? appToken.tenantId ?? null;
       }
 
       return session;

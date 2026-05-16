@@ -1,18 +1,20 @@
-import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { migrateDatabase } from "./db";
+import { migrateDatabase, openDatabase } from "./db";
 import {
   authenticateStoredUser,
+  changeStoredUserPassword,
   createFanUser,
   ensureDemoMerchandiser,
   findUserByEmail,
+  findUserById,
   getFanPreferences,
   setFanPreferences,
+  updateStoredUserProfile,
 } from "./users";
 
 describe("user and fan preference store", () => {
   it("creates fan users by default and stores profile preferences", async () => {
-    const db = new DatabaseSync(":memory:");
+    const db = openDatabase(":memory:");
     migrateDatabase(db);
 
     const user = await createFanUser(db, {
@@ -40,7 +42,7 @@ describe("user and fan preference store", () => {
   });
 
   it("authenticates stored users with hashed passwords", async () => {
-    const db = new DatabaseSync(":memory:");
+    const db = openDatabase(":memory:");
     migrateDatabase(db);
 
     await createFanUser(db, {
@@ -60,8 +62,48 @@ describe("user and fan preference store", () => {
     ).resolves.toBeNull();
   });
 
+  it("updates profile details and changes passwords without exposing plaintext", async () => {
+    const db = openDatabase(":memory:");
+    migrateDatabase(db);
+
+    const user = await createFanUser(db, {
+      name: "Fan Three",
+      email: "fan-three@example.com",
+      password: "matchday-demo",
+    });
+
+    updateStoredUserProfile(db, user.id, { name: "Chris Supporter" });
+    const updatedUser = findUserById(db, user.id);
+
+    expect(updatedUser).toMatchObject({
+      id: user.id,
+      name: "Chris Supporter",
+    });
+    expect(
+      await changeStoredUserPassword(db, user.id, {
+        currentPassword: "wrong-password",
+        newPassword: "new-matchday-password",
+      }),
+    ).toBe(false);
+    expect(
+      await changeStoredUserPassword(db, user.id, {
+        currentPassword: "matchday-demo",
+        newPassword: "new-matchday-password",
+      }),
+    ).toBe(true);
+    await expect(
+      authenticateStoredUser(db, "fan-three@example.com", "matchday-demo"),
+    ).resolves.toBeNull();
+    await expect(
+      authenticateStoredUser(db, "fan-three@example.com", "new-matchday-password"),
+    ).resolves.toMatchObject({
+      name: "Chris Supporter",
+    });
+    expect(findUserById(db, user.id)?.passwordHash).not.toBe("new-matchday-password");
+  });
+
   it("bootstraps a local demo merchandiser without public role signup", async () => {
-    const db = new DatabaseSync(":memory:");
+    const db = openDatabase(":memory:");
     migrateDatabase(db);
 
     const user = await ensureDemoMerchandiser(db);

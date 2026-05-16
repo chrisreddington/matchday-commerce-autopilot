@@ -12,17 +12,18 @@ export default function LoginForm({ action }: { action: AuthFormAction }) {
   return (
     <form
       action={formAction}
-      className="rounded-lg border border-slate-950/10 bg-white p-6 shadow-sm"
+      className="matchday-panel-light p-6"
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#124734]">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0f4a37]">
           Fan profile
         </p>
         <h1 className="mt-2 text-3xl font-black tracking-normal text-slate-950">
           Log in
         </h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          Save your teams, followed matches, and matchday recommendations.
+          Save your teams, followed matches, and matchday recommendations in
+          My Matchday.
         </p>
       </div>
 
@@ -42,7 +43,7 @@ export default function LoginForm({ action }: { action: AuthFormAction }) {
       />
 
       <button
-        className="mt-5 w-full rounded-md bg-[#124734] px-4 py-3 text-sm font-black text-white transition hover:bg-[#0f3a2b] focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2 disabled:opacity-60"
+        className="matchday-button-primary mt-5 w-full px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 disabled:opacity-60"
         disabled={pending}
         type="submit"
       >
@@ -51,7 +52,7 @@ export default function LoginForm({ action }: { action: AuthFormAction }) {
 
       <p className="mt-5 text-center text-sm text-slate-600">
         New here?{" "}
-        <Link className="font-bold text-[#124734] underline" href="/register">
+        <Link className="font-bold text-[#0f4a37] underline" href="/register">
           Create a fan account
         </Link>
       </p>
@@ -82,6 +83,12 @@ export function Field({
   type?: string;
 }) {
   const errorId = `${name}-error`;
+  const autoComplete =
+    name === "email"
+      ? "email"
+      : name === "password"
+        ? "current-password"
+        : "name";
 
   return (
     <div className="mt-5">
@@ -91,9 +98,11 @@ export function Field({
       <input
         aria-describedby={errors?.length ? errorId : undefined}
         aria-invalid={errors?.length ? true : undefined}
-        className="mt-2 w-full rounded-md border border-slate-300 px-3 py-3 text-sm text-slate-950 outline-none transition focus:border-[#124734] focus:ring-2 focus:ring-[#124734]/20"
+        className="matchday-input mt-2 w-full text-sm"
+        autoComplete={autoComplete}
         id={name}
         name={name}
+        spellCheck={name === "email" ? false : undefined}
         type={type}
       />
       {errors?.length ? (

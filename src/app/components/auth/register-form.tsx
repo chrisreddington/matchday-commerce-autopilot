@@ -16,10 +16,10 @@ export default function RegisterForm({ action }: { action: AuthFormAction }) {
   return (
     <form
       action={formAction}
-      className="rounded-lg border border-slate-950/10 bg-white p-6 shadow-sm"
+      className="matchday-panel-light p-6"
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#124734]">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#0f4a37]">
           Join matchday
         </p>
         <h1 className="mt-2 text-3xl font-black tracking-normal text-slate-950">
@@ -47,7 +47,7 @@ export default function RegisterForm({ action }: { action: AuthFormAction }) {
       />
 
       <button
-        className="mt-5 w-full rounded-md bg-[#124734] px-4 py-3 text-sm font-black text-white transition hover:bg-[#0f3a2b] focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2 disabled:opacity-60"
+        className="matchday-button-primary mt-5 w-full px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 disabled:opacity-60"
         disabled={pending}
         type="submit"
       >
@@ -56,7 +56,7 @@ export default function RegisterForm({ action }: { action: AuthFormAction }) {
 
       <p className="mt-5 text-center text-sm text-slate-600">
         Already have an account?{" "}
-        <Link className="font-bold text-[#124734] underline" href="/login">
+        <Link className="font-bold text-[#0f4a37] underline" href="/login">
           Log in
         </Link>
       </p>

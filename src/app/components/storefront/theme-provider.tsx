@@ -10,7 +10,9 @@ type ThemeProviderProps = {
 
 type StorefrontThemeStyle = CSSProperties & {
   "--matchday-accent": string;
+  "--matchday-secondary": string;
   "--matchday-accent-text": string;
+  "--matchday-accent-gradient": string;
   "--matchday-badge-bg": string;
   "--matchday-badge-text": string;
   "--matchday-highlight": string;
@@ -26,7 +28,9 @@ export function StorefrontThemeProvider({
   const theme = getTeamTheme(teamCode);
   const style: StorefrontThemeStyle = {
     "--matchday-accent": theme.accent,
+    "--matchday-secondary": theme.secondary,
     "--matchday-accent-text": theme.accentText,
+    "--matchday-accent-gradient": theme.accentGradient,
     "--matchday-badge-bg": theme.badgeBackground,
     "--matchday-badge-text": theme.badgeText,
     "--matchday-highlight": theme.highlight,

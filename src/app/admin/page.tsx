@@ -1,8 +1,12 @@
-import MatchdayDashboard, { SessionPayload } from "../matchday-dashboard";
+import MatchdayDashboard from "../matchday-dashboard";
+import type { SessionPayload } from "../matchday-dashboard";
+import TopNavigation from "../components/shell/top-navigation";
 import {
   getAppDatabase,
   getTenantNameById,
   listCampaignsForTenant,
+  listInsightsForTenant,
+  listProductsForTenant,
 } from "@/lib/db";
 import { requireAdmin } from "@/lib/authz";
 import { redirect } from "next/navigation";
@@ -10,7 +14,12 @@ import { redirect } from "next/navigation";
 export default async function AdminPage() {
   const initialSession = await getInitialSession();
 
-  return <MatchdayDashboard initialSession={initialSession} />;
+  return (
+    <>
+      <TopNavigation user={initialSession.user} variant="admin" />
+      <MatchdayDashboard initialSession={initialSession} />
+    </>
+  );
 }
 
 async function getInitialSession(): Promise<SessionPayload> {
@@ -32,5 +41,7 @@ async function getInitialSession(): Promise<SessionPayload> {
       tenantName: getTenantNameById(db, user.tenantId),
     },
     campaigns: listCampaignsForTenant(db, user.tenantId),
+    insights: listInsightsForTenant(db, user.tenantId),
+    products: listProductsForTenant(db, user.tenantId),
   };
 }

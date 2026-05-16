@@ -16,7 +16,7 @@ describe("promotion suggestions", () => {
         targetMatchId: "400021507",
         discountPercent: 20,
         minimumBasketValueMinor: 7500,
-        requiredResult: "home-win",
+        requiredResult: "win",
         scoreSummary: "Final: England 2-1 Croatia (90+4)",
       },
       {

@@ -27,6 +27,13 @@ export type Product = {
   imageKind: ProductImageKind;
 };
 
+export type TenantProduct = Product & {
+  tenantId: string | null;
+  createdByUserId: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
+
 export const productCatalog = [
   {
     id: "home-shirt",
@@ -52,7 +59,7 @@ export const productCatalog = [
     imageAlt: "Navy supporter training top for USA matchdays",
     teamCode: "USA",
     collection: "Stadium Warmups",
-    story: "Lightweight demo training wear for USA fans heading from commute to kickoff.",
+    story: "Lightweight training wear for USA fans heading from commute to kickoff.",
     accentColor: "#1F4E79",
     imageKind: "training",
   },
@@ -94,7 +101,7 @@ export const productCatalog = [
     imageAlt: "Deep blue stadium cap for USA supporters",
     teamCode: "USA",
     collection: "Matchday Carry",
-    story: "A demo-safe cap with bold blocks of color, built for sunny host-city afternoons.",
+    story: "A cap with bold blocks of color, built for sunny host-city afternoons.",
     accentColor: "#2D5AA7",
     imageKind: "cap",
   },
@@ -208,6 +215,20 @@ export const productCatalog = [
     collection: "Stadium Warmups",
     story: "A soft travel hoodie for Argentina fans following the fixtures, with abstract stripes only.",
     accentColor: "#6CACE4",
+    imageKind: "training",
+  },
+  {
+    id: "netherlands-orange-gilet",
+    name: "Orange travel gilet",
+    category: "training",
+    priceMinor: 6800,
+    currency: "GBP",
+    imageSrc: "/window.svg",
+    imageAlt: "Orange travel gilet for Netherlands supporters",
+    teamCode: "NED",
+    collection: "Stadium Warmups",
+    story: "A lightweight orange layer for Netherlands fans moving from fan zone to late kickoff.",
+    accentColor: "#F36C21",
     imageKind: "training",
   },
   {

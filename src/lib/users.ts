@@ -1,4 +1,4 @@
-import { DatabaseSync } from "node:sqlite";
+import type { Database } from "./db";
 import { hashPassword } from "./passwords";
 import { verifyPassword } from "./passwords";
 
@@ -20,7 +20,7 @@ export type FanPreferences = {
 };
 
 export async function createFanUser(
-  db: DatabaseSync,
+  db: Database,
   input: { name: string; email: string; password: string },
 ): Promise<StoredUser> {
   const user: StoredUser = {
@@ -54,7 +54,7 @@ export async function createFanUser(
   return user;
 }
 
-export function findUserByEmail(db: DatabaseSync, email: string) {
+export function findUserByEmail(db: Database, email: string) {
   const row = db
     .prepare("SELECT * FROM users WHERE email = ?")
     .get(normalizeEmail(email));
@@ -62,14 +62,14 @@ export function findUserByEmail(db: DatabaseSync, email: string) {
   return row ? toStoredUser(row as Record<string, unknown>) : null;
 }
 
-export function findUserById(db: DatabaseSync, id: string) {
+export function findUserById(db: Database, id: string) {
   const row = db.prepare("SELECT * FROM users WHERE id = ?").get(id);
 
   return row ? toStoredUser(row as Record<string, unknown>) : null;
 }
 
 export async function authenticateStoredUser(
-  db: DatabaseSync,
+  db: Database,
   email: string,
   password: string,
 ) {
@@ -82,7 +82,52 @@ export async function authenticateStoredUser(
   return user;
 }
 
-export async function ensureDemoMerchandiser(db: DatabaseSync) {
+export function updateStoredUserProfile(
+  db: Database,
+  userId: string,
+  input: { name: string },
+) {
+  const name = input.name.trim();
+
+  if (name.length < 2) {
+    throw new Error("Name must be at least 2 characters.");
+  }
+
+  const result = db
+    .prepare("UPDATE users SET name = ? WHERE id = ?")
+    .run(name, userId);
+
+  if (result.changes === 0) {
+    throw new Error("User not found");
+  }
+
+  return findUserById(db, userId);
+}
+
+export async function changeStoredUserPassword(
+  db: Database,
+  userId: string,
+  input: { currentPassword: string; newPassword: string },
+) {
+  const user = findUserById(db, userId);
+
+  if (!user || !(await verifyPassword(input.currentPassword, user.passwordHash))) {
+    return false;
+  }
+
+  if (input.newPassword.length < 8) {
+    throw new Error("Password must be at least 8 characters.");
+  }
+
+  db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(
+    await hashPassword(input.newPassword),
+    userId,
+  );
+
+  return true;
+}
+
+export async function ensureDemoMerchandiser(db: Database) {
   const existingUser = findUserByEmail(db, "marta@example.com");
 
   if (existingUser) {
@@ -121,7 +166,7 @@ export async function ensureDemoMerchandiser(db: DatabaseSync) {
 }
 
 export function setFanPreferences(
-  db: DatabaseSync,
+  db: Database,
   userId: string,
   preferences: FanPreferences,
 ) {
@@ -146,7 +191,7 @@ export function setFanPreferences(
 }
 
 export function getFanPreferences(
-  db: DatabaseSync,
+  db: Database,
   userId: string,
 ): FanPreferences {
   const row = db

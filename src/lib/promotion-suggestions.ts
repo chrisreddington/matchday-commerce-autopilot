@@ -36,8 +36,6 @@ export function suggestPromotions({
   }
 
   const matchLabel = `${match.homeTeamName} v ${match.awayTeamName}`;
-  const teamWinResult: MatchResult =
-    match.homeTeamCode === teamCode ? "home-win" : "away-win";
   const score = getSimulatedMatchScore(matchId);
   const scoreSummary = score
     ? `${capitalize(score.status)}: ${match.homeTeamName} ${score.homeScore}-${score.awayScore} ${match.awayTeamName} (${score.minute})`
@@ -51,7 +49,7 @@ export function suggestPromotions({
       targetMatchId: match.id,
       discountPercent: 20,
       minimumBasketValueMinor: 7500,
-      requiredResult: teamWinResult,
+      requiredResult: "win",
       scoreSummary,
     },
     {

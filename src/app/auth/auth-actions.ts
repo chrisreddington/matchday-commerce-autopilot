@@ -23,7 +23,7 @@ export async function loginAction(
     await signIn("credentials", {
       email: fields.email,
       password: fields.password,
-      redirectTo: "/",
+      redirectTo: "/matchday",
     });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -62,7 +62,7 @@ export async function registerAction(
     await signIn("credentials", {
       email: fields.email,
       password: fields.password,
-      redirectTo: "/",
+      redirectTo: "/matchday",
     });
   } catch (error) {
     if (error instanceof AuthError) {

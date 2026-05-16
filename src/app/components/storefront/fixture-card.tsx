@@ -27,8 +27,10 @@ export function FixtureCard({
 
   return (
     <article
-      className={`rounded-md border bg-white p-4 shadow-sm ${
-        isSelected ? "border-[#124734]" : "border-slate-200"
+      className={`rounded-[1.35rem] border bg-white p-4 shadow-sm transition-[border-color,transform,box-shadow] duration-200 ${
+        isSelected
+          ? "border-[var(--matchday-accent,#062b22)] shadow-[0_18px_50px_rgba(18,19,15,0.12)]"
+          : "border-[#12130f]/12"
       }`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -39,7 +41,7 @@ export function FixtureCard({
           <h3 className="mt-2 text-base font-black text-slate-950">{title}</h3>
         </div>
         {match.group ? (
-          <span className="w-fit rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold text-[#124734]">
+          <span className="w-fit rounded-full bg-[var(--matchday-badge-bg,#e8f1ec)] px-3 py-1 text-xs font-bold text-[var(--matchday-badge-text,#124734)]">
             Group {match.group}
           </span>
         ) : null}
@@ -59,7 +61,7 @@ export function FixtureCard({
       </dl>
 
       {opponentLabel ? (
-        <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-[#d71920]">
+        <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-[var(--matchday-accent,#062b22)]">
           {opponentLabel}
         </p>
       ) : null}
@@ -69,7 +71,7 @@ export function FixtureCard({
           {onSelect ? (
             <button
               aria-pressed={isSelected}
-              className="rounded-md bg-[#124734] px-3 py-2 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
+              className="rounded-full bg-[var(--matchday-accent,#062b22)] px-3 py-2 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-[#f3c848] focus:ring-offset-2"
               type="button"
               onClick={() => onSelect(match.id)}
             >
@@ -80,7 +82,7 @@ export function FixtureCard({
             <button
               aria-label={`${isFollowed ? "Unfollow" : "Follow"} ${title}`}
               aria-pressed={isFollowed}
-              className="rounded-md border border-slate-300 px-3 py-2 text-sm font-bold text-slate-950 focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
+              className="rounded-full border border-[#12130f]/18 px-3 py-2 text-sm font-bold text-slate-950 focus:outline-none focus:ring-2 focus:ring-[#f3c848] focus:ring-offset-2"
               type="button"
               onClick={() => onToggleFollow(match.id)}
             >
@@ -106,8 +108,9 @@ function getOpponentLabel(match: TournamentMatch, favoriteTeamCode: string) {
 }
 
 function formatKickoff(kickoffUtc: string) {
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
+    timeZone: "Europe/London",
   }).format(new Date(kickoffUtc));
 }

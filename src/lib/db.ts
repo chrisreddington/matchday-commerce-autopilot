@@ -1,17 +1,32 @@
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import BetterSqlite3 from "better-sqlite3";
 import { createSessionToken, hashPassword, verifyPassword } from "./auth";
 import {
   Campaign,
   CreateCampaignInput,
-  MatchResult,
   UserRole,
   canCreateCampaign,
   createCampaign,
+  normalizeMatchResult,
 } from "./campaigns";
+import type {
+  MatchdayInsight,
+  MatchdayInsightInput,
+  MatchdayInsightStatus,
+} from "./matchday-insights";
+import {
+  Product,
+  TenantProduct,
+  productCatalog,
+  type Currency,
+  type ProductCategory,
+  type ProductCollection,
+  type ProductImageKind,
+} from "./products";
+import type { TeamCode } from "./tournament";
 
-export type Database = DatabaseSync;
+export type Database = BetterSqlite3.Database;
 
 export type AuthenticatedUser = {
   id: string;
@@ -36,6 +51,10 @@ export type CampaignRecordInput = Omit<
   "tenantId" | "createdByUserId"
 >;
 
+export type ProductRecordInput = Omit<Product, "id">;
+
+export type ProductRecordUpdate = Partial<ProductRecordInput>;
+
 let appDatabase: Database | null = null;
 
 export function openDatabase(filename = getDefaultDatabasePath()): Database {
@@ -43,7 +62,7 @@ export function openDatabase(filename = getDefaultDatabasePath()): Database {
     mkdirSync(dirname(filename), { recursive: true });
   }
 
-  return new DatabaseSync(filename);
+  return new BetterSqlite3(filename);
 }
 
 export function getAppDatabase() {
@@ -101,6 +120,41 @@ export function migrateDatabase(db: Database) {
       created_by_user_id TEXT NOT NULL REFERENCES users(id),
       status TEXT NOT NULL,
       created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS matchday_insights (
+      id TEXT PRIMARY KEY,
+      tenant_id TEXT NOT NULL REFERENCES tenants(id),
+      category TEXT NOT NULL,
+      title TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      body TEXT NOT NULL,
+      citations_json TEXT NOT NULL,
+      target_team_code TEXT,
+      target_match_id TEXT,
+      status TEXT NOT NULL CHECK (status IN ('draft', 'published')),
+      created_by_user_id TEXT NOT NULL REFERENCES users(id),
+      created_at TEXT NOT NULL,
+      published_at TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS products (
+      id TEXT PRIMARY KEY,
+      tenant_id TEXT NOT NULL REFERENCES tenants(id),
+      created_by_user_id TEXT NOT NULL REFERENCES users(id),
+      name TEXT NOT NULL,
+      category TEXT NOT NULL,
+      price_minor INTEGER NOT NULL,
+      currency TEXT NOT NULL,
+      image_src TEXT NOT NULL,
+      image_alt TEXT NOT NULL,
+      team_code TEXT NOT NULL,
+      collection TEXT NOT NULL,
+      story TEXT NOT NULL,
+      accent_color TEXT NOT NULL,
+      image_kind TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
     );
   `);
 
@@ -247,6 +301,72 @@ export function createCampaignRecord(
   return campaign;
 }
 
+export function updateCampaignRecord(
+  db: Database,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
+  campaignId: string,
+  input: CampaignRecordInput,
+) {
+  if (!canCreateCampaign(user)) {
+    throw new Error("Forbidden");
+  }
+
+  const row = db
+    .prepare(
+      `SELECT *
+       FROM campaigns
+       WHERE id = ? AND tenant_id = ?`,
+    )
+    .get(campaignId, user.tenantId) as Record<string, unknown> | undefined;
+
+  if (!row) {
+    throw new Error("Campaign not found");
+  }
+
+  const existing = rowToCampaign(row);
+
+  const campaign: Campaign = {
+    ...existing,
+    ...input,
+    id: existing.id,
+    currency: existing.currency,
+    tenantId: existing.tenantId,
+    createdByUserId: existing.createdByUserId,
+    status: existing.status,
+    createdAt: existing.createdAt,
+    targetTeamCode: input.targetTeamCode ?? null,
+    targetMatchId: input.targetMatchId ?? null,
+  };
+
+  db.prepare(`
+    UPDATE campaigns
+    SET name = ?,
+        match = ?,
+        featured_product = ?,
+        discount_percent = ?,
+        minimum_basket_value_minor = ?,
+        required_result = ?,
+        final_whistle_at = ?,
+        target_team_code = ?,
+        target_match_id = ?
+    WHERE id = ? AND tenant_id = ?
+  `).run(
+    campaign.name,
+    campaign.match,
+    campaign.featuredProduct,
+    campaign.discountPercent,
+    campaign.minimumBasketValueMinor,
+    campaign.requiredResult,
+    campaign.finalWhistleAt,
+    campaign.targetTeamCode,
+    campaign.targetMatchId,
+    campaign.id,
+    campaign.tenantId,
+  );
+
+  return campaign;
+}
+
 export function listCampaignsForTenant(db: Database, tenantId: string) {
   return db
     .prepare(
@@ -271,6 +391,248 @@ export function listStorefrontCampaigns(db: Database) {
     .map(rowToCampaign);
 }
 
+export function createProductRecord(
+  db: Database,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
+  input: ProductRecordInput,
+) {
+  assertCanMutateProducts(user);
+  assertMinorUnits(input.priceMinor);
+
+  const createdAt = new Date().toISOString();
+  const product = {
+    ...input,
+    id: crypto.randomUUID(),
+    tenantId: user.tenantId,
+    createdByUserId: user.id,
+    createdAt,
+    updatedAt: createdAt,
+  } satisfies TenantProduct;
+
+  db.prepare(`
+    INSERT INTO products (
+      id, tenant_id, created_by_user_id, name, category, price_minor, currency,
+      image_src, image_alt, team_code, collection, story, accent_color,
+      image_kind, created_at, updated_at
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    product.id,
+    product.tenantId,
+    product.createdByUserId,
+    product.name,
+    product.category,
+    product.priceMinor,
+    product.currency,
+    product.imageSrc,
+    product.imageAlt,
+    product.teamCode,
+    product.collection,
+    product.story,
+    product.accentColor,
+    product.imageKind,
+    product.createdAt,
+    product.updatedAt,
+  );
+
+  return product;
+}
+
+export function updateProductRecord(
+  db: Database,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
+  productId: string,
+  input: ProductRecordUpdate,
+) {
+  assertCanMutateProducts(user);
+
+  const existing = findTenantProductById(db, user.tenantId, productId);
+
+  if (!existing) {
+    throw new Error("Product not found");
+  }
+
+  const updatedAt = new Date().toISOString();
+  const product = {
+    ...existing,
+    ...removeUndefined(input),
+    updatedAt,
+  } satisfies TenantProduct;
+
+  assertMinorUnits(product.priceMinor);
+
+  db.prepare(`
+    UPDATE products
+    SET name = ?,
+        category = ?,
+        price_minor = ?,
+        currency = ?,
+        image_src = ?,
+        image_alt = ?,
+        team_code = ?,
+        collection = ?,
+        story = ?,
+        accent_color = ?,
+        image_kind = ?,
+        updated_at = ?
+    WHERE id = ? AND tenant_id = ?
+  `).run(
+    product.name,
+    product.category,
+    product.priceMinor,
+    product.currency,
+    product.imageSrc,
+    product.imageAlt,
+    product.teamCode,
+    product.collection,
+    product.story,
+    product.accentColor,
+    product.imageKind,
+    product.updatedAt,
+    product.id,
+    user.tenantId,
+  );
+
+  return product;
+}
+
+export function deleteProductRecord(
+  db: Database,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
+  productId: string,
+) {
+  assertCanMutateProducts(user);
+
+  const result = db
+    .prepare("DELETE FROM products WHERE id = ? AND tenant_id = ?")
+    .run(productId, user.tenantId);
+
+  if (result.changes === 0) {
+    throw new Error("Product not found");
+  }
+}
+
+export function listProductsForTenant(db: Database, tenantId: string) {
+  const staticProducts = productCatalog.map((product) => ({
+    ...product,
+    tenantId: null,
+    createdByUserId: null,
+    createdAt: null,
+    updatedAt: null,
+  })) satisfies readonly TenantProduct[];
+  const tenantProducts = db
+    .prepare(
+      `SELECT *
+       FROM products
+       WHERE tenant_id = ?
+       ORDER BY created_at DESC`,
+    )
+    .all(tenantId)
+    .map(rowToProduct);
+
+  return [...staticProducts, ...tenantProducts];
+}
+
+export function listStorefrontProducts(db: Database) {
+  const staticProducts = productCatalog.map((product) => ({
+    ...product,
+    tenantId: null,
+    createdByUserId: null,
+    createdAt: null,
+    updatedAt: null,
+  })) satisfies readonly TenantProduct[];
+  const tenantProducts = db
+    .prepare(
+      `SELECT *
+       FROM products
+       ORDER BY created_at DESC`,
+    )
+    .all()
+    .map(rowToProduct);
+
+  return [...staticProducts, ...tenantProducts];
+}
+
+export function createMatchdayInsightRecord(
+  db: Database,
+  user: Pick<AuthenticatedUser, "id" | "role" | "tenantId">,
+  input: MatchdayInsightInput,
+) {
+  if (!canCreateCampaign(user)) {
+    throw new Error("Forbidden");
+  }
+
+  const createdAt = new Date().toISOString();
+  const insight: MatchdayInsight = {
+    id: crypto.randomUUID(),
+    tenantId: user.tenantId,
+    category: input.category,
+    title: input.title.trim(),
+    summary: input.summary.trim(),
+    body: input.body.trim(),
+    citations: input.citations,
+    targetTeamCode: input.targetTeamCode ?? null,
+    targetMatchId: input.targetMatchId ?? null,
+    status: input.status,
+    createdByUserId: user.id,
+    createdAt,
+    publishedAt: input.status === "published" ? createdAt : null,
+  };
+
+  db.prepare(`
+    INSERT INTO matchday_insights (
+      id, tenant_id, category, title, summary, body, citations_json,
+      target_team_code, target_match_id, status, created_by_user_id,
+      created_at, published_at
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    insight.id,
+    insight.tenantId,
+    insight.category,
+    insight.title,
+    insight.summary,
+    insight.body,
+    JSON.stringify(insight.citations),
+    insight.targetTeamCode,
+    insight.targetMatchId,
+    insight.status,
+    insight.createdByUserId,
+    insight.createdAt,
+    insight.publishedAt,
+  );
+
+  return insight;
+}
+
+export function listInsightsForTenant(db: Database, tenantId: string) {
+  return db
+    .prepare(
+      `SELECT *
+       FROM matchday_insights
+       WHERE tenant_id = ?
+       ORDER BY created_at DESC`,
+    )
+    .all(tenantId)
+    .map(rowToMatchdayInsight);
+}
+
+export function listPublishedInsights(
+  db: Database,
+  context: { matchId?: string | null; teamCode?: string | null } = {},
+) {
+  return db
+    .prepare(
+      `SELECT *
+       FROM matchday_insights
+       WHERE status = 'published'
+       ORDER BY published_at DESC, created_at DESC`,
+    )
+    .all()
+    .map(rowToMatchdayInsight)
+    .filter((insight) => isInsightRelevant(insight, context));
+}
+
 export function getTenantNameById(db: Database, tenantId: string) {
   const row = db
     .prepare("SELECT name FROM tenants WHERE id = ?")
@@ -279,40 +641,154 @@ export function getTenantNameById(db: Database, tenantId: string) {
   return row?.name ?? tenantId;
 }
 
-function rowToUser(row: Record<string, unknown> | undefined) {
-  if (!row) {
+function rowToUser(row: unknown) {
+  const r = row as Record<string, unknown> | undefined;
+  if (!r) {
     return null;
   }
 
   return {
-    id: String(row.id),
-    name: String(row.name),
-    email: String(row.email),
-    passwordHash: String(row.password_hash),
-    role: row.role as UserRole,
-    tenantId: String(row.tenant_id),
-    tenantName: String(row.tenant_name),
+    id: String(r.id),
+    name: String(r.name),
+    email: String(r.email),
+    passwordHash: String(r.password_hash),
+    role: r.role as UserRole,
+    tenantId: String(r.tenant_id),
+    tenantName: String(r.tenant_name),
   } satisfies AuthenticatedUser;
 }
 
-function rowToCampaign(row: Record<string, unknown>) {
+function rowToCampaign(row: unknown) {
+  const r = row as Record<string, unknown>;
   return {
-    id: String(row.id),
-    name: String(row.name),
-    match: String(row.match),
-    featuredProduct: String(row.featured_product),
-    discountPercent: Number(row.discount_percent),
-    minimumBasketValueMinor: Number(row.minimum_basket_value_minor),
+    id: String(r.id),
+    name: String(r.name),
+    match: String(r.match),
+    featuredProduct: String(r.featured_product),
+    discountPercent: Number(r.discount_percent),
+    minimumBasketValueMinor: Number(r.minimum_basket_value_minor),
     currency: "GBP",
-    requiredResult: row.required_result as MatchResult,
-    finalWhistleAt: String(row.final_whistle_at),
-    targetTeamCode: nullableString(row.target_team_code),
-    targetMatchId: nullableString(row.target_match_id),
-    tenantId: String(row.tenant_id),
-    createdByUserId: String(row.created_by_user_id),
-    status: row.status as Campaign["status"],
-    createdAt: String(row.created_at),
+    requiredResult: normalizeMatchResult(r.required_result) ?? "draw",
+    finalWhistleAt: String(r.final_whistle_at),
+    targetTeamCode: nullableString(r.target_team_code),
+    targetMatchId: nullableString(r.target_match_id),
+    tenantId: String(r.tenant_id),
+    createdByUserId: String(r.created_by_user_id),
+    status: r.status as Campaign["status"],
+    createdAt: String(r.created_at),
   } satisfies Campaign;
+}
+
+function rowToMatchdayInsight(row: unknown) {
+  const r = row as Record<string, unknown>;
+  return {
+    id: String(r.id),
+    tenantId: String(r.tenant_id),
+    category: r.category as MatchdayInsight["category"],
+    title: String(r.title),
+    summary: String(r.summary),
+    body: String(r.body),
+    citations: parseStringArray(String(r.citations_json)),
+    targetTeamCode: nullableString(r.target_team_code),
+    targetMatchId: nullableString(r.target_match_id),
+    status: r.status as MatchdayInsightStatus,
+    createdByUserId: String(r.created_by_user_id),
+    createdAt: String(r.created_at),
+    publishedAt: nullableString(r.published_at),
+  } satisfies MatchdayInsight;
+}
+
+function rowToProduct(row: unknown) {
+  const r = row as Record<string, unknown>;
+  return {
+    id: String(r.id),
+    name: String(r.name),
+    category: r.category as ProductCategory,
+    priceMinor: Number(r.price_minor),
+    currency: r.currency as Currency,
+    imageSrc: String(r.image_src),
+    imageAlt: String(r.image_alt),
+    teamCode: r.team_code as TeamCode,
+    collection: r.collection as ProductCollection,
+    story: String(r.story),
+    accentColor: String(r.accent_color) as `#${string}`,
+    imageKind: r.image_kind as ProductImageKind,
+    tenantId: String(r.tenant_id),
+    createdByUserId: String(r.created_by_user_id),
+    createdAt: String(r.created_at),
+    updatedAt: String(r.updated_at),
+  } satisfies TenantProduct;
+}
+
+function findTenantProductById(
+  db: Database,
+  tenantId: string,
+  productId: string,
+) {
+  return rowToProductOrNull(
+    db
+      .prepare(
+        `SELECT *
+         FROM products
+         WHERE tenant_id = ? AND id = ?`,
+      )
+      .get(tenantId, productId),
+  );
+}
+
+function rowToProductOrNull(row: unknown) {
+  return row ? rowToProduct(row as Record<string, unknown>) : null;
+}
+
+function assertCanMutateProducts(
+  user: Pick<AuthenticatedUser, "role" | "tenantId">,
+) {
+  if (!canCreateCampaign(user) || !user.tenantId) {
+    throw new Error("Forbidden");
+  }
+}
+
+function assertMinorUnits(priceMinor: number) {
+  if (!Number.isInteger(priceMinor) || priceMinor < 0) {
+    throw new Error("Product price must be stored in minor units");
+  }
+}
+
+function removeUndefined<T extends Record<string, unknown>>(value: T) {
+  return Object.fromEntries(
+    Object.entries(value).filter(([, entry]) => entry !== undefined),
+  ) as Partial<T>;
+}
+
+function isInsightRelevant(
+  insight: MatchdayInsight,
+  context: { matchId?: string | null; teamCode?: string | null },
+) {
+  if (insight.targetMatchId && context.matchId) {
+    return insight.targetMatchId === context.matchId;
+  }
+
+  if (insight.targetTeamCode && context.teamCode) {
+    return insight.targetTeamCode === context.teamCode;
+  }
+
+  if (insight.targetMatchId || insight.targetTeamCode) {
+    return false;
+  }
+
+  return true;
+}
+
+function parseStringArray(value: string) {
+  try {
+    const parsed = JSON.parse(value);
+
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is string => typeof item === "string")
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 function normalizeEmail(email: string) {

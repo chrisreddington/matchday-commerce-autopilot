@@ -4,7 +4,8 @@ export type UserRole = "fan" | "merchandiser" | "viewer";
 
 export type CampaignStatus = "draft" | "ready-for-review";
 
-export type MatchResult = "home-win" | "away-win" | "draw";
+export type MatchResult = "win" | "loss" | "draw";
+export type LegacyMatchResult = "home-win" | "away-win";
 
 export type Campaign = {
   id: string;
@@ -52,6 +53,22 @@ export type PromotionEligibility = {
 
 export function canCreateCampaign(user: { role: UserRole }) {
   return user.role === "merchandiser";
+}
+
+export function normalizeMatchResult(value: unknown): MatchResult | null {
+  if (value === "win" || value === "loss" || value === "draw") {
+    return value;
+  }
+
+  if (value === "home-win") {
+    return "win";
+  }
+
+  if (value === "away-win") {
+    return "loss";
+  }
+
+  return null;
 }
 
 export function getTenantCampaignStorageKey(tenantId: string) {

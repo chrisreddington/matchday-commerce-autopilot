@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 
@@ -18,13 +20,13 @@ export default function UserMenu({ user }: { user?: ShellUser | null }) {
     return (
       <div className="flex items-center gap-2">
         <Link
-          className="inline-flex min-h-10 items-center rounded-md px-3 text-sm font-black text-slate-700 transition hover:bg-[#124734]/10 hover:text-[#124734] focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
+          className="matchday-link-button text-sm font-black text-[#fff8ea]/80 transition hover:bg-white/10 hover:text-[#e9be48] focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 focus:ring-offset-[#071d18]"
           href="/login"
         >
           Log in
         </Link>
         <Link
-          className="inline-flex min-h-10 items-center rounded-md bg-[#124734] px-4 text-sm font-black text-white transition hover:bg-[#0d3426] focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
+          className="matchday-link-button matchday-button-primary text-sm focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 focus:ring-offset-[#071d18]"
           href="/register"
         >
           Register
@@ -35,19 +37,22 @@ export default function UserMenu({ user }: { user?: ShellUser | null }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="hidden text-sm font-bold text-slate-700 sm:inline">
+      <span className="hidden text-sm font-bold text-[#fff8ea]/82 sm:inline">
         {displayName}
       </span>
       {isMerchandiserLikeUser(user) ? (
-        <Link
-          className="inline-flex min-h-10 items-center rounded-md bg-[#124734] px-4 text-sm font-black text-white transition hover:bg-[#0d3426] focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
-          href="/admin"
-        >
-          Admin
-        </Link>
+        <>
+          <span aria-hidden="true" className="hidden text-[#fff8ea]/30 sm:inline">·</span>
+          <Link
+            className="matchday-link-button matchday-button-primary text-sm focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 focus:ring-offset-[#071d18]"
+            href="/admin"
+          >
+            Admin
+          </Link>
+        </>
       ) : null}
       <button
-        className="inline-flex min-h-10 items-center rounded-md border border-slate-300 px-3 text-sm font-black text-slate-700 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2"
+        className="matchday-link-button matchday-button-secondary text-sm focus:outline-none focus:ring-2 focus:ring-[#e9be48] focus:ring-offset-2 focus:ring-offset-[#071d18]"
         type="button"
         onClick={() => void signOut({ callbackUrl: "/" })}
       >
