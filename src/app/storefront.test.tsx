@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import Storefront from "./storefront";
 
 const campaign = {
@@ -19,7 +19,28 @@ const campaign = {
   createdAt: "2026-05-16T10:00:00.000Z",
 } as const;
 
+const englandCroatiaCampaign = {
+  ...campaign,
+  id: "campaign-eng-cro",
+  name: "England opener",
+  match: "England v Croatia",
+  discountPercent: 20,
+} as const;
+
+const englandGhanaCampaign = {
+  ...campaign,
+  id: "campaign-eng-gha",
+  name: "England second match",
+  match: "England v Ghana",
+  featuredProduct: "Matchday scarf",
+  discountPercent: 15,
+} as const;
+
 describe("Storefront", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
   it("renders the public storefront without admin controls", () => {
     render(<Storefront campaigns={[]} />);
 
@@ -69,5 +90,58 @@ describe("Storefront", () => {
     expect(
       screen.getByText("Match result does not unlock this campaign."),
     ).toBeInTheDocument();
+  });
+
+  it("lets shoppers favorite a real team", async () => {
+    const user = userEvent.setup();
+    render(<Storefront campaigns={[]} />);
+
+    await user.selectOptions(screen.getByLabelText("Favorite team"), "ENG");
+
+    expect(screen.getByText("England fan mode")).toBeInTheDocument();
+    expect(screen.getByText("Group L · UEFA")).toBeInTheDocument();
+  });
+
+  it("persists the favorite team in localStorage", async () => {
+    window.localStorage.setItem(
+      "matchday-commerce-autopilot:favorite-team",
+      "ENG",
+    );
+
+    render(<Storefront campaigns={[]} />);
+
+    expect(await screen.findByDisplayValue("England")).toBeInTheDocument();
+    expect(screen.getByText("England fan mode")).toBeInTheDocument();
+  });
+
+  it("shows real upcoming matches and relevant products for the favorite team", async () => {
+    const user = userEvent.setup();
+    render(<Storefront campaigns={[englandCroatiaCampaign]} />);
+
+    await user.selectOptions(screen.getByLabelText("Favorite team"), "ENG");
+
+    expect(screen.getByRole("heading", { name: "Your Matchday" })).toBeInTheDocument();
+    expect(screen.getAllByText("England v Croatia").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Dallas Stadium · Dallas").length).toBeGreaterThan(0);
+    expect(screen.getByLabelText("Match check-in")).toHaveDisplayValue(
+      "Match 22 · England v Croatia",
+    );
+    expect(screen.getByText("Recommended for England")).toBeInTheDocument();
+    expect(screen.getByText("Featured for England v Croatia")).toBeInTheDocument();
+  });
+
+  it("changes the promo and match context when a shopper checks into another match", async () => {
+    const user = userEvent.setup();
+    render(
+      <Storefront campaigns={[englandCroatiaCampaign, englandGhanaCampaign]} />,
+    );
+
+    await user.selectOptions(screen.getByLabelText("Favorite team"), "ENG");
+    await user.selectOptions(screen.getByLabelText("Match check-in"), "400021506");
+
+    expect(screen.getAllByText("England v Ghana").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Boston Stadium · Boston").length).toBeGreaterThan(0);
+    expect(screen.getByText("15% off Matchday scarf")).toBeInTheDocument();
+    expect(screen.getByText("Featured for England v Ghana")).toBeInTheDocument();
   });
 });

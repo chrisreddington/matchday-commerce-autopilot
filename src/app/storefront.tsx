@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Campaign,
   MatchResult,
@@ -10,13 +10,42 @@ import {
   getActiveCampaign,
 } from "@/lib/campaigns";
 import { listProducts, poundsToMinor } from "@/lib/products";
+import {
+  getTeamByCode,
+  listMatchesForTeam,
+  listTeams,
+} from "@/lib/tournament";
+import type { Product } from "@/lib/products";
+import type { TournamentMatch } from "@/lib/tournament";
+
+const FAVORITE_TEAM_STORAGE_KEY = "matchday-commerce-autopilot:favorite-team";
 
 export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
-  const activeCampaign = getActiveCampaign(campaigns);
+  const teams = listTeams();
   const products = listProducts();
+  const [favoriteTeamCode, setFavoriteTeamCode] = useState("");
+  const [hasLoadedFavorite, setHasLoadedFavorite] = useState(false);
+  const [selectedMatchId, setSelectedMatchId] = useState("");
   const [basketValuePounds, setBasketValuePounds] = useState(90);
   const [matchResult, setMatchResult] = useState<MatchResult>("home-win");
   const [finalWhistleAt, setFinalWhistleAt] = useState("2026-06-14T20:50");
+  const favoriteTeam = favoriteTeamCode
+    ? getTeamByCode(favoriteTeamCode)
+    : null;
+  const favoriteMatches = favoriteTeam
+    ? listMatchesForTeam(favoriteTeam.code)
+    : [];
+  const selectedMatch =
+    favoriteMatches.find((match) => match.id === selectedMatchId) ??
+    favoriteMatches[0] ??
+    null;
+  const activeCampaign =
+    findCampaignForContext(campaigns, favoriteTeam?.name ?? null, selectedMatch) ??
+    getActiveCampaign(campaigns);
+  const prioritizedProducts = useMemo(
+    () => prioritizeProducts(products, activeCampaign, favoriteTeam?.name ?? null),
+    [activeCampaign, favoriteTeam?.name, products],
+  );
 
   const eligibility = activeCampaign
     ? evaluatePromotionEligibility(activeCampaign, {
@@ -26,6 +55,29 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
         finalWhistleAt,
       })
     : null;
+
+  useEffect(() => {
+    const storedTeamCode = window.localStorage.getItem(FAVORITE_TEAM_STORAGE_KEY);
+
+    if (storedTeamCode && getTeamByCode(storedTeamCode)) {
+      setFavoriteTeamCode(storedTeamCode);
+    }
+
+    setHasLoadedFavorite(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasLoadedFavorite) {
+      return;
+    }
+
+    if (favoriteTeamCode) {
+      window.localStorage.setItem(FAVORITE_TEAM_STORAGE_KEY, favoriteTeamCode);
+      return;
+    }
+
+    window.localStorage.removeItem(FAVORITE_TEAM_STORAGE_KEY);
+  }, [favoriteTeamCode, hasLoadedFavorite]);
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-950">
@@ -39,25 +91,124 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
               World Cup Matchday Store
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-white/80">
-              Browse supporter essentials and preview the matchday offer powered
-              by the admin campaign control room.
+              Pick your team, check into a fixture, and browse supporter
+              essentials tuned to the match ahead.
             </p>
           </div>
-          <a
-            className="inline-flex w-fit rounded-md bg-white px-4 py-3 text-sm font-bold text-[#124734]"
-            href="/admin"
-          >
-            Admin
-          </a>
+          <div className="flex flex-col gap-3 rounded-lg bg-white/10 p-4 backdrop-blur sm:min-w-80">
+            <label className="flex flex-col gap-2 text-sm font-bold">
+              Favorite team
+              <select
+                className="rounded-md border border-white/30 bg-white px-3 py-2 text-slate-950"
+                value={favoriteTeamCode}
+                onChange={(event) => {
+                  setFavoriteTeamCode(event.target.value);
+                  setSelectedMatchId("");
+                }}
+              >
+                <option value="">Choose a team</option>
+                {teams.map((team) => (
+                  <option key={team.code} value={team.code}>
+                    {team.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {favoriteTeam ? (
+              <p className="text-sm text-white/85">
+                <span className="font-black">{favoriteTeam.name} fan mode</span>
+                <span className="block text-white/70">
+                  Group {favoriteTeam.group} · {favoriteTeam.confederation}
+                </span>
+              </p>
+            ) : (
+              <p className="text-sm text-white/75">
+                Choose from the real tournament teams to personalize fixtures,
+                offers, and product order.
+              </p>
+            )}
+            <a
+              className="inline-flex w-fit rounded-md bg-white px-4 py-3 text-sm font-bold text-[#124734]"
+              href="/admin"
+            >
+              Admin
+            </a>
+          </div>
         </div>
       </section>
 
       <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-6">
           <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 className="text-xl font-black">Your Matchday</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Real local tournament fixtures for your selected team.
+                </p>
+              </div>
+              {favoriteTeam ? (
+                <span className="rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold uppercase text-[#124734]">
+                  {favoriteTeam.name}
+                </span>
+              ) : null}
+            </div>
+
+            {favoriteTeam && favoriteMatches.length > 0 ? (
+              <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_280px]">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {favoriteMatches.map((match) => (
+                    <MatchCard
+                      favoriteTeamCode={favoriteTeam.code}
+                      isSelected={match.id === selectedMatch?.id}
+                      key={match.id}
+                      match={match}
+                      onSelect={setSelectedMatchId}
+                    />
+                  ))}
+                </div>
+                <div className="rounded-md border border-slate-200 bg-[#f7f3ea] p-4">
+                  <label className="flex flex-col gap-2 text-sm font-bold">
+                    Match check-in
+                    <select
+                      className="rounded-md border border-slate-300 bg-white px-3 py-2"
+                      value={selectedMatch?.id ?? ""}
+                      onChange={(event) => setSelectedMatchId(event.target.value)}
+                    >
+                      {favoriteMatches.map((match) => (
+                        <option key={match.id} value={match.id}>
+                          Match {match.matchNumber} · {getMatchTitle(match)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {selectedMatch ? (
+                    <div className="mt-4 rounded-md bg-white p-4">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#d71920]">
+                        Checked in
+                      </p>
+                      <h3 className="mt-2 text-lg font-black">
+                        {getMatchTitle(selectedMatch)}
+                      </h3>
+                      <p className="mt-1 text-sm text-slate-600">
+                        {selectedMatch.venue.name} · {selectedMatch.venue.city}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            ) : (
+              <p className="mt-5 rounded-md border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-600">
+                Select a favorite team to see their real upcoming fixtures,
+                venues, and match check-in options.
+              </p>
+            )}
+          </section>
+
+          <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-xl font-black">Featured kit</h2>
+                <h2 className="text-xl font-black">Featured products</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Prices are stored in minor units and displayed for shoppers.
                 </p>
@@ -67,7 +218,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
               </span>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {products.map((product) => (
+              {prioritizedProducts.map((product, index) => (
                 <article
                   className="rounded-md border border-slate-200 bg-slate-50 p-4"
                   key={product.id}
@@ -88,6 +239,11 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
                   <p className="mt-3 text-lg font-black">
                     {formatMinorUnits(product.priceMinor)}
                   </p>
+                  {favoriteTeam && index === 0 ? (
+                    <p className="mt-3 rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold text-[#124734]">
+                      Recommended for {favoriteTeam.name}
+                    </p>
+                  ) : null}
                 </article>
               ))}
             </div>
@@ -106,6 +262,11 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
                     {activeCampaign.featuredProduct}
                   </h3>
                   <p className="mt-3 text-white/80">{activeCampaign.name}</p>
+                  {selectedMatch ? (
+                    <p className="mt-4 inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                      Featured for {getMatchTitle(selectedMatch)}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="grid gap-4 bg-white p-5 sm:grid-cols-3">
                   <Metric
@@ -173,6 +334,44 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
   );
 }
 
+function MatchCard({
+  favoriteTeamCode,
+  isSelected,
+  match,
+  onSelect,
+}: {
+  favoriteTeamCode: string;
+  isSelected: boolean;
+  match: TournamentMatch;
+  onSelect: (matchId: string) => void;
+}) {
+  return (
+    <button
+      className={`rounded-md border p-4 text-left transition focus:outline-none focus:ring-2 focus:ring-[#124734] focus:ring-offset-2 ${
+        isSelected
+          ? "border-[#124734] bg-[#124734]/10"
+          : "border-slate-200 bg-slate-50 hover:border-[#124734]/40"
+      }`}
+      type="button"
+      onClick={() => onSelect(match.id)}
+    >
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+        Match {match.matchNumber} · {match.stage}
+      </p>
+      <h3 className="mt-2 text-base font-black">{getMatchTitle(match)}</h3>
+      <p className="mt-2 text-sm text-slate-600">
+        {formatKickoff(match.kickoffUtc)}
+      </p>
+      <p className="mt-1 text-sm font-semibold text-slate-700">
+        {match.venue.name} · {match.venue.city}
+      </p>
+      <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-[#124734]">
+        {getOpponentLabel(match, favoriteTeamCode)}
+      </p>
+    </button>
+  );
+}
+
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div>
@@ -182,6 +381,108 @@ function Metric({ label, value }: { label: string; value: string }) {
       <p className="mt-1 text-sm font-bold capitalize text-slate-950">{value}</p>
     </div>
   );
+}
+
+function findCampaignForContext(
+  campaigns: readonly Campaign[],
+  favoriteTeamName: string | null,
+  selectedMatch: TournamentMatch | null,
+) {
+  if (selectedMatch) {
+    const selectedMatchTitle = normalizeMatchName(getMatchTitle(selectedMatch));
+    const matchCampaign = campaigns.find(
+      (campaign) => normalizeMatchName(campaign.match) === selectedMatchTitle,
+    );
+
+    if (matchCampaign) {
+      return matchCampaign;
+    }
+  }
+
+  if (favoriteTeamName) {
+    const normalizedTeam = favoriteTeamName.toLowerCase();
+    return (
+      campaigns.find((campaign) =>
+        campaign.match.toLowerCase().includes(normalizedTeam),
+      ) ?? null
+    );
+  }
+
+  return null;
+}
+
+function prioritizeProducts(
+  products: readonly Product[],
+  activeCampaign: Campaign | null,
+  favoriteTeamName: string | null,
+) {
+  return [...products].toSorted((first, second) => {
+    const firstScore = getProductScore(first, activeCampaign, favoriteTeamName);
+    const secondScore = getProductScore(second, activeCampaign, favoriteTeamName);
+
+    if (firstScore !== secondScore) {
+      return secondScore - firstScore;
+    }
+
+    return first.name.localeCompare(second.name);
+  });
+}
+
+function getProductScore(
+  product: Product,
+  activeCampaign: Campaign | null,
+  favoriteTeamName: string | null,
+) {
+  let score = 0;
+
+  if (
+    activeCampaign &&
+    product.name.toLowerCase() === activeCampaign.featuredProduct.toLowerCase()
+  ) {
+    score += 100;
+  }
+
+  if (
+    favoriteTeamName &&
+    product.imageAlt.toLowerCase().includes(favoriteTeamName.toLowerCase())
+  ) {
+    score += 20;
+  }
+
+  if (product.category === "kit") {
+    score += 10;
+  }
+
+  if (product.category === "accessory") {
+    score += 5;
+  }
+
+  return score;
+}
+
+function getMatchTitle(match: TournamentMatch) {
+  return `${match.homeTeamName ?? match.homeTeamPlaceholder ?? "TBD"} v ${
+    match.awayTeamName ?? match.awayTeamPlaceholder ?? "TBD"
+  }`;
+}
+
+function getOpponentLabel(match: TournamentMatch, favoriteTeamCode: string) {
+  if (match.homeTeamCode === favoriteTeamCode) {
+    return `Opponent: ${match.awayTeamName ?? match.awayTeamPlaceholder ?? "TBD"}`;
+  }
+
+  return `Opponent: ${match.homeTeamName ?? match.homeTeamPlaceholder ?? "TBD"}`;
+}
+
+function formatKickoff(kickoffUtc: string) {
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(kickoffUtc));
+}
+
+function normalizeMatchName(value: string) {
+  return value.toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 function NumberInput({
