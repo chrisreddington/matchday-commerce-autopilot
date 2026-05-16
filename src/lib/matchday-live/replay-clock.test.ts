@@ -46,6 +46,26 @@ describe("replay clock", () => {
     ).toMatchObject({ eventIndex: 0, matchSeconds: 0 });
   });
 
+  it("loops from a future fixture anchor for synchronized demo replay", () => {
+    const first = deriveReplayTick({
+      compressionRate: 30,
+      events,
+      nowMs: 1_000,
+      replayMode: "loop",
+      replayStartedAtMs: 90_000,
+    });
+    const second = deriveReplayTick({
+      compressionRate: 30,
+      events,
+      nowMs: 2_000,
+      replayMode: "loop",
+      replayStartedAtMs: 90_000,
+    });
+
+    expect(first).toMatchObject({ eventIndex: 1, matchSeconds: 30 });
+    expect(second).toMatchObject({ eventIndex: 2, matchSeconds: 60 });
+  });
+
   it("clamps match seconds and event index after the final event", () => {
     expect(
       deriveReplayTick({

@@ -4,6 +4,7 @@ export type ReplayTickInput = {
   compressionRate: number;
   events: readonly LiveMatchEvent[];
   nowMs: number;
+  replayMode?: "clamp" | "loop";
   replayStartedAtMs: number;
 };
 
@@ -16,6 +17,7 @@ export function deriveReplayTick({
   compressionRate,
   events,
   nowMs,
+  replayMode = "clamp",
   replayStartedAtMs,
 }: ReplayTickInput): ReplayTick {
   if (events.length === 0) {
@@ -26,8 +28,16 @@ export function deriveReplayTick({
     return { eventIndex: 0, matchSeconds: 0 };
   }
 
-  const elapsedRealSeconds = Math.max(0, (nowMs - replayStartedAtMs) / 1000);
   const finalMatchSeconds = toMatchSeconds(events[events.length - 1]);
+  const elapsedRealSeconds =
+    replayMode === "loop"
+      ? getLoopedElapsedRealSeconds({
+          compressionRate,
+          finalMatchSeconds,
+          nowMs,
+          replayStartedAtMs,
+        })
+      : Math.max(0, (nowMs - replayStartedAtMs) / 1000);
   const matchSeconds = Math.min(Math.floor(elapsedRealSeconds * compressionRate), finalMatchSeconds);
   const eventIndex = Math.max(
     0,
@@ -39,4 +49,29 @@ export function deriveReplayTick({
 
 function toMatchSeconds(event: LiveMatchEvent) {
   return event.minute * 60 + event.second;
+}
+
+function getLoopedElapsedRealSeconds({
+  compressionRate,
+  finalMatchSeconds,
+  nowMs,
+  replayStartedAtMs,
+}: {
+  compressionRate: number;
+  finalMatchSeconds: number;
+  nowMs: number;
+  replayStartedAtMs: number;
+}) {
+  if (compressionRate <= 0 || finalMatchSeconds <= 0) {
+    return 0;
+  }
+
+  const replayDurationMs = (finalMatchSeconds / compressionRate) * 1000;
+  const elapsedMs = nowMs - replayStartedAtMs;
+
+  return positiveModulo(elapsedMs, replayDurationMs) / 1000;
+}
+
+function positiveModulo(value: number, modulus: number) {
+  return ((value % modulus) + modulus) % modulus;
 }

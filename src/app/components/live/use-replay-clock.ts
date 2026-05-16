@@ -23,5 +23,11 @@ export function useReplayClock({
     return () => window.clearInterval(interval);
   }, []);
 
-  return deriveReplayTick({ compressionRate, events, nowMs, replayStartedAtMs });
+  return deriveReplayTick({
+    compressionRate,
+    events,
+    nowMs,
+    replayMode: "loop",
+    replayStartedAtMs,
+  });
 }
