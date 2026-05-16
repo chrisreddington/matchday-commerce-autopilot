@@ -66,6 +66,8 @@ describe("SQLite repository", () => {
       minimumBasketValueMinor: 7500,
       requiredResult: "home-win",
       finalWhistleAt: "2026-06-14T20:50",
+      targetTeamCode: "ENG",
+      targetMatchId: "400021507",
     });
 
     expect(() =>
@@ -80,7 +82,62 @@ describe("SQLite repository", () => {
       }),
     ).toThrow("Forbidden");
 
-    expect(listCampaignsForTenant(db, merchandiser.tenantId)).toHaveLength(1);
+    expect(listCampaignsForTenant(db, merchandiser.tenantId)).toMatchObject([
+      {
+        targetTeamCode: "ENG",
+        targetMatchId: "400021507",
+      },
+    ]);
     expect(listCampaignsForTenant(db, otherTenantUser.tenantId)).toHaveLength(0);
+  });
+
+  it("migrates existing campaign tables with null target fields", () => {
+    const db = openDatabase(":memory:");
+    migrateDatabase(db);
+    db.exec(`
+      ALTER TABLE campaigns DROP COLUMN target_team_code;
+      ALTER TABLE campaigns DROP COLUMN target_match_id;
+    `);
+
+    const merchandiser = createUser(db, {
+      name: "Marta",
+      email: "marta@example.com",
+      password: "matchday-demo",
+      tenantName: "England Retail",
+      role: "merchandiser",
+    });
+
+    db.prepare(`
+      INSERT INTO campaigns (
+        id, name, match, featured_product, discount_percent,
+        minimum_basket_value_minor, currency, required_result, final_whistle_at,
+        tenant_id, created_by_user_id, status, created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      "legacy-campaign",
+      "Legacy opener",
+      "England v Croatia",
+      "Home shirt",
+      15,
+      5000,
+      "GBP",
+      "home-win",
+      "2026-06-17T21:50",
+      merchandiser.tenantId,
+      merchandiser.id,
+      "draft",
+      "2026-05-16T10:00:00.000Z",
+    );
+
+    migrateDatabase(db);
+
+    expect(listCampaignsForTenant(db, merchandiser.tenantId)).toMatchObject([
+      {
+        id: "legacy-campaign",
+        targetTeamCode: null,
+        targetMatchId: null,
+      },
+    ]);
   });
 });

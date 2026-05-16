@@ -33,6 +33,8 @@ describe("campaign rules", () => {
       minimumBasketValueMinor: 7500,
       requiredResult: "home-win",
       finalWhistleAt: "2026-06-14T20:50",
+      targetTeamCode: "ENG",
+      targetMatchId: "400021507",
       tenantId: "england-retail",
       createdByUserId: "marta",
     });
@@ -46,10 +48,29 @@ describe("campaign rules", () => {
       currency: "GBP",
       requiredResult: "home-win",
       finalWhistleAt: "2026-06-14T20:50",
+      targetTeamCode: "ENG",
+      targetMatchId: "400021507",
       tenantId: "england-retail",
       createdByUserId: "marta",
       status: "draft",
     });
+  });
+
+  it("defaults campaign targeting to null when no local fixture target is chosen", () => {
+    const campaign = createCampaign({
+      name: "Open matchday promo",
+      match: "Any matchday",
+      featuredProduct: "Home shirt",
+      discountPercent: 20,
+      minimumBasketValueMinor: 7500,
+      requiredResult: "home-win",
+      finalWhistleAt: "2026-06-14T20:50",
+      tenantId: "england-retail",
+      createdByUserId: "marta",
+    });
+
+    expect(campaign.targetTeamCode).toBeNull();
+    expect(campaign.targetMatchId).toBeNull();
   });
 
   it("evaluates promotion eligibility from basket value and selected product", () => {

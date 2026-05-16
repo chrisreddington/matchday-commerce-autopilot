@@ -16,6 +16,8 @@ export type Campaign = {
   currency: "GBP";
   requiredResult: MatchResult;
   finalWhistleAt: string;
+  targetTeamCode?: string | null;
+  targetMatchId?: string | null;
   tenantId: string;
   createdByUserId: string;
   status: CampaignStatus;
@@ -30,6 +32,8 @@ export type CreateCampaignInput = {
   minimumBasketValueMinor: number;
   requiredResult: MatchResult;
   finalWhistleAt: string;
+  targetTeamCode?: string | null;
+  targetMatchId?: string | null;
   tenantId: string;
   createdByUserId: string;
 };
@@ -57,6 +61,8 @@ export function getTenantCampaignStorageKey(tenantId: string) {
 export function createCampaign(input: CreateCampaignInput): Campaign {
   return {
     ...input,
+    targetTeamCode: input.targetTeamCode ?? null,
+    targetMatchId: input.targetMatchId ?? null,
     id: crypto.randomUUID(),
     currency: "GBP",
     status: "draft",

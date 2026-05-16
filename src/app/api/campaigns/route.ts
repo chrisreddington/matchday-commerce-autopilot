@@ -6,6 +6,7 @@ import {
 } from "@/lib/db";
 import { MatchResult } from "@/lib/campaigns";
 import { getSignedInUser } from "@/lib/http-auth";
+import { getMatchById, getTeamByCode } from "@/lib/tournament";
 
 export const runtime = "nodejs";
 
@@ -52,6 +53,8 @@ function parseCampaignInput(body: Record<string, unknown>) {
     minimumBasketValueMinor: Number(body.minimumBasketValueMinor),
     requiredResult: parseResult(body.requiredResult),
     finalWhistleAt: requiredString(body.finalWhistleAt, "Final whistle time"),
+    targetTeamCode: parseTargetTeamCode(body.targetTeamCode),
+    targetMatchId: parseTargetMatchId(body.targetMatchId, body.targetTeamCode),
   };
 }
 
@@ -69,4 +72,52 @@ function requiredString(value: unknown, label: string) {
   }
 
   return value;
+}
+
+function optionalString(value: unknown) {
+  if (value === undefined || value === null || value === "") {
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new Error("Campaign target is invalid");
+  }
+
+  return value.trim() || null;
+}
+
+function parseTargetTeamCode(value: unknown) {
+  const teamCode = optionalString(value);
+
+  if (teamCode && !getTeamByCode(teamCode)) {
+    throw new Error("Target team is not in the local tournament data");
+  }
+
+  return teamCode;
+}
+
+function parseTargetMatchId(value: unknown, teamValue: unknown) {
+  const matchId = optionalString(value);
+
+  if (!matchId) {
+    return null;
+  }
+
+  const match = getMatchById(matchId);
+
+  if (!match) {
+    throw new Error("Target match is not in the local tournament data");
+  }
+
+  const teamCode = optionalString(teamValue);
+
+  if (
+    teamCode &&
+    match.homeTeamCode !== teamCode &&
+    match.awayTeamCode !== teamCode
+  ) {
+    throw new Error("Target match must include the target team");
+  }
+
+  return matchId;
 }

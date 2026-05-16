@@ -11,6 +11,11 @@ import {
   formatMinorUnits,
 } from "@/lib/campaigns";
 import { listProducts } from "@/lib/products";
+import {
+  PromotionSuggestion,
+  suggestPromotions,
+} from "@/lib/promotion-suggestions";
+import { TournamentMatch, listMatchesForTeam, listTeams } from "@/lib/tournament";
 
 type PublicUser = {
   id: string;
@@ -41,12 +46,14 @@ const defaultLoginForm = {
 
 const defaultCampaignForm = {
   name: "England opener",
-  match: "England v Brazil",
+  match: "England v Croatia",
   featuredProduct: "Home shirt",
   discountPercent: 20,
   minimumBasketValuePounds: 75,
   requiredResult: "home-win" as MatchResult,
-  finalWhistleAt: "2026-06-14T20:50",
+  finalWhistleAt: "2026-06-17T21:50",
+  targetTeamCode: "ENG",
+  targetMatchId: "400021507",
 };
 
 export default function MatchdayDashboard({
@@ -125,13 +132,17 @@ export default function MatchdayDashboard({
 
   async function authenticate(url: string, body: unknown) {
     setErrorMessage("");
-    const payload = await requestJson<SessionPayload>(url, {
-      body: JSON.stringify(body),
-      method: "POST",
-    });
+    try {
+      const payload = await requestJson<SessionPayload>(url, {
+        body: JSON.stringify(body),
+        method: "POST",
+      });
 
-    setSignedInUser(payload.user);
-    setCampaigns(payload.campaigns);
+      setSignedInUser(payload.user);
+      setCampaigns(payload.campaigns);
+    } catch {
+      // The alert is rendered from requestJson so the form stays in place.
+    }
   }
 
   async function handleLogout() {
@@ -145,19 +156,23 @@ export default function MatchdayDashboard({
 
   async function handleCreateCampaign() {
     setErrorMessage("");
-    const payload = await requestJson<{ campaigns: Campaign[] }>("/api/campaigns", {
-      body: JSON.stringify({
-        ...campaignForm,
-        minimumBasketValueMinor: poundsToMinor(
-          campaignForm.minimumBasketValuePounds,
-        ),
-      }),
-      method: "POST",
-    });
+    try {
+      const payload = await requestJson<{ campaigns: Campaign[] }>("/api/campaigns", {
+        body: JSON.stringify({
+          ...campaignForm,
+          minimumBasketValueMinor: poundsToMinor(
+            campaignForm.minimumBasketValuePounds,
+          ),
+        }),
+        method: "POST",
+      });
 
-    setCampaigns(payload.campaigns);
-    setSimulatedResult(campaignForm.requiredResult);
-    setSimulatedFinalWhistleAt(campaignForm.finalWhistleAt);
+      setCampaigns(payload.campaigns);
+      setSimulatedResult(campaignForm.requiredResult);
+      setSimulatedFinalWhistleAt(campaignForm.finalWhistleAt);
+    } catch {
+      // The alert is rendered from requestJson so the campaign draft is preserved.
+    }
   }
 
   return (
@@ -210,7 +225,10 @@ export default function MatchdayDashboard({
 
       <div className="mx-auto max-w-7xl px-6 py-6">
         {errorMessage ? (
-          <p className="mb-4 rounded-md border border-[#d71920]/30 bg-[#d71920]/10 p-4 text-sm font-semibold text-[#9f1116]">
+          <p
+            className="mb-4 rounded-md border border-[#d71920]/30 bg-[#d71920]/10 p-4 text-sm font-semibold text-[#9f1116]"
+            role="alert"
+          >
             {errorMessage}
           </p>
         ) : null}
@@ -382,6 +400,49 @@ function DashboardBody({
   onSimulatedResultChange: (value: MatchResult) => void;
 }) {
   const products = listProducts();
+  const teams = listTeams();
+  const targetMatches = campaignForm.targetTeamCode
+    ? listMatchesForTeam(campaignForm.targetTeamCode)
+    : [];
+  const assistantSuggestions = suggestPromotions({
+    teamCode: campaignForm.targetTeamCode,
+    matchId: campaignForm.targetMatchId,
+  });
+
+  function updateTargetTeam(targetTeamCode: string) {
+    const matches = targetTeamCode ? listMatchesForTeam(targetTeamCode) : [];
+    const targetMatchId = matches[0]?.id ?? "";
+
+    onCampaignFormChange({
+      ...campaignForm,
+      match: matches[0] ? formatMatchLabel(matches[0]) : campaignForm.match,
+      targetTeamCode,
+      targetMatchId,
+    });
+  }
+
+  function updateTargetMatch(targetMatchId: string) {
+    const match = targetMatches.find((fixture) => fixture.id === targetMatchId);
+
+    onCampaignFormChange({
+      ...campaignForm,
+      match: match ? formatMatchLabel(match) : campaignForm.match,
+      targetMatchId,
+    });
+  }
+
+  function applySuggestion(suggestion: PromotionSuggestion) {
+    onCampaignFormChange({
+      ...campaignForm,
+      discountPercent: suggestion.discountPercent,
+      match: suggestion.match,
+      minimumBasketValuePounds: suggestion.minimumBasketValueMinor / 100,
+      name: suggestion.label,
+      requiredResult: suggestion.requiredResult,
+      targetMatchId: suggestion.targetMatchId,
+      targetTeamCode: suggestion.targetTeamCode,
+    });
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
@@ -415,13 +476,36 @@ function DashboardBody({
                   onCampaignFormChange({ ...campaignForm, name })
                 }
               />
-              <TextInput
-                label="Match"
-                value={campaignForm.match}
-                onChange={(match) =>
-                  onCampaignFormChange({ ...campaignForm, match })
-                }
-              />
+              <label className="flex flex-col gap-2 text-sm font-semibold">
+                Target team
+                <select
+                  className="rounded-md border border-slate-300 px-3 py-2"
+                  value={campaignForm.targetTeamCode}
+                  onChange={(event) => updateTargetTeam(event.target.value)}
+                >
+                  <option value="">All teams</option>
+                  {teams.map((team) => (
+                    <option key={team.code} value={team.code}>
+                      {team.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex flex-col gap-2 text-sm font-semibold">
+                Target match
+                <select
+                  className="rounded-md border border-slate-300 px-3 py-2"
+                  value={campaignForm.targetMatchId}
+                  onChange={(event) => updateTargetMatch(event.target.value)}
+                >
+                  <option value="">All matches</option>
+                  {targetMatches.map((match) => (
+                    <option key={match.id} value={match.id}>
+                      {formatMatchOption(match)}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label className="flex flex-col gap-2 text-sm font-semibold">
                 Featured product
                 <select
@@ -494,6 +578,10 @@ function DashboardBody({
               >
                 Create campaign
               </button>
+              <p className="text-xs leading-5 text-slate-500">
+                Campaign targets stay optional. Selected teams and matches are
+                validated against local fixture data before the server saves.
+              </p>
             </div>
           ) : (
             <p className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-600">
@@ -523,6 +611,11 @@ function DashboardBody({
         </div>
 
         <SavedCampaigns campaigns={campaigns} tenantName={signedInUser.tenantName} />
+
+        <CodexAssistantPanel
+          suggestions={assistantSuggestions}
+          onApplySuggestion={applySuggestion}
+        />
 
         <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold">Codex + GitHub workflow</h2>
@@ -649,6 +742,60 @@ function PromotionSimulator({
   );
 }
 
+function CodexAssistantPanel({
+  onApplySuggestion,
+  suggestions,
+}: {
+  onApplySuggestion: (suggestion: PromotionSuggestion) => void;
+  suggestions: PromotionSuggestion[];
+}) {
+  return (
+    <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-lg font-bold">Codex Matchday Assistant</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Deterministic promo options from the selected local fixture.
+          </p>
+        </div>
+        <span className="rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold uppercase text-[#124734]">
+          Local data
+        </span>
+      </div>
+
+      {suggestions.length > 0 ? (
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {suggestions.map((suggestion) => (
+            <article
+              className="rounded-md border border-slate-200 bg-slate-50 p-4"
+              key={suggestion.label}
+            >
+              <h3 className="font-bold">{suggestion.label}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {suggestion.discountPercent}% off after{" "}
+                {resultLabel(suggestion.requiredResult)} with a basket from{" "}
+                {formatMinorUnits(suggestion.minimumBasketValueMinor)}.
+              </p>
+              <button
+                className="mt-4 rounded-md bg-[#124734] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#0f3a2b]"
+                type="button"
+                onClick={() => onApplySuggestion(suggestion)}
+              >
+                Apply suggestion
+              </button>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-4 rounded-md border border-dashed border-slate-300 bg-slate-50 p-4 text-sm leading-6 text-slate-600">
+          Choose a target team and match to generate local fixture-based promo
+          options.
+        </p>
+      )}
+    </section>
+  );
+}
+
 function SavedCampaigns({
   campaigns,
   tenantName,
@@ -668,6 +815,10 @@ function SavedCampaigns({
                   <h3 className="font-bold">{campaign.name}</h3>
                   <p className="mt-1 text-sm text-slate-600">
                     {campaign.match} · {campaign.featuredProduct}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold uppercase text-slate-500">
+                    {campaign.targetTeamCode ?? "All teams"} ·{" "}
+                    {campaign.targetMatchId ?? "All matches"}
                   </p>
                 </div>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase text-slate-700">
@@ -752,4 +903,12 @@ function poundsToMinor(amount: number) {
 
 function resultLabel(result: MatchResult) {
   return result.replace("-", " ");
+}
+
+function formatMatchLabel(match: TournamentMatch) {
+  return `${match.homeTeamName} v ${match.awayTeamName}`;
+}
+
+function formatMatchOption(match: TournamentMatch) {
+  return `M${match.matchNumber}: ${formatMatchLabel(match)}`;
 }

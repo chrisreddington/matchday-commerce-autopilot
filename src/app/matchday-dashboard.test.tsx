@@ -24,18 +24,18 @@ const viewer = {
 const campaign = {
   id: "campaign-1",
   name: "England opener",
-  match: "England v Brazil",
+  match: "England v Croatia",
   featuredProduct: "Home shirt",
   discountPercent: 20,
   minimumBasketValueMinor: 7500,
   currency: "GBP",
   requiredResult: "home-win",
-  finalWhistleAt: "2026-06-14T20:50",
+  finalWhistleAt: "2026-06-17T21:50",
   tenantId: "england-retail",
   createdByUserId: "marta",
   status: "draft",
   createdAt: "2026-05-16T10:00:00.000Z",
-};
+} as const;
 
 describe("MatchdayDashboard", () => {
   beforeEach(() => {
@@ -62,7 +62,7 @@ describe("MatchdayDashboard", () => {
     expect(screen.getByText("Campaign builder")).toBeInTheDocument();
   });
 
-  it("lets merchandisers sign up, create a tenant-scoped campaign, and preview the promo", async () => {
+  it("lets merchandisers create a tenant-scoped campaign targeted to a real team and match", async () => {
     const user = userEvent.setup();
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
@@ -95,20 +95,49 @@ describe("MatchdayDashboard", () => {
 
     await user.clear(screen.getByLabelText("Campaign name"));
     await user.type(screen.getByLabelText("Campaign name"), "England opener");
-    await user.clear(screen.getByLabelText("Match"));
-    await user.type(screen.getByLabelText("Match"), "England v Brazil");
+    await user.selectOptions(screen.getByLabelText("Target team"), "ENG");
+    await user.selectOptions(screen.getByLabelText("Target match"), "400021507");
     await user.selectOptions(screen.getByLabelText("Featured product"), "Home shirt");
+    await user.clear(screen.getByLabelText("Final whistle time"));
+    await user.type(screen.getByLabelText("Final whistle time"), "2026-06-17T21:50");
     await user.click(screen.getByRole("button", { name: "Create campaign" }));
 
     expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
       featuredProduct: "Home shirt",
       minimumBasketValueMinor: 7500,
+      finalWhistleAt: "2026-06-17T21:50",
+      targetTeamCode: "ENG",
+      targetMatchId: "400021507",
     });
     expect(screen.getAllByText("England opener")).toHaveLength(2);
     expect(
-      screen.getByText("Storefront preview: England v Brazil"),
+      screen.getByText("Storefront preview: England v Croatia"),
     ).toBeInTheDocument();
     expect(screen.getByText("Eligible for 20% off Home shirt.")).toBeInTheDocument();
+  });
+
+  it("renders existing campaigns without fixture target fields", async () => {
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [campaign] }} />,
+    );
+
+    expect(await screen.findAllByText("England opener")).toHaveLength(2);
+    expect(screen.getByText("Storefront preview: England v Croatia")).toBeInTheDocument();
+  });
+
+  it("shows a polished inline error when campaign creation fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      responseJson({ message: "Forbidden" }, false),
+    );
+
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [] }} />,
+    );
+
+    await user.click(await screen.findByRole("button", { name: "Create campaign" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Forbidden");
   });
 
   it("keeps viewers in read-only mode", async () => {
@@ -123,9 +152,9 @@ describe("MatchdayDashboard", () => {
   });
 });
 
-function responseJson(body: unknown) {
+function responseJson(body: unknown, ok = true) {
   return {
-    ok: true,
+    ok,
     json: async () => body,
   } as Response;
 }

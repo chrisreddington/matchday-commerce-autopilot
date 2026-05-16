@@ -88,12 +88,17 @@ export function migrateDatabase(db: Database) {
       currency TEXT NOT NULL,
       required_result TEXT NOT NULL,
       final_whistle_at TEXT NOT NULL,
+      target_team_code TEXT,
+      target_match_id TEXT,
       tenant_id TEXT NOT NULL REFERENCES tenants(id),
       created_by_user_id TEXT NOT NULL REFERENCES users(id),
       status TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
   `);
+
+  addColumnIfMissing(db, "campaigns", "target_team_code", "TEXT");
+  addColumnIfMissing(db, "campaigns", "target_match_id", "TEXT");
 }
 
 export function createUser(db: Database, input: SignupInput): AuthenticatedUser {
@@ -211,9 +216,9 @@ export function createCampaignRecord(
     INSERT INTO campaigns (
       id, name, match, featured_product, discount_percent,
       minimum_basket_value_minor, currency, required_result, final_whistle_at,
-      tenant_id, created_by_user_id, status, created_at
+      target_team_code, target_match_id, tenant_id, created_by_user_id, status, created_at
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
     campaign.id,
     campaign.name,
@@ -224,6 +229,8 @@ export function createCampaignRecord(
     campaign.currency,
     campaign.requiredResult,
     campaign.finalWhistleAt,
+    campaign.targetTeamCode,
+    campaign.targetMatchId,
     campaign.tenantId,
     campaign.createdByUserId,
     campaign.status,
@@ -284,6 +291,8 @@ function rowToCampaign(row: Record<string, unknown>) {
     currency: "GBP",
     requiredResult: row.required_result as MatchResult,
     finalWhistleAt: String(row.final_whistle_at),
+    targetTeamCode: nullableString(row.target_team_code),
+    targetMatchId: nullableString(row.target_match_id),
     tenantId: String(row.tenant_id),
     createdByUserId: String(row.created_by_user_id),
     status: row.status as Campaign["status"],
@@ -301,6 +310,25 @@ function toTenantId(tenantName: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+function addColumnIfMissing(
+  db: Database,
+  tableName: string,
+  columnName: string,
+  columnDefinition: string,
+) {
+  const columns = db
+    .prepare(`PRAGMA table_info(${tableName})`)
+    .all() as Array<{ name: string }>;
+
+  if (!columns.some((column) => column.name === columnName)) {
+    db.exec(`ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${columnDefinition}`);
+  }
+}
+
+function nullableString(value: unknown) {
+  return typeof value === "string" && value.length > 0 ? value : null;
 }
 
 function getDefaultDatabasePath() {
