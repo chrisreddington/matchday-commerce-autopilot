@@ -67,9 +67,16 @@ export function migrateDatabase(db: Database) {
       name TEXT NOT NULL,
       email TEXT NOT NULL UNIQUE,
       password_hash TEXT NOT NULL,
-      role TEXT NOT NULL CHECK (role IN ('merchandiser', 'viewer')),
-      tenant_id TEXT NOT NULL REFERENCES tenants(id),
+      role TEXT NOT NULL CHECK (role IN ('fan', 'merchandiser', 'viewer')),
+      tenant_id TEXT REFERENCES tenants(id),
       created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS fan_preferences (
+      user_id TEXT PRIMARY KEY REFERENCES users(id),
+      favorite_team_code TEXT,
+      followed_match_ids_json TEXT NOT NULL DEFAULT '[]',
+      updated_at TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS sessions (

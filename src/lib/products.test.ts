@@ -6,6 +6,7 @@ import {
   listProductsForTeams,
   isKnownProductId,
   listProducts,
+  listProductsByFanPriority,
   poundsToMinor,
 } from "./products";
 import { getTeamByCode } from "./tournament";
@@ -72,5 +73,18 @@ describe("product catalog", () => {
   it("converts pounds to integer minor units", () => {
     expect(poundsToMinor(75)).toBe(7500);
     expect(poundsToMinor(9.99)).toBe(999);
+  });
+
+  it("prioritizes favorite team, selected opponent, followed teams, then general products", () => {
+    const prioritizedProducts = listProductsByFanPriority({
+      favoriteTeamCode: "USA",
+      selectedOpponentTeamCode: "ENG",
+      followedTeamCodes: ["BRA", "FRA"],
+    });
+
+    expect(
+      prioritizedProducts.slice(0, 6).map((product) => product.teamCode),
+    ).toEqual(["USA", "USA", "ENG", "ENG", "BRA", "FRA"]);
+    expect(prioritizedProducts.at(-1)?.teamCode).not.toBe("USA");
   });
 });

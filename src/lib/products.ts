@@ -252,6 +252,75 @@ export function listProductsForTeams(
   );
 }
 
+export type ProductPriorityInput = {
+  favoriteTeamCode?: TeamCode | null;
+  selectedOpponentTeamCode?: TeamCode | null;
+  followedTeamCodes?: readonly TeamCode[];
+  products?: readonly Product[];
+};
+
+export function listProductsByFanPriority({
+  favoriteTeamCode = null,
+  selectedOpponentTeamCode = null,
+  followedTeamCodes = [],
+  products = productCatalog,
+}: ProductPriorityInput = {}): readonly Product[] {
+  const followedTeamRank = new Map(
+    followedTeamCodes
+      .filter(
+        (teamCode) =>
+          teamCode !== favoriteTeamCode && teamCode !== selectedOpponentTeamCode,
+      )
+      .map((teamCode, index) => [teamCode, index] as const),
+  );
+
+  return products
+    .map((product, index) => ({
+      product,
+      index,
+      priority: getProductFanPriority(
+        product,
+        favoriteTeamCode,
+        selectedOpponentTeamCode,
+        followedTeamRank,
+      ),
+    }))
+    .toSorted((first, second) => {
+      if (first.priority !== second.priority) {
+        return first.priority - second.priority;
+      }
+
+      return first.index - second.index;
+    })
+    .map(({ product }) => product);
+}
+
+function getProductFanPriority(
+  product: Product,
+  favoriteTeamCode: TeamCode | null,
+  selectedOpponentTeamCode: TeamCode | null,
+  followedTeamRank: ReadonlyMap<TeamCode, number>,
+) {
+  if (favoriteTeamCode && product.teamCode === favoriteTeamCode) {
+    return 0;
+  }
+
+  if (
+    selectedOpponentTeamCode &&
+    product.teamCode === selectedOpponentTeamCode
+  ) {
+    return 1;
+  }
+
+  const followedRank = followedTeamRank.get(product.teamCode);
+
+  if (followedRank !== undefined) {
+    return 2 + followedRank;
+  }
+
+  return 100;
+}
+
 export function isKnownProductId(value: unknown): value is Product["id"] {
   return typeof value === "string" && getProductById(value) !== null;
 }

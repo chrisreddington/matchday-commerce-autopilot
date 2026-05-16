@@ -41,16 +41,40 @@ describe("Storefront", () => {
     window.localStorage.clear();
   });
 
-  it("renders the public storefront without admin controls", () => {
+  it("renders the public storefront with the primary fan navigation", () => {
     render(<Storefront campaigns={[]} />);
 
     expect(screen.getByRole("heading", { name: "World Cup Matchday Store" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Primary" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "My Matchday" })).toHaveAttribute("href", "#my-matchday");
+    expect(screen.getByRole("link", { name: "Groups" })).toHaveAttribute("href", "#groups");
+    expect(screen.getByRole("link", { name: "Fixtures" })).toHaveAttribute("href", "#fixtures");
+    expect(screen.getByRole("link", { name: "Shop" })).toHaveAttribute("href", "#shop");
+  });
+
+  it("renders the public storefront without admin controls for anonymous fans", () => {
+    render(<Storefront campaigns={[]} />);
+
+    expect(screen.queryByRole("link", { name: "Admin" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Create demo account")).not.toBeInTheDocument();
+    expect(screen.queryByText("Campaign builder")).not.toBeInTheDocument();
+  });
+
+  it("shows admin navigation for merchandiser-like users", () => {
+    render(
+      <Storefront
+        campaigns={[]}
+        user={{
+          name: "Marta",
+          role: "merchandiser",
+        }}
+      />,
+    );
+
     expect(screen.getByRole("link", { name: "Admin" })).toHaveAttribute(
       "href",
       "/admin",
     );
-    expect(screen.queryByText("Create demo account")).not.toBeInTheDocument();
-    expect(screen.queryByText("Campaign builder")).not.toBeInTheDocument();
   });
 
   it("shows product cards with minor-unit prices", () => {

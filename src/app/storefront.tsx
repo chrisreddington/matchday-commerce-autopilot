@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import StorefrontShell from "./components/storefront/storefront-shell";
 import {
   Campaign,
   MatchResult,
@@ -17,6 +18,7 @@ import {
 } from "@/lib/tournament";
 import type { Product } from "@/lib/products";
 import type { TournamentMatch } from "@/lib/tournament";
+import type { ShellUser } from "./components/shell/user-menu";
 
 const FAVORITE_TEAM_STORAGE_KEY = "matchday-commerce-autopilot:favorite-team";
 
@@ -30,7 +32,13 @@ function getStoredFavoriteTeamCode() {
   return storedTeamCode && getTeamByCode(storedTeamCode) ? storedTeamCode : "";
 }
 
-export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
+export default function Storefront({
+  campaigns,
+  user,
+}: {
+  campaigns: Campaign[];
+  user?: ShellUser | null;
+}) {
   const teams = listTeams();
   const products = listProducts();
   const [favoriteTeamCode, setFavoriteTeamCode] = useState(
@@ -82,7 +90,8 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
   }, [favoriteTeamCode]);
 
   return (
-    <main className="min-h-screen bg-[#f7f3ea] text-slate-950">
+    <StorefrontShell user={user}>
+    <main>
       <section className="bg-[#124734] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -129,19 +138,16 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
                 offers, and product order.
               </p>
             )}
-            <a
-              className="inline-flex w-fit rounded-md bg-white px-4 py-3 text-sm font-bold text-[#124734]"
-              href="/admin"
-            >
-              Admin
-            </a>
           </div>
         </div>
       </section>
 
       <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[1fr_360px]">
         <section className="space-y-6">
-          <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
+          <section
+            className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm"
+            id="my-matchday"
+          >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h2 className="text-xl font-black">Your Matchday</h2>
@@ -207,7 +213,10 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
             )}
           </section>
 
-          <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
+          <section
+            className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm"
+            id="shop"
+          >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-xl font-black">Featured products</h2>
@@ -333,6 +342,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
         </aside>
       </div>
     </main>
+    </StorefrontShell>
   );
 }
 
