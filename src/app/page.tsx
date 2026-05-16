@@ -1,25 +1,8 @@
-import { cookies } from "next/headers";
-import MatchdayDashboard, { SessionPayload } from "./matchday-dashboard";
-import { getAppDatabase, getUserBySessionToken, listCampaignsForTenant } from "@/lib/db";
-import { sessionCookieName, toPublicUser } from "@/lib/http-auth";
+import Storefront from "./storefront";
+import { getAppDatabase, listStorefrontCampaigns } from "@/lib/db";
 
-export default async function Home() {
-  const initialSession = await getInitialSession();
+export const dynamic = "force-dynamic";
 
-  return <MatchdayDashboard initialSession={initialSession} />;
-}
-
-async function getInitialSession(): Promise<SessionPayload> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(sessionCookieName)?.value ?? null;
-  const user = getUserBySessionToken(getAppDatabase(), token);
-
-  if (!user) {
-    return { user: null, campaigns: [] };
-  }
-
-  return {
-    user: toPublicUser(user),
-    campaigns: listCampaignsForTenant(getAppDatabase(), user.tenantId),
-  };
+export default function Home() {
+  return <Storefront campaigns={listStorefrontCampaigns(getAppDatabase())} />;
 }

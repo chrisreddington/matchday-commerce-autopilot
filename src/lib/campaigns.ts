@@ -1,3 +1,5 @@
+import { Product, getProductById } from "./products";
+
 export type UserRole = "merchandiser" | "viewer";
 
 export type CampaignStatus = "draft" | "ready-for-review";
@@ -62,6 +64,27 @@ export function createCampaign(input: CreateCampaignInput): Campaign {
   };
 }
 
+export function createCampaignFromProduct(
+  input: Omit<CreateCampaignInput, "featuredProduct"> & {
+    featuredProductId: Product["id"];
+  },
+): Campaign {
+  const product = getProductById(input.featuredProductId);
+
+  if (!product) {
+    throw new Error("Unknown product");
+  }
+
+  return createCampaign({
+    ...input,
+    featuredProduct: product.name,
+  });
+}
+
+export function getActiveCampaign(campaigns: readonly Campaign[]) {
+  return campaigns[0] ?? null;
+}
+
 export function formatMinorUnits(amountMinor: number) {
   return new Intl.NumberFormat("en-GB", {
     currency: "GBP",
@@ -89,7 +112,7 @@ export function evaluatePromotionEligibility(
 
   const hasMatchingProduct =
     check.selectedProduct.trim().toLowerCase() ===
-    campaign.featuredProduct.trim().toLowerCase();
+      campaign.featuredProduct.trim().toLowerCase();
   const hasEnoughBasketValue =
     check.basketValueMinor >= campaign.minimumBasketValueMinor;
 

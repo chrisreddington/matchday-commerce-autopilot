@@ -47,11 +47,26 @@ describe("MatchdayDashboard", () => {
 
     expect(await screen.findByText("Create demo account")).toBeInTheDocument();
     expect(screen.getByText("Log in")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View storefront" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+  });
+
+  it("renders signed-in admin state from the initial session", async () => {
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [] }} />,
+    );
+
+    expect(await screen.findByText("Marta · England Retail")).toBeInTheDocument();
+    expect(screen.getByText("Campaign builder")).toBeInTheDocument();
   });
 
   it("lets merchandisers sign up, create a tenant-scoped campaign, and preview the promo", async () => {
     const user = userEvent.setup();
-    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input, init) => {
       const url = String(input);
       const method = init?.method ?? "GET";
 
@@ -82,10 +97,13 @@ describe("MatchdayDashboard", () => {
     await user.type(screen.getByLabelText("Campaign name"), "England opener");
     await user.clear(screen.getByLabelText("Match"));
     await user.type(screen.getByLabelText("Match"), "England v Brazil");
-    await user.clear(screen.getByLabelText("Featured product"));
-    await user.type(screen.getByLabelText("Featured product"), "Home shirt");
+    await user.selectOptions(screen.getByLabelText("Featured product"), "Home shirt");
     await user.click(screen.getByRole("button", { name: "Create campaign" }));
 
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
+      featuredProduct: "Home shirt",
+      minimumBasketValueMinor: 7500,
+    });
     expect(screen.getAllByText("England opener")).toHaveLength(2);
     expect(
       screen.getByText("Storefront preview: England v Brazil"),

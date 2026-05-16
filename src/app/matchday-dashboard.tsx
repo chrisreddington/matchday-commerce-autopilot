@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 import {
   Campaign,
@@ -9,6 +10,7 @@ import {
   evaluatePromotionEligibility,
   formatMinorUnits,
 } from "@/lib/campaigns";
+import { listProducts } from "@/lib/products";
 
 type PublicUser = {
   id: string;
@@ -167,11 +169,11 @@ export default function MatchdayDashboard({
               World Cup commerce control room
             </p>
             <h1 className="mt-3 text-4xl font-black tracking-normal sm:text-5xl">
-              Matchday Commerce Autopilot
+              Matchday Commerce Admin
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-white/80">
               Sign up, log in, create tenant-scoped campaigns, simulate matchday
-              promotions, and walk through the Codex to GitHub delivery story.
+              promotions, and power the public storefront experience.
             </p>
           </div>
 
@@ -188,8 +190,21 @@ export default function MatchdayDashboard({
               >
                 Log out
               </button>
+              <Link
+                className="ml-3 inline-flex rounded-md bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/20"
+                href="/"
+              >
+                View storefront
+              </Link>
             </div>
-          ) : null}
+          ) : (
+            <Link
+              className="rounded-md bg-white px-4 py-3 text-sm font-bold text-[#124734]"
+              href="/"
+            >
+              View storefront
+            </Link>
+          )}
         </div>
       </section>
 
@@ -366,6 +381,8 @@ function DashboardBody({
   onSimulatedFinalWhistleChange: (value: string) => void;
   onSimulatedResultChange: (value: MatchResult) => void;
 }) {
+  const products = listProducts();
+
   return (
     <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
       <aside className="space-y-6">
@@ -405,13 +422,25 @@ function DashboardBody({
                   onCampaignFormChange({ ...campaignForm, match })
                 }
               />
-              <TextInput
-                label="Featured product"
-                value={campaignForm.featuredProduct}
-                onChange={(featuredProduct) =>
-                  onCampaignFormChange({ ...campaignForm, featuredProduct })
-                }
-              />
+              <label className="flex flex-col gap-2 text-sm font-semibold">
+                Featured product
+                <select
+                  className="rounded-md border border-slate-300 px-3 py-2"
+                  value={campaignForm.featuredProduct}
+                  onChange={(event) =>
+                    onCampaignFormChange({
+                      ...campaignForm,
+                      featuredProduct: event.target.value,
+                    })
+                  }
+                >
+                  {products.map((product) => (
+                    <option key={product.id} value={product.name}>
+                      {product.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <div className="grid grid-cols-2 gap-3">
                 <NumberInput
                   label="Discount %"

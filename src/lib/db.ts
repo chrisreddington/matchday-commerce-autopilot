@@ -245,6 +245,18 @@ export function listCampaignsForTenant(db: Database, tenantId: string) {
     .map(rowToCampaign);
 }
 
+export function listStorefrontCampaigns(db: Database) {
+  return db
+    .prepare(
+      `SELECT *
+       FROM campaigns
+       ORDER BY created_at DESC
+       LIMIT 5`,
+    )
+    .all()
+    .map(rowToCampaign);
+}
+
 function rowToUser(row: Record<string, unknown> | undefined) {
   if (!row) {
     return null;
