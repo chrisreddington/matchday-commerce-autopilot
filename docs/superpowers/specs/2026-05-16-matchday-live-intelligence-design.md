@@ -10,13 +10,22 @@ No live sports APIs are introduced. All football events, historical context, mat
 
 ## Approved Direction
 
-Use a deterministic v1 with SDK-compatible structure:
+Use a hybrid v1: deterministic match state plus real Codex App Server turns:
 
 - Deterministic match-event streams, reducers, replay clock, fan insight producer, and merchant proposal producer are the source of truth.
-- The UI follows the existing Codex Agent SDK/App Server pattern used by `src/app/components/admin/merchant-ai-workspace.tsx`: turn status, streamed text, structured outputs, tool-call style transparency, and deterministic fallback behavior.
-- Real Codex App Server turns are deferred from the first implementation slice. They can be layered later on major moments such as goals, red cards, half-time, or late probability swings, but they must stay additive and must never control replay correctness.
+- Real Codex App Server turns run in v1 for both the fan agent and merchant agent, using the pattern already wired through `src/lib/codex-app-server.ts`, `src/lib/codex-studio-runner.ts`, and `src/app/components/admin/merchant-ai-workspace.tsx`.
+- The SDK turns are bounded to meaningful match beats such as kickoff, shots, goals, cards, substitutions, half-time, and late probability swings rather than every raw event.
+- The UI renders live turn status, streamed partial text, structured fan insights, structured merchant proposals, tool-call style transparency, and deterministic fallback behavior.
+- Deterministic producers remain the guardrail: if App Server is slow, unavailable, or returns unusable structure, the HUD continues from local state and clearly labels fallback output.
 
-This gives the demo a credible two-agent story without making replay correctness depend on model latency. It also avoids the current `runCodexStudio` failure mode, where App Server failure throws after building a fallback, from affecting live replay.
+This makes agentic capability central to the live experience without making the scoreboard, replay clock, or campaign authorization depend on model latency. It also avoids the current `runCodexStudio` failure mode, where App Server failure throws after building a fallback, from affecting live replay.
+
+The practical split is:
+
+- deterministic reducer: owns facts, score, clock, stats, event tick, and replay sync
+- Codex fan agent: turns those facts into streamed prediction, rationale, and tournament-impact interpretation
+- Codex merchant agent: turns those facts into streamed proposal reasoning and structured draft candidates
+- deterministic fallback: produces safe local output when a Codex turn cannot complete within the live beat budget
 
 ## Fixtures And Coverage
 
@@ -89,7 +98,8 @@ Add a focused live-match domain under `src/lib/matchday-live/`:
 - `replay-clock.ts`: derive current replay position from fixture seed, kickoff/start anchor, compressed clock rate, and current client time.
 - `fan-agent.ts`: deterministic fan insight producer.
 - `merchant-agent.ts`: deterministic merchant proposal producer.
-- `agent-orchestrator.ts`: runs fan and merchant producers from the same tick and exposes streamed chunks, proposal queue entries, and transparency events.
+- `codex-live-agents.ts`: fan and merchant Codex App Server turn wrappers, prompt builders, output schemas, timeouts, and artifact parsing.
+- `agent-orchestrator.ts`: runs fan and merchant producers from the same tick, starts eligible Codex turns concurrently, merges streamed chunks with deterministic fallback, and exposes proposal queue entries plus transparency events.
 - `campaign-drafts.ts`: maps approved merchant proposals into existing campaign draft input.
 
 The reducer owns the canonical live state:
@@ -139,11 +149,15 @@ The fan agent emits:
 - short rationale streamed token-by-token
 - tournament-impact callouts
 
+The Codex fan turn receives only the current reduced match state, recent events, fixture metadata, and local historical context. It must not inspect files, call external sports APIs, or invent live facts. Its output schema should include probabilities, predicted score, rationale chunks or text, tournament-impact callouts, and cited local context labels.
+
 The merchant agent emits:
 
 - targeted promo proposal candidates based on live moments
 - proposal confidence, trigger, audience segment, discount, basket threshold in minor units, duration, rationale, and draft status
 - transparency events showing when the producer observed a moment, evaluated inventory/campaign fit, and produced a draft
+
+The Codex merchant turn receives the same reduced match state plus tenant-safe product/campaign context. It must return structured proposal candidates only; it never receives authority to publish. Its output schema should include proposal ID seed material, trigger event, audience segment, discount, basket threshold in minor units, duration, product, target match/team, rationale, and approval copy.
 
 The merchant agent never publishes. Approval creates a draft campaign only.
 
@@ -151,9 +165,16 @@ Concurrency should be visible and testable:
 
 - fan and merchant producers process the same event tick in the same orchestrator cycle
 - fan chunks and merchant proposals are produced from the same reduced state
+- Codex fan and merchant turns are started concurrently for eligible beats, not sequentially
 - merchant outputs are hidden from the fan route but are still generated for the merchant route
 - transparency ticker on the merchant route shows both fan and merchant producer activity
 - transparency events include unique IDs, event index, tick, source agent, timestamp label, and message; do not dedupe repeated labels the way the generic App Server helper currently does
+
+Live beat budget:
+
+- Agent turns should be bounded by a short timeout appropriate to the compressed replay.
+- If a turn misses the beat, the orchestrator uses deterministic fallback for that beat and can surface the late Codex result as a later transparency event only if it still matches the current event context.
+- The reducer never waits for agent output before advancing the match.
 
 ## Routes And Authorization
 
@@ -285,6 +306,7 @@ Use TDD for the behavior-heavy areas:
 - reducer stats, scoreline, xG, cards, possession, pass accuracy, heatmap, timeline, and half-time break
 - replay clock deterministic tick derivation
 - agent orchestration concurrency and token/proposal outputs
+- Codex live-agent prompt builders, output schema parsing, timeout fallback, and late-result handling with fake transports
 - merchant proposal-to-campaign draft mapping
 - live proposal endpoint auth, canonical proposal resolution, product validation, idempotency, and status codes
 - auth/authorization for fan and merchant routes/endpoints
@@ -316,6 +338,8 @@ Do not build:
 - Fixture surfaces deep-link to role-appropriate live routes when coverage exists.
 - Replay hook derives position from shared deterministic clock state.
 - Fan and merchant producers process the same event tick.
+- Fan and merchant Codex App Server turns run concurrently on eligible live beats in v1.
+- Deterministic fallback keeps the HUD moving when a Codex turn misses the beat or fails.
 - Fan outputs render on both routes.
 - Merchant outputs render only on `/admin/live/[matchId]`.
 - Merchant approvals create draft campaigns and never publish.
@@ -326,4 +350,4 @@ Do not build:
 ## Explicit Deferrals
 
 - Replay pause, scrub, and debug controls are deferred from v1. If added later, these are local UI overrides and do not change canonical tick derivation.
-- Real Codex App Server turns are deferred from v1. The deterministic agent orchestrator should expose telemetry shaped so SDK events can be merged later.
+- Per-event App Server turns are deferred from v1. V1 runs turns on meaningful live beats to keep the experience agentic without spawning hundreds of model turns per replay.
