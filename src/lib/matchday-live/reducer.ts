@@ -36,6 +36,10 @@ export type LiveTimelineItem = {
 };
 
 type TeamSide = "away" | "home";
+type TeamSideResolver = {
+  awayTeamName: string | null;
+  homeTeamName: string | null;
+};
 
 const recentLocationLimit = 16;
 const shotOnTargetOutcomes = new Set(["Goal", "Saved"]);
@@ -47,9 +51,10 @@ export function reduceLiveMatchToIndex(
 ): LiveMatchState {
   const events = liveMatch.events.slice(0, Math.max(0, eventIndex + 1));
   const state = createInitialState(liveMatch);
+  const sideResolver = createTeamSideResolver(liveMatch, events);
 
   for (const event of events) {
-    applyEvent(state, event, liveMatch);
+    applyEvent(state, event, liveMatch, sideResolver);
   }
 
   normalizePossession(state);
@@ -93,8 +98,9 @@ function applyEvent(
   state: LiveMatchState,
   event: LiveMatchEvent,
   liveMatch: LiveMatchPackage,
+  sideResolver: TeamSideResolver,
 ): void {
-  const side = getTeamSide(event, liveMatch);
+  const side = getTeamSide(event, sideResolver);
 
   state.currentEvent = event;
   state.clock = { minute: event.minute, period: event.period, second: event.second };
@@ -159,8 +165,20 @@ function applyEvent(
   }
 }
 
-function getTeamSide(event: LiveMatchEvent, liveMatch: LiveMatchPackage): TeamSide {
-  if (event.team.name === liveMatch.fixture.homeTeamName) {
+function createTeamSideResolver(
+  liveMatch: LiveMatchPackage,
+  events: LiveMatchEvent[],
+): TeamSideResolver {
+  const distinctTeamNames = Array.from(new Set(events.map((event) => event.team.name)));
+
+  return {
+    awayTeamName: liveMatch.fixture.awayTeamName ?? distinctTeamNames[1] ?? null,
+    homeTeamName: liveMatch.fixture.homeTeamName ?? distinctTeamNames[0] ?? null,
+  };
+}
+
+function getTeamSide(event: LiveMatchEvent, sideResolver: TeamSideResolver): TeamSide {
+  if (event.team.name === sideResolver.homeTeamName) {
     return "home";
   }
 
@@ -271,7 +289,7 @@ function computeMomentum(state: LiveMatchState, liveMatch: LiveMatchPackage): vo
   if (value > 8) {
     const teamName = liveMatch.fixture.homeTeamName;
     state.momentum = {
-      label: `${teamName ?? "Home"} pressure`,
+      label: `${teamName ?? "Primary team"} pressure`,
       teamName,
       value,
     };
@@ -281,7 +299,7 @@ function computeMomentum(state: LiveMatchState, liveMatch: LiveMatchPackage): vo
   if (value < -8) {
     const teamName = liveMatch.fixture.awayTeamName;
     state.momentum = {
-      label: `${teamName ?? "Away"} pressure`,
+      label: `${teamName ?? "Secondary team"} pressure`,
       teamName,
       value,
     };

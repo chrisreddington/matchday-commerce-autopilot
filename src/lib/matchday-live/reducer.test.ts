@@ -71,6 +71,48 @@ describe("live match reducer", () => {
     expect(state.momentum.value).toBeGreaterThan(0);
   });
 
+  it("uses neutral momentum fallback labels when fixture team names are null", () => {
+    const homePressureMatch = createSyntheticPackage(
+      [
+        createEvent({ index: 1, team: "home", type: "Shot", xg: 0.7 }),
+        createEvent({ index: 2, team: "home", type: "Shot", xg: 0.6 }),
+      ],
+      { awayTeamName: null, homeTeamName: null },
+    );
+    const awayPressureMatch = createSyntheticPackage(
+      [
+        createEvent({ index: 1, team: "home", type: "Pass" }),
+        createEvent({ index: 2, team: "away", type: "Shot", xg: 0.7 }),
+        createEvent({ index: 3, team: "away", type: "Shot", xg: 0.6 }),
+      ],
+      { awayTeamName: null, homeTeamName: null },
+    );
+
+    const homePressure = reduceLiveMatchToIndex(
+      homePressureMatch,
+      homePressureMatch.events.length - 1,
+    );
+    const awayPressure = reduceLiveMatchToIndex(
+      awayPressureMatch,
+      awayPressureMatch.events.length - 1,
+    );
+
+    expect(homePressure.momentum).toMatchObject({
+      label: "Primary team pressure",
+      teamName: null,
+    });
+    expect(awayPressure.momentum).toMatchObject({
+      label: "Secondary team pressure",
+      teamName: null,
+    });
+    expect([homePressure.momentum.label, awayPressure.momentum.label]).not.toContain(
+      "Home pressure",
+    );
+    expect([homePressure.momentum.label, awayPressure.momentum.label]).not.toContain(
+      "Away pressure",
+    );
+  });
+
   it("accumulates xG without per-shot rounding drift", () => {
     const liveMatch = createSyntheticPackage([
       createEvent({ index: 1, team: "home", type: "Shot", xg: 0.015 }),
@@ -145,7 +187,10 @@ type SyntheticEventOptions = {
   xg?: number;
 };
 
-function createSyntheticPackage(events: LiveMatchEvent[]): LiveMatchPackage {
+function createSyntheticPackage(
+  events: LiveMatchEvent[],
+  fixtureOverrides: Partial<LiveMatchPackage["fixture"]> = {},
+): LiveMatchPackage {
   return {
     context: {
       lastHeadToHead: "Synthetic 0-0 fixture",
@@ -165,6 +210,7 @@ function createSyntheticPackage(events: LiveMatchEvent[]): LiveMatchPackage {
       homeTeamName: "England",
       id: "synthetic",
       kickoffUtc: "2026-06-17T20:00:00Z",
+      ...fixtureOverrides,
     },
     generated: {
       eventCount: events.length,
