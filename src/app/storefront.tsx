@@ -220,7 +220,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
               </span>
             </div>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {prioritizedProducts.map((product, index) => (
+              {prioritizedProducts.map((product) => (
                 <article
                   className="rounded-md border border-slate-200 bg-slate-50 p-4"
                   key={product.id}
