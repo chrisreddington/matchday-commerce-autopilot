@@ -116,6 +116,15 @@ describe("live match package validation", () => {
     ).toThrow("Event type must be one of");
   });
 
+  it("rejects periods outside normal time halves", () => {
+    expect(() =>
+      validateLiveMatchPackage({
+        ...validPackage,
+        events: [{ ...validPackage.events[0], period: 3 }, validPackage.events[1]],
+      }),
+    ).toThrow("event.period must be 1 or 2");
+  });
+
   it("rejects malformed event coordinates before checking pitch bounds", () => {
     expect(() =>
       validateLiveMatchPackage({

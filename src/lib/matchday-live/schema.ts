@@ -29,7 +29,7 @@ export type LiveMatchEvent = {
     recipient?: LivePlayerRef;
     type?: { id: number; name: string };
   };
-  period: 1 | 2 | 3;
+  period: 1 | 2;
   player?: LivePlayerRef;
   pressure?: Record<string, never>;
   second: number;
@@ -423,8 +423,8 @@ function readFiniteNumber(value: unknown, label: string): number {
 }
 
 function readPeriod(value: unknown): LiveMatchEvent["period"] {
-  if (value !== 1 && value !== 2 && value !== 3) {
-    throw new Error("event.period must be 1, 2, or 3");
+  if (value !== 1 && value !== 2) {
+    throw new Error("event.period must be 1 or 2");
   }
 
   return value;

@@ -46,6 +46,8 @@ describe("generated match event streams", () => {
       expect(liveMatch.events.some((event) => event.pass?.type?.name === "Goal Kick")).toBe(true);
 
       for (const event of liveMatch.events) {
+        expect([1, 2]).toContain(event.period);
+
         const locations = [event.location, event.pass?.end_location, event.carry?.end_location, event.shot?.end_location];
 
         for (const location of locations) {
