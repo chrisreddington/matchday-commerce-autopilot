@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Campaign,
   MatchResult,
@@ -20,11 +20,22 @@ import type { TournamentMatch } from "@/lib/tournament";
 
 const FAVORITE_TEAM_STORAGE_KEY = "matchday-commerce-autopilot:favorite-team";
 
+function getStoredFavoriteTeamCode() {
+  if (typeof window === "undefined") {
+    return "";
+  }
+
+  const storedTeamCode = window.localStorage.getItem(FAVORITE_TEAM_STORAGE_KEY);
+
+  return storedTeamCode && getTeamByCode(storedTeamCode) ? storedTeamCode : "";
+}
+
 export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
   const teams = listTeams();
   const products = listProducts();
-  const [favoriteTeamCode, setFavoriteTeamCode] = useState("");
-  const [hasLoadedFavorite, setHasLoadedFavorite] = useState(false);
+  const [favoriteTeamCode, setFavoriteTeamCode] = useState(
+    getStoredFavoriteTeamCode,
+  );
   const [selectedMatchId, setSelectedMatchId] = useState("");
   const [basketValuePounds, setBasketValuePounds] = useState(90);
   const [matchResult, setMatchResult] = useState<MatchResult>("home-win");
@@ -42,9 +53,10 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
   const activeCampaign =
     findCampaignForContext(campaigns, favoriteTeam?.name ?? null, selectedMatch) ??
     getActiveCampaign(campaigns);
-  const prioritizedProducts = useMemo(
-    () => prioritizeProducts(products, activeCampaign, favoriteTeam?.name ?? null),
-    [activeCampaign, favoriteTeam?.name, products],
+  const prioritizedProducts = prioritizeProducts(
+    products,
+    activeCampaign,
+    favoriteTeam?.name ?? null,
   );
 
   const eligibility = activeCampaign
@@ -57,17 +69,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
     : null;
 
   useEffect(() => {
-    const storedTeamCode = window.localStorage.getItem(FAVORITE_TEAM_STORAGE_KEY);
-
-    if (storedTeamCode && getTeamByCode(storedTeamCode)) {
-      setFavoriteTeamCode(storedTeamCode);
-    }
-
-    setHasLoadedFavorite(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hasLoadedFavorite) {
+    if (typeof window === "undefined") {
       return;
     }
 
@@ -77,7 +79,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
     }
 
     window.localStorage.removeItem(FAVORITE_TEAM_STORAGE_KEY);
-  }, [favoriteTeamCode, hasLoadedFavorite]);
+  }, [favoriteTeamCode]);
 
   return (
     <main className="min-h-screen bg-[#f7f3ea] text-slate-950">
