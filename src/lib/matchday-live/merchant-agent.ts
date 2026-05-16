@@ -25,8 +25,8 @@ export function produceMerchantProposals({
   state: LiveMatchState;
 }): MerchantLiveProposal[] {
   const currentEvent = state.currentEvent;
-  const target = getTargetTeam(liveMatch, state);
   const trigger = currentEvent?.shot?.outcome.name === "Goal" ? "Goal" : "Momentum swing";
+  const target = getTargetTeam(liveMatch, state, trigger);
   const discountPercent = trigger === "Goal" ? 15 : 10;
 
   return [
@@ -35,8 +35,8 @@ export function produceMerchantProposals({
       autoPublish: false,
       discountPercent,
       durationMinutes: trigger === "Goal" ? 15 : 10,
-      featuredProduct: `${target.name} Shirt`,
-      id: `${liveMatch.fixture.id}-${currentEvent?.index ?? 0}-${target.code ?? "team"}-proposal-1`,
+      featuredProduct: "Home shirt",
+      id: `${liveMatch.fixture.id}-${currentEvent?.index ?? 0}-proposal-1`,
       minimumBasketValueMinor: 7500,
       rationale: `${trigger} detected; prepare a short draft offer for ${target.name} supporters.`,
       status: "proposed",
@@ -51,7 +51,16 @@ export function produceMerchantProposals({
 function getTargetTeam(
   liveMatch: LiveMatchPackage,
   state: LiveMatchState,
+  trigger: string,
 ): { code: string | null; name: string } {
+  if (trigger !== "Goal") {
+    const momentumTarget = getMomentumTargetTeam(liveMatch, state);
+
+    if (momentumTarget) {
+      return momentumTarget;
+    }
+  }
+
   if (state.currentEvent?.team.name === liveMatch.fixture.awayTeamName) {
     return {
       code: liveMatch.fixture.awayTeamCode,
@@ -63,4 +72,25 @@ function getTargetTeam(
     code: liveMatch.fixture.homeTeamCode,
     name: liveMatch.fixture.homeTeamName ?? "Primary team",
   };
+}
+
+function getMomentumTargetTeam(
+  liveMatch: LiveMatchPackage,
+  state: LiveMatchState,
+): { code: string | null; name: string } | null {
+  if (state.momentum.teamName === liveMatch.fixture.homeTeamName) {
+    return {
+      code: liveMatch.fixture.homeTeamCode,
+      name: liveMatch.fixture.homeTeamName ?? "Primary team",
+    };
+  }
+
+  if (state.momentum.teamName === liveMatch.fixture.awayTeamName) {
+    return {
+      code: liveMatch.fixture.awayTeamCode,
+      name: liveMatch.fixture.awayTeamName ?? "Secondary team",
+    };
+  }
+
+  return null;
 }
