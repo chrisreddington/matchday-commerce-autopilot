@@ -269,18 +269,20 @@ function computeMomentum(state: LiveMatchState, liveMatch: LiveMatchPackage): vo
   const value = clamp(Math.round((homeSignal - awaySignal) * 10), -100, 100);
 
   if (value > 8) {
+    const teamName = liveMatch.fixture.homeTeamName;
     state.momentum = {
-      label: "Home pressure",
-      teamName: liveMatch.fixture.homeTeamName,
+      label: `${teamName ?? "Home"} pressure`,
+      teamName,
       value,
     };
     return;
   }
 
   if (value < -8) {
+    const teamName = liveMatch.fixture.awayTeamName;
     state.momentum = {
-      label: "Away pressure",
-      teamName: liveMatch.fixture.awayTeamName,
+      label: `${teamName ?? "Away"} pressure`,
+      teamName,
       value,
     };
     return;

@@ -63,10 +63,10 @@ describe("live match reducer", () => {
 
     const state = reduceLiveMatchToIndex(liveMatch, liveMatch.events.length - 1);
 
-    expect(state.currentEvent?.team.name).toBe("Away");
+    expect(state.currentEvent?.team.name).toBe("Croatia");
     expect(state.momentum).toMatchObject({
-      label: "Home pressure",
-      teamName: "Home",
+      label: "England pressure",
+      teamName: "England",
     });
     expect(state.momentum.value).toBeGreaterThan(0);
   });
@@ -130,8 +130,8 @@ describe("live match reducer", () => {
       tackles: 1,
     });
     expect(state.recentLocations).toHaveLength(16);
-    expect(state.recentLocations[0]).toMatchObject({ teamName: "Away", x: 3, y: 3 });
-    expect(state.recentLocations.at(-1)).toMatchObject({ teamName: "Away", x: 18, y: 18 });
+    expect(state.recentLocations[0]).toMatchObject({ teamName: "Croatia", x: 3, y: 3 });
+    expect(state.recentLocations.at(-1)).toMatchObject({ teamName: "Croatia", x: 18, y: 18 });
   });
 });
 
@@ -160,9 +160,9 @@ function createSyntheticPackage(events: LiveMatchEvent[]): LiveMatchPackage {
     events,
     fixture: {
       awayTeamCode: "AWY",
-      awayTeamName: "Away",
+      awayTeamName: "Croatia",
       homeTeamCode: "HOM",
-      homeTeamName: "Home",
+      homeTeamName: "England",
       id: "synthetic",
       kickoffUtc: "2026-06-17T20:00:00Z",
     },
@@ -176,7 +176,7 @@ function createSyntheticPackage(events: LiveMatchEvent[]): LiveMatchPackage {
 }
 
 function createEvent(options: SyntheticEventOptions): LiveMatchEvent {
-  const team = options.team === "home" ? { id: 1, name: "Home" } : { id: 2, name: "Away" };
+  const team = options.team === "home" ? { id: 1, name: "England" } : { id: 2, name: "Croatia" };
   const event: LiveMatchEvent = {
     id: `synthetic-${options.index}`,
     index: options.index,
