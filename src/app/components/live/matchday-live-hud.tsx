@@ -160,7 +160,7 @@ function ScoreBar({
     >
       <div className="matchday-live-scorebar__team">
         <span>{teams.home}</span>
-        <strong>{state.score.home}</strong>
+        <strong key={`home-score-${state.score.home}`}>{state.score.home}</strong>
       </div>
       <div className="matchday-live-scorebar__center">
         <span className="matchday-live-pill">Matchday Live</span>
@@ -171,7 +171,7 @@ function ScoreBar({
         </small>
       </div>
       <div className="matchday-live-scorebar__team matchday-live-scorebar__team--away">
-        <strong>{state.score.away}</strong>
+        <strong key={`away-score-${state.score.away}`}>{state.score.away}</strong>
         <span>{teams.away}</span>
       </div>
     </header>
@@ -303,7 +303,7 @@ function StatTiles({
       {statRows.map((stat) => (
         <div className="matchday-live-stat" key={stat.label}>
           <span>{stat.label}</span>
-          <strong>{stat.value}</strong>
+          <strong key={stat.value}>{stat.value}</strong>
         </div>
       ))}
     </div>
@@ -327,7 +327,7 @@ function FanPrediction({
     <div className="matchday-live-prediction">
       <div className="matchday-live-prediction__score">
         <span>Projected FT</span>
-        <strong>{insight.predictedScore}</strong>
+        <strong key={insight.predictedScore}>{insight.predictedScore}</strong>
       </div>
       <div className="matchday-live-probabilities">
         {probabilities.map((probability) => (

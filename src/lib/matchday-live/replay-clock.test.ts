@@ -1,5 +1,5 @@
-import { renderHook } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { useReplayClock } from "@/app/components/live/use-replay-clock";
 import { deriveReplayTick } from "./replay-clock";
 import type { LiveMatchEvent } from "./schema";
@@ -153,6 +153,37 @@ describe("useReplayClock", () => {
       expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 0 });
     } finally {
       Date.now = originalDateNow;
+    }
+  });
+
+  it("uses a calm default replay cadence for visible HUD updates", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(0);
+
+    try {
+      const { result, unmount } = renderHook(() =>
+        useReplayClock({
+          events,
+          replayStartedAt: "1970-01-01T00:00:00.000Z",
+        }),
+      );
+
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 0 });
+
+      act(() => {
+        vi.advanceTimersByTime(1_000);
+      });
+
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 5 });
+
+      act(() => {
+        vi.advanceTimersByTime(5_000);
+      });
+
+      expect(result.current).toEqual({ eventIndex: 1, matchSeconds: 30 });
+      unmount();
+    } finally {
+      vi.useRealTimers();
     }
   });
 });

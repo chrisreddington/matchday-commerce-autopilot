@@ -569,10 +569,15 @@ select {
 }
 
 .matchday-live-scorebar__team strong {
+  animation: matchday-live-soft-enter 0.72s ease both;
   color: var(--matchday-highlight, var(--stadium-gold));
   font-size: clamp(3rem, 8vw, 6.5rem);
   font-weight: 950;
   line-height: 0.85;
+  transition:
+    color 0.8s ease,
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
 .matchday-live-scorebar__center {
@@ -648,6 +653,11 @@ select {
   min-height: 2rem;
   padding: 0.4rem 0.75rem;
   text-transform: uppercase;
+  transition:
+    background-color 0.9s ease,
+    border-color 0.9s ease,
+    color 0.9s ease,
+    transform 0.9s ease;
   white-space: nowrap;
 }
 
@@ -672,6 +682,9 @@ select {
 .matchday-live-pitch__heat {
   fill: color-mix(in srgb, var(--matchday-highlight, var(--stadium-gold)) 62%, transparent);
   opacity: 0.32;
+  transition:
+    opacity 1.4s ease,
+    r 1.4s ease;
 }
 
 .matchday-live-pitch__trail {
@@ -680,19 +693,30 @@ select {
   stroke-dasharray: 2.5 2.5;
   stroke-linecap: round;
   stroke-width: 1.2;
+  transition:
+    opacity 1.1s ease,
+    stroke 1.1s ease;
 }
 
 .matchday-live-pitch__shot {
+  animation: matchday-live-soft-enter 0.8s ease both;
   fill: var(--stadium-red);
   stroke: var(--stadium-cream);
   stroke-width: 0.9;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
 .matchday-live-pitch__ball {
-  animation: matchday-live-pulse 1.35s ease-in-out infinite;
+  animation: matchday-live-pulse 1.8s ease-in-out infinite;
   fill: var(--stadium-cream);
   stroke: var(--stadium-ink);
   stroke-width: 0.7;
+  transition:
+    cx 1.2s ease,
+    cy 1.2s ease,
+    opacity 1.2s ease;
   transform-origin: center;
 }
 
@@ -706,9 +730,14 @@ select {
 }
 
 .matchday-live-timeline__item {
+  animation: matchday-live-soft-enter 0.7s ease both;
   border-left: 3px solid var(--matchday-highlight, var(--stadium-gold));
   min-width: 0;
   padding-left: 0.7rem;
+  transition:
+    border-color 0.9s ease,
+    opacity 0.9s ease,
+    transform 0.9s ease;
 }
 
 .matchday-live-timeline__item span,
@@ -749,9 +778,14 @@ select {
   border-radius: 12px;
   min-height: 5.3rem;
   padding: 0.8rem;
+  transition:
+    background-color 0.9s ease,
+    border-color 0.9s ease,
+    transform 0.9s ease;
 }
 
 .matchday-live-stat strong {
+  animation: matchday-live-soft-enter 0.58s ease both;
   display: block;
   font-size: 0.88rem;
   line-height: 1.35;
@@ -771,10 +805,15 @@ select {
 }
 
 .matchday-live-prediction__score strong {
+  animation: matchday-live-soft-enter 0.72s ease both;
   color: var(--matchday-highlight, var(--stadium-gold));
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 950;
   line-height: 0.9;
+  transition:
+    color 0.8s ease,
+    opacity 0.8s ease,
+    transform 0.8s ease;
 }
 
 .matchday-live-probabilities {
@@ -811,6 +850,7 @@ select {
 .matchday-live-probabilities meter::-webkit-meter-optimum-value {
   background: var(--matchday-accent-gradient, linear-gradient(90deg, var(--stadium-gold), var(--stadium-red)));
   border-radius: 999px;
+  transition: width 1.2s ease;
 }
 
 .matchday-live-token-stream {
@@ -823,7 +863,7 @@ select {
 }
 
 .matchday-live-token-stream span {
-  animation: matchday-live-token 0.42s ease both;
+  animation: matchday-live-token 0.72s ease both;
   background: rgba(255, 248, 234, 0.08);
   border-radius: 999px;
   padding: 0.1rem 0.45rem;
@@ -945,6 +985,13 @@ select {
   from {
     opacity: 0;
     transform: translateY(0.2rem);
+  }
+}
+
+@keyframes matchday-live-soft-enter {
+  from {
+    opacity: 0.68;
+    transform: translateY(0.18rem);
   }
 }
 
