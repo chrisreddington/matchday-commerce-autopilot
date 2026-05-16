@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   buildFanLivePrompt,
   buildMerchantLivePrompt,
+  fanLiveOutputSchema,
+  merchantLiveOutputSchema,
   parseFanLiveTurn,
   parseMerchantLiveTurn,
   runFanLiveTurn,
@@ -178,7 +180,7 @@ describe("Codex live agents", () => {
   });
 
   it("runs fan and merchant turns with built prompts through an injected runner", async () => {
-    const runner = vi.fn(async ({ input }: { input: string }) => ({
+    const runner = vi.fn(async ({ input }: { input: string; outputSchema?: unknown }) => ({
       events: [],
       text: input.includes("fan-facing")
         ? JSON.stringify({
@@ -235,7 +237,38 @@ describe("Codex live agents", () => {
 
     expect(runner).toHaveBeenCalledTimes(2);
     expect(runner.mock.calls[0][0].input).toContain("England v Croatia");
+    expect(runner.mock.calls[0][0].outputSchema).toBe(fanLiveOutputSchema);
+    expect(runner.mock.calls[0][0].outputSchema).toMatchObject({
+      properties: {
+        predictedScore: { type: "string" },
+        probabilities: expect.objectContaining({
+          properties: expect.objectContaining({
+            awayWin: expect.objectContaining({ type: "number" }),
+            draw: expect.objectContaining({ type: "number" }),
+            homeWin: expect.objectContaining({ type: "number" }),
+          }),
+        }),
+      },
+      required: ["predictedScore", "probabilities", "rationale", "tournamentImpact"],
+      type: "object",
+    });
     expect(runner.mock.calls[1][0].input).toContain("Never publish");
+    expect(runner.mock.calls[1][0].outputSchema).toBe(merchantLiveOutputSchema);
+    expect(runner.mock.calls[1][0].outputSchema).toMatchObject({
+      properties: {
+        proposals: expect.objectContaining({
+          items: expect.objectContaining({
+            properties: expect.objectContaining({
+              autoPublish: expect.objectContaining({ const: false }),
+              minimumBasketValueMinor: expect.objectContaining({ type: "number" }),
+              status: expect.objectContaining({ const: "proposed" }),
+            }),
+          }),
+        }),
+      },
+      required: ["proposals"],
+      type: "object",
+    });
   });
 
   it("times out slow injected Codex live turns", async () => {

@@ -22,6 +22,8 @@ export type CodexAppServerTurnResult = {
   turnId: string;
 };
 
+export type CodexAppServerOutputSchema = object;
+
 export type CodexAppServerTransport = {
   close: () => Promise<void>;
   read: () => AsyncIterable<JsonRpcMessage>;
@@ -31,10 +33,12 @@ export type CodexAppServerTransport = {
 export async function runCodexAppServerTurn({
   input,
   model = "gpt-5.4",
+  outputSchema = studioOutputSchema,
   transport = createStdioCodexTransport(),
 }: {
   input: string;
   model?: string;
+  outputSchema?: CodexAppServerOutputSchema;
   transport?: CodexAppServerTransport;
 }): Promise<CodexAppServerTurnResult> {
   const reader = transport.read()[Symbol.asyncIterator]();
@@ -79,7 +83,7 @@ export async function runCodexAppServerTurn({
       params: {
         effort: "low",
         input: [{ text: input, type: "text" }],
-        outputSchema: studioOutputSchema,
+        outputSchema,
         threadId,
       },
     });

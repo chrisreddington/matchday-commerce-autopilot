@@ -119,4 +119,48 @@ describe("Codex App Server adapter", () => {
       tone: "success",
     });
   });
+
+  it("uses a caller-supplied output schema for the app-server turn", async () => {
+    const sentMessages: unknown[] = [];
+    const outputSchema = {
+      additionalProperties: false,
+      properties: {
+        proposals: { type: "array" },
+      },
+      required: ["proposals"],
+      type: "object",
+    } as const;
+    const transport = {
+      async send(message: unknown) {
+        sentMessages.push(message);
+      },
+      async *read() {
+        yield { id: 0, result: {} };
+        yield { id: 1, result: { thread: { id: "thread-live" } } };
+        yield { id: 2, result: { turn: { id: "turn-live" } } };
+        yield {
+          method: "turn/completed",
+          params: { turn: { id: "turn-live", status: "completed" } },
+        };
+      },
+      async close() {},
+    };
+
+    await runCodexAppServerTurn({
+      input: "Generate live proposal candidates",
+      outputSchema,
+      transport,
+    });
+
+    expect(sentMessages).toContainEqual(
+      expect.objectContaining({
+        id: 2,
+        method: "turn/start",
+        params: expect.objectContaining({
+          outputSchema,
+          threadId: "thread-live",
+        }),
+      }),
+    );
+  });
 });

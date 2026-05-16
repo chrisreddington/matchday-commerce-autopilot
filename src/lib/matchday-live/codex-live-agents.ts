@@ -1,5 +1,6 @@
 import {
   runCodexAppServerTurn,
+  type CodexAppServerOutputSchema,
   type CodexAppServerTurnResult,
 } from "@/lib/codex-app-server";
 
@@ -46,7 +47,10 @@ export type MerchantLiveTurn = {
   proposals: MerchantLiveProposal[];
 };
 
-type LiveTurnRunner = (args: { input: string }) => Promise<CodexAppServerTurnResult>;
+type LiveTurnRunner = (args: {
+  input: string;
+  outputSchema?: CodexAppServerOutputSchema;
+}) => Promise<CodexAppServerTurnResult>;
 
 type LiveTurnRunOptions = {
   runTurn?: LiveTurnRunner;
@@ -57,6 +61,71 @@ const defaultLiveTurnTimeoutMs = 3000;
 const maxDiscountPercent = 50;
 const maxDurationMinutes = 120;
 const maxMerchantProposals = 3;
+
+export const fanLiveOutputSchema = {
+  additionalProperties: false,
+  properties: {
+    predictedScore: { type: "string" },
+    probabilities: {
+      additionalProperties: false,
+      properties: {
+        awayWin: { maximum: 100, minimum: 0, type: "number" },
+        draw: { maximum: 100, minimum: 0, type: "number" },
+        homeWin: { maximum: 100, minimum: 0, type: "number" },
+      },
+      required: ["homeWin", "draw", "awayWin"],
+      type: "object",
+    },
+    rationale: { type: "string" },
+    tournamentImpact: {
+      items: { type: "string" },
+      type: "array",
+    },
+  },
+  required: ["predictedScore", "probabilities", "rationale", "tournamentImpact"],
+  type: "object",
+} as const satisfies CodexAppServerOutputSchema;
+
+export const merchantLiveOutputSchema = {
+  additionalProperties: false,
+  properties: {
+    proposals: {
+      items: {
+        additionalProperties: true,
+        properties: {
+          audienceSegment: { type: "string" },
+          autoPublish: { const: false },
+          discountPercent: { maximum: maxDiscountPercent, minimum: 1, type: "number" },
+          durationMinutes: { maximum: maxDurationMinutes, minimum: 1, type: "number" },
+          featuredProduct: { type: "string" },
+          id: { type: "string" },
+          minimumBasketValueMinor: { minimum: 0, type: "number" },
+          rationale: { type: "string" },
+          status: { const: "proposed" },
+          targetMatchId: { type: "string" },
+          targetTeamCode: { type: ["string", "null"] },
+          title: { type: "string" },
+          trigger: { type: "string" },
+        },
+        required: [
+          "audienceSegment",
+          "discountPercent",
+          "durationMinutes",
+          "featuredProduct",
+          "minimumBasketValueMinor",
+          "rationale",
+          "title",
+          "trigger",
+        ],
+        type: "object",
+      },
+      maxItems: maxMerchantProposals,
+      type: "array",
+    },
+  },
+  required: ["proposals"],
+  type: "object",
+} as const satisfies CodexAppServerOutputSchema;
 
 export function buildFanLivePrompt(context: FanLivePromptContext): string {
   return [
@@ -122,7 +191,10 @@ export async function runFanLiveTurn(
   options: LiveTurnRunOptions = {},
 ): Promise<FanLiveTurn> {
   const turn = await runWithTimeout(
-    getRunner(options)({ input: buildFanLivePrompt(context) }),
+    getRunner(options)({
+      input: buildFanLivePrompt(context),
+      outputSchema: fanLiveOutputSchema,
+    }),
     options.timeoutMs ?? defaultLiveTurnTimeoutMs,
   );
 
@@ -134,7 +206,10 @@ export async function runMerchantLiveTurn(
   options: LiveTurnRunOptions = {},
 ): Promise<MerchantLiveTurn> {
   const turn = await runWithTimeout(
-    getRunner(options)({ input: buildMerchantLivePrompt(context) }),
+    getRunner(options)({
+      input: buildMerchantLivePrompt(context),
+      outputSchema: merchantLiveOutputSchema,
+    }),
     options.timeoutMs ?? defaultLiveTurnTimeoutMs,
   );
 
