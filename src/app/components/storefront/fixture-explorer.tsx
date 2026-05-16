@@ -5,9 +5,15 @@ import { normalizeFollowedMatchIds } from "@/lib/fan-preferences";
 import { getTeamByCode, listMatches, listTeams } from "@/lib/tournament";
 import { FixtureCard } from "./fixture-card";
 
+export type FixtureLiveCoverage = {
+  href?: string | null;
+  status: "covered" | "uncovered";
+};
+
 export type FixtureExplorerProps = {
   favoriteTeamCode?: string | null;
   followedMatchIds?: readonly string[];
+  liveCoverageByMatchId?: Record<string, FixtureLiveCoverage>;
   selectedMatchId?: string | null;
   onSelectMatch?: (matchId: string) => void;
   onToggleFollow?: (matchId: string) => void;
@@ -16,6 +22,7 @@ export type FixtureExplorerProps = {
 export function FixtureExplorer({
   favoriteTeamCode = null,
   followedMatchIds = [],
+  liveCoverageByMatchId = {},
   selectedMatchId = null,
   onSelectMatch,
   onToggleFollow,
@@ -118,17 +125,25 @@ export function FixtureExplorer({
       {visibleMatches.length > 0 ? (
         <>
         <div className="mt-5 grid gap-3 lg:grid-cols-2">
-          {previewMatches.map((match) => (
-            <FixtureCard
-              favoriteTeamCode={favoriteTeamCode}
-              isFollowed={followedIds.has(match.id)}
-              isSelected={selectedMatchId === match.id}
-              key={match.id}
-              match={match}
-              onSelect={onSelectMatch}
-              onToggleFollow={onToggleFollow}
-            />
-          ))}
+          {previewMatches.map((match) => {
+            const liveCoverage = liveCoverageByMatchId[match.id] ?? {
+              status: "uncovered" as const,
+            };
+
+            return (
+              <FixtureCard
+                favoriteTeamCode={favoriteTeamCode}
+                isFollowed={followedIds.has(match.id)}
+                isSelected={selectedMatchId === match.id}
+                key={match.id}
+                liveHref={liveCoverage.href}
+                liveStatus={liveCoverage.status}
+                match={match}
+                onSelect={onSelectMatch}
+                onToggleFollow={onToggleFollow}
+              />
+            );
+          })}
         </div>
         {visibleMatches.length > previewMatches.length ? (
           <p className="mt-4 rounded-2xl border border-[#12130f]/12 bg-[#f5f0e5] p-3 text-sm font-semibold text-slate-600">

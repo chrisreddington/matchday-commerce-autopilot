@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FixtureExplorer } from "./components/storefront/fixture-explorer";
 import { GroupExplorer } from "./components/storefront/group-explorer";
 import { CartOverlay } from "./components/storefront/cart-overlay";
@@ -24,6 +24,10 @@ import {
 import type { MatchdayInsight } from "@/lib/matchday-insights";
 import type { Product } from "@/lib/products";
 import { getTeamTheme, POC_THEME_TEAM_CODES } from "@/lib/team-themes";
+import {
+  getLiveCoverageSummaries,
+  getLiveRouteForMatch,
+} from "@/lib/matchday-live/coverage";
 import type { TeamCode, TournamentMatch } from "@/lib/tournament";
 import type { ShellUser } from "./components/shell/user-menu";
 
@@ -68,6 +72,17 @@ export default function Storefront({
 }) {
   const teams = listTeamsByName();
   const products = initialProducts ?? listProducts();
+  const liveCoverageByMatchId = useMemo(() => {
+    return Object.fromEntries(
+      getLiveCoverageSummaries().map((coverage) => [
+        coverage.matchId,
+        {
+          href: getLiveRouteForMatch(coverage.matchId, "fan"),
+          status: "covered" as const,
+        },
+      ]),
+    );
+  }, []);
   const [favoriteTeamCode, setFavoriteTeamCode] = useState(
     () => initialFavoriteTeamCode ?? "",
   );
@@ -461,6 +476,7 @@ export default function Storefront({
               favoriteTeamCode={favoriteTeamCode || null}
               followedMatchIds={followedMatchIds}
               key={`fixtures-${favoriteTeamCode || "all"}`}
+              liveCoverageByMatchId={liveCoverageByMatchId}
               selectedMatchId={selectedMatch?.id ?? null}
               onSelectMatch={setSelectedMatchId}
               onToggleFollow={toggleFollowedMatch}
