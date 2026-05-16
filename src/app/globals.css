@@ -523,6 +523,479 @@ select {
   border-color: rgba(255, 248, 234, 0.14);
 }
 
+.matchday-live-shell {
+  color: var(--stadium-cream);
+  min-height: calc(100vh - 4rem);
+}
+
+.matchday-live-scorebar {
+  align-items: stretch;
+  background:
+    linear-gradient(90deg, rgba(3, 4, 3, 0.92), rgba(6, 43, 34, 0.82)),
+    var(--matchday-motif);
+  border: 1px solid rgba(255, 248, 234, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.9fr) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.matchday-live-scorebar__team,
+.matchday-live-scorebar__center {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+.matchday-live-scorebar__team {
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  justify-content: flex-start;
+  padding: clamp(1rem, 3vw, 1.45rem);
+}
+
+.matchday-live-scorebar__team--away {
+  justify-content: flex-end;
+}
+
+.matchday-live-scorebar__team span {
+  font-size: clamp(1.4rem, 4vw, 3.5rem);
+  font-weight: 950;
+  letter-spacing: 0;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.matchday-live-scorebar__team strong {
+  color: var(--matchday-highlight, var(--stadium-gold));
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 950;
+  line-height: 0.85;
+}
+
+.matchday-live-scorebar__center {
+  background: rgba(255, 248, 234, 0.08);
+  border-inline: 1px solid rgba(255, 248, 234, 0.12);
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.matchday-live-scorebar__center p {
+  font-size: 0.92rem;
+  font-weight: 950;
+  margin-top: 0.55rem;
+  text-transform: uppercase;
+}
+
+.matchday-live-scorebar__center small {
+  color: rgba(255, 248, 234, 0.68);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-top: 0.35rem;
+}
+
+.matchday-live-grid {
+  align-items: stretch;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(22rem, 1.16fr) minmax(20rem, 0.92fr);
+}
+
+.matchday-live-grid[data-role="merchant"] {
+  grid-template-columns: minmax(22rem, 1.08fr) minmax(20rem, 0.88fr) minmax(19rem, 0.78fr);
+}
+
+.matchday-live-panel {
+  background: rgba(3, 4, 3, 0.62);
+  border: 1px solid rgba(255, 248, 234, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(1rem, 2vw, 1.25rem);
+}
+
+.matchday-live-panel-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.matchday-live-panel-heading h2 {
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 950;
+  letter-spacing: 0;
+  line-height: 1;
+  margin-top: 0.25rem;
+}
+
+.matchday-live-pill,
+.matchday-live-clock {
+  align-items: center;
+  background: rgba(255, 248, 234, 0.1);
+  border: 1px solid rgba(255, 248, 234, 0.18);
+  border-radius: 999px;
+  color: var(--matchday-highlight, var(--stadium-gold));
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 950;
+  min-height: 2rem;
+  padding: 0.4rem 0.75rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.matchday-live-pitch {
+  aspect-ratio: 3 / 2;
+  display: block;
+  margin-top: 1rem;
+  overflow: visible;
+  width: 100%;
+}
+
+.matchday-live-pitch__grass {
+  fill: rgba(5, 71, 47, 0.9);
+}
+
+.matchday-live-pitch__line {
+  fill: none;
+  stroke: rgba(255, 248, 234, 0.38);
+  stroke-width: 0.8;
+}
+
+.matchday-live-pitch__heat {
+  fill: color-mix(in srgb, var(--matchday-highlight, var(--stadium-gold)) 62%, transparent);
+  opacity: 0.32;
+}
+
+.matchday-live-pitch__trail {
+  fill: none;
+  stroke: var(--stadium-cream);
+  stroke-dasharray: 2.5 2.5;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.matchday-live-pitch__shot {
+  fill: var(--stadium-red);
+  stroke: var(--stadium-cream);
+  stroke-width: 0.9;
+}
+
+.matchday-live-pitch__ball {
+  animation: matchday-live-pulse 1.35s ease-in-out infinite;
+  fill: var(--stadium-cream);
+  stroke: var(--stadium-ink);
+  stroke-width: 0.7;
+  transform-origin: center;
+}
+
+.matchday-live-timeline {
+  border-top: 1px solid rgba(255, 248, 234, 0.12);
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.matchday-live-timeline__item {
+  border-left: 3px solid var(--matchday-highlight, var(--stadium-gold));
+  min-width: 0;
+  padding-left: 0.7rem;
+}
+
+.matchday-live-timeline__item span,
+.matchday-live-proposal span,
+.matchday-live-stat span,
+.matchday-live-prediction__score span {
+  color: rgba(255, 248, 234, 0.62);
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.matchday-live-timeline__item strong,
+.matchday-live-proposal h3 {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 950;
+  margin-top: 0.15rem;
+}
+
+.matchday-live-timeline__item p {
+  color: rgba(255, 248, 234, 0.76);
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.matchday-live-stat-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.matchday-live-stat {
+  background: rgba(255, 248, 234, 0.08);
+  border: 1px solid rgba(255, 248, 234, 0.12);
+  border-radius: 12px;
+  min-height: 5.3rem;
+  padding: 0.8rem;
+}
+
+.matchday-live-stat strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  margin-top: 0.45rem;
+}
+
+.matchday-live-prediction {
+  border-top: 1px solid rgba(255, 248, 234, 0.12);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.matchday-live-prediction__score {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.matchday-live-prediction__score strong {
+  color: var(--matchday-highlight, var(--stadium-gold));
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 950;
+  line-height: 0.9;
+}
+
+.matchday-live-probabilities {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.matchday-live-probabilities div {
+  align-items: center;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: minmax(5rem, 0.7fr) minmax(6rem, 1fr) 3rem;
+}
+
+.matchday-live-probabilities span,
+.matchday-live-probabilities strong {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.matchday-live-probabilities meter {
+  appearance: none;
+  block-size: 0.55rem;
+  inline-size: 100%;
+}
+
+.matchday-live-probabilities meter::-webkit-meter-bar {
+  background: rgba(255, 248, 234, 0.13);
+  border: 0;
+  border-radius: 999px;
+}
+
+.matchday-live-probabilities meter::-webkit-meter-optimum-value {
+  background: var(--matchday-accent-gradient, linear-gradient(90deg, var(--stadium-gold), var(--stadium-red)));
+  border-radius: 999px;
+}
+
+.matchday-live-token-stream {
+  color: rgba(255, 248, 234, 0.82);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  line-height: 1.65;
+  margin-top: 1rem;
+}
+
+.matchday-live-token-stream span {
+  animation: matchday-live-token 0.42s ease both;
+  background: rgba(255, 248, 234, 0.08);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+}
+
+.matchday-live-impact {
+  color: rgba(255, 248, 234, 0.72);
+  display: grid;
+  gap: 0.45rem;
+  list-style: disc;
+  margin-top: 1rem;
+  padding-left: 1rem;
+}
+
+.matchday-live-proposals {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.matchday-live-proposal {
+  border-block: 1px solid rgba(255, 248, 234, 0.12);
+  display: grid;
+  gap: 0.85rem;
+  padding-block: 0.95rem;
+}
+
+.matchday-live-proposal p {
+  color: rgba(255, 248, 234, 0.74);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin-top: 0.35rem;
+}
+
+.matchday-live-proposal dl {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.matchday-live-proposal div:has(> dt) {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.matchday-live-proposal dt {
+  color: rgba(255, 248, 234, 0.58);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.matchday-live-proposal dd {
+  font-size: 0.88rem;
+  font-weight: 850;
+}
+
+.matchday-live-proposal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.matchday-live-action {
+  min-height: 2.65rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.matchday-live-proposal-status {
+  border-top: 1px solid rgba(255, 248, 234, 0.12);
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.86rem;
+  font-weight: 850;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+}
+
+.matchday-live-proposal-status[data-tone="success"] {
+  color: #9be7b5;
+}
+
+.matchday-live-proposal-status[data-tone="error"] {
+  color: #ffb4a9;
+}
+
+.matchday-live-ticker {
+  align-items: center;
+  background: rgba(3, 4, 3, 0.78);
+  border: 1px solid rgba(255, 248, 234, 0.14);
+  border-radius: 999px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+}
+
+.matchday-live-ticker span {
+  color: var(--matchday-highlight, var(--stadium-gold));
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.matchday-live-ticker p {
+  color: rgba(255, 248, 234, 0.76);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+@keyframes matchday-live-pulse {
+  50% {
+    opacity: 0.64;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes matchday-live-token {
+  from {
+    opacity: 0;
+    transform: translateY(0.2rem);
+  }
+}
+
+@media (max-width: 1180px) {
+  .matchday-live-grid,
+  .matchday-live-grid[data-role="merchant"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matchday-live-pitch-panel {
+    order: -2;
+  }
+
+  .matchday-live-intelligence-panel {
+    order: -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .matchday-live-scorebar {
+    grid-template-columns: 1fr;
+  }
+
+  .matchday-live-scorebar__center {
+    border-block: 1px solid rgba(255, 248, 234, 0.12);
+    border-inline: 0;
+    order: -1;
+  }
+
+  .matchday-live-scorebar__team,
+  .matchday-live-scorebar__team--away {
+    justify-content: space-between;
+  }
+
+  .matchday-live-stat-grid,
+  .matchday-live-probabilities div {
+    grid-template-columns: 1fr;
+  }
+
+  .matchday-live-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .matchday-live-ticker {
+    align-items: flex-start;
+    border-radius: 18px;
+    flex-direction: column;
+  }
+}
+
 .merchant-ai-workspace {
   display: grid;
   gap: 1.25rem;
