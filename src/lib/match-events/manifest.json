@@ -1,0 +1,49 @@
+{
+  "generatorVersion": "1",
+  "matches": [
+    {
+      "eventCount": 430,
+      "fixtureHash": "9facca38311948e631399118ebc2610de5968ac93a29eb1c6f01ec6ce6ac0911",
+      "generatorVersion": "1",
+      "matchId": "400021507",
+      "scoreline": {
+        "away": 1,
+        "home": 2
+      },
+      "seed": "de3c2d236ec4ea6c34cdf3ff38370156eded2bb7a0319cb89b9a440a3572d629"
+    },
+    {
+      "eventCount": 440,
+      "fixtureHash": "200f3007af6f28efeb7d2a0ee45f261c8abe2c67ab926deb5c78b15204f1493a",
+      "generatorVersion": "1",
+      "matchId": "400021458",
+      "scoreline": {
+        "away": 0,
+        "home": 0
+      },
+      "seed": "216bfda9a4c1e4661a9d5d5d8d5634250a1a426c917b5b50cc76dea7162c7c89"
+    },
+    {
+      "eventCount": 440,
+      "fixtureHash": "47e4ee032b5ff34fcedfd5b6ce4621e39114ea352d82316e04f79b9d7465dc86",
+      "generatorVersion": "1",
+      "matchId": "400021456",
+      "scoreline": {
+        "away": 2,
+        "home": 1
+      },
+      "seed": "d7c5ae9e5dab8d9618a6d607fe3d7f8167943664c990ecb695d11f2c5747a7e5"
+    },
+    {
+      "eventCount": 386,
+      "fixtureHash": "5c0164cc22aaeb32d5e53913f2aa95d41956b767049c5fd5dae74ca354256e8b",
+      "generatorVersion": "1",
+      "matchId": "400021464",
+      "scoreline": {
+        "away": 1,
+        "home": 2
+      },
+      "seed": "7c504384fbc1efc8221471c65e1714a3ddb2b157e695650f1ad6390923946f2d"
+    }
+  ]
+}

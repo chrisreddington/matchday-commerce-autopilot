@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "generate:match-events": "node scripts/generate-match-events.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
