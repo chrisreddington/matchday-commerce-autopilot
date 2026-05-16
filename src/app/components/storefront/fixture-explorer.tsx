@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { normalizeFollowedMatchIds } from "@/lib/fan-preferences";
 import { getTeamByCode, listMatches, listTeams } from "@/lib/tournament";
+import type { TournamentMatch } from "@/lib/tournament";
 import { FixtureCard } from "./fixture-card";
 
 export type FixtureLiveCoverage = {
@@ -53,7 +54,7 @@ export function FixtureExplorer({
         ),
     [groupFilter, teamFilter],
   );
-  const previewMatches = visibleMatches.slice(0, 12);
+  const previewMatches = getPreviewMatches(visibleMatches, liveCoverageByMatchId);
 
   return (
     <section className="matchday-panel-light p-5 sm:p-6">
@@ -198,6 +199,24 @@ export function FixtureExplorer({
       )}
     </section>
   );
+}
+
+function getPreviewMatches(
+  matches: readonly TournamentMatch[],
+  liveCoverageByMatchId?: Record<string, FixtureLiveCoverage>,
+) {
+  return matches
+    .toSorted((first, second) => {
+      const firstHasCoverage = liveCoverageByMatchId?.[first.id]?.status === "covered";
+      const secondHasCoverage = liveCoverageByMatchId?.[second.id]?.status === "covered";
+
+      if (firstHasCoverage !== secondHasCoverage) {
+        return firstHasCoverage ? -1 : 1;
+      }
+
+      return Date.parse(first.kickoffUtc) - Date.parse(second.kickoffUtc);
+    })
+    .slice(0, 12);
 }
 
 function getGroupOptions() {

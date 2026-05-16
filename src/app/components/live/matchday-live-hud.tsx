@@ -105,6 +105,7 @@ export function MatchdayLiveHud(props: MatchdayLiveHudProps) {
               state={state}
               teams={teams}
             />
+            <PitchLegend />
             <TimelineRibbon state={state} />
           </section>
 
@@ -234,14 +235,48 @@ function LivePitch({
         );
       })}
       {current ? (
-        <circle
-          className="matchday-live-pitch__ball"
-          cx={toPitchX(current.x)}
-          cy={toPitchY(current.y)}
-          r="2.8"
-        />
+        <g className="matchday-live-pitch__current">
+          <circle
+            className="matchday-live-pitch__current-ring"
+            cx={toPitchX(current.x)}
+            cy={toPitchY(current.y)}
+            r="4.2"
+          />
+          <circle
+            className="matchday-live-pitch__current-core"
+            cx={toPitchX(current.x)}
+            cy={toPitchY(current.y)}
+            r="1.5"
+          />
+        </g>
       ) : null}
     </svg>
+  );
+}
+
+function PitchLegend() {
+  return (
+    <ul
+      aria-label="Pressure map legend"
+      className="matchday-live-pitch-legend"
+    >
+      <li>
+        <span className="matchday-live-pitch-legend__key matchday-live-pitch-legend__key--current" />
+        Current action
+      </li>
+      <li>
+        <span className="matchday-live-pitch-legend__key matchday-live-pitch-legend__key--shot" />
+        Recent shots
+      </li>
+      <li>
+        <span className="matchday-live-pitch-legend__key matchday-live-pitch-legend__key--heat" />
+        Pressure heat
+      </li>
+      <li>
+        <span className="matchday-live-pitch-legend__key matchday-live-pitch-legend__key--trail" />
+        Recent sequence
+      </li>
+    </ul>
   );
 }
 

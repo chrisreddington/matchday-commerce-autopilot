@@ -680,8 +680,8 @@ select {
 }
 
 .matchday-live-pitch__heat {
-  fill: color-mix(in srgb, var(--matchday-highlight, var(--stadium-gold)) 62%, transparent);
-  opacity: 0.32;
+  fill: rgba(255, 248, 234, 0.62);
+  opacity: 0.24;
   transition:
     opacity 1.4s ease,
     r 1.4s ease;
@@ -708,16 +708,77 @@ select {
     transform 1s ease;
 }
 
-.matchday-live-pitch__ball {
-  animation: matchday-live-pulse 1.8s ease-in-out infinite;
-  fill: var(--stadium-cream);
-  stroke: var(--stadium-ink);
-  stroke-width: 0.7;
+.matchday-live-pitch__current {
+  opacity: 0.92;
   transition:
-    cx 1.2s ease,
-    cy 1.2s ease,
-    opacity 1.2s ease;
-  transform-origin: center;
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+.matchday-live-pitch__current-ring {
+  fill: rgba(3, 4, 3, 0.18);
+  stroke: var(--stadium-cream);
+  stroke-width: 0.95;
+}
+
+.matchday-live-pitch__current-core {
+  fill: var(--matchday-highlight, var(--stadium-gold));
+  stroke: rgba(3, 4, 3, 0.7);
+  stroke-width: 0.4;
+}
+
+.matchday-live-pitch-legend {
+  align-items: center;
+  color: rgba(255, 248, 234, 0.72);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  list-style: none;
+  margin-top: 0.85rem;
+  padding: 0;
+}
+
+.matchday-live-pitch-legend li {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 850;
+  gap: 0.38rem;
+  min-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.matchday-live-pitch-legend__key {
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.matchday-live-pitch-legend__key--current {
+  background: var(--matchday-highlight, var(--stadium-gold));
+  border: 2px solid var(--stadium-cream);
+  border-radius: 999px;
+  height: 0.8rem;
+  width: 0.8rem;
+}
+
+.matchday-live-pitch-legend__key--shot {
+  background: var(--stadium-red);
+  border: 2px solid var(--stadium-cream);
+  border-radius: 999px;
+  height: 0.8rem;
+  width: 0.8rem;
+}
+
+.matchday-live-pitch-legend__key--heat {
+  background: rgba(255, 248, 234, 0.38);
+  border-radius: 999px;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.matchday-live-pitch-legend__key--trail {
+  border-top: 3px dotted var(--stadium-cream);
+  width: 1.4rem;
 }
 
 .matchday-live-timeline {

@@ -2,9 +2,22 @@
 
 import Link from "next/link";
 import UserMenu, { type ShellUser } from "./user-menu";
+import {
+  getLiveCoverageSummaries,
+  getLiveRouteForMatch,
+} from "@/lib/matchday-live/coverage";
+
+const headlineCoverage = getLiveCoverageSummaries().find((coverage) => coverage.headline);
+const fanHeadlineLiveHref =
+  (headlineCoverage ? getLiveRouteForMatch(headlineCoverage.matchId, "fan") : null) ??
+  "/#fixtures";
+const merchantHeadlineLiveHref =
+  (headlineCoverage ? getLiveRouteForMatch(headlineCoverage.matchId, "merchant") : null) ??
+  "/admin";
 
 const primaryLinks = [
   { href: "/matchday", label: "My Matchday" },
+  { href: fanHeadlineLiveHref, label: "Live" },
   { href: "/#groups", label: "Groups" },
   { href: "/#fixtures", label: "Fixtures" },
   { href: "/#shop", label: "Shop" },
@@ -29,6 +42,7 @@ export default function TopNavigation({
   const links = isAdmin
     ? [
         { href: "/", label: "Storefront" },
+        { href: merchantHeadlineLiveHref, label: "Live" },
       ]
     : primaryLinks;
 

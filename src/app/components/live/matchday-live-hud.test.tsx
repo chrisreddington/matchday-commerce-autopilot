@@ -46,6 +46,15 @@ describe("MatchdayLiveHud", () => {
       "Croatia",
     );
     expect(screen.getByRole("img", { name: /live pressure map/i })).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: /Pressure map legend/i })).toHaveTextContent(
+      /Current action/i,
+    );
+    expect(screen.getByRole("list", { name: /Pressure map legend/i })).toHaveTextContent(
+      /Recent shots/i,
+    );
+    expect(screen.getByRole("list", { name: /Pressure map legend/i })).toHaveTextContent(
+      /Pressure heat/i,
+    );
     expect(screen.getByRole("region", { name: /match timeline/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Fan prediction/i })).toBeInTheDocument();
     expect(screen.getByLabelText("Prediction rationale")).toHaveTextContent(
