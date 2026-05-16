@@ -3,6 +3,8 @@
 :root {
   --background: #f7f3ea;
   --foreground: #0f172a;
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 @theme inline {

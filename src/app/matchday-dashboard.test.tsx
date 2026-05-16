@@ -103,6 +103,20 @@ describe("MatchdayDashboard", () => {
       screen.queryByRole("button", { name: "Create campaign" }),
     ).not.toBeInTheDocument();
   });
+
+  it("deep-links covered fixtures and marks fixtures without streams as unavailable", async () => {
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [] }} />,
+    );
+
+    expect(await screen.findByText("Storefront fixture list")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /England v Croatia/i })).toHaveAttribute(
+      "href",
+      "/admin/live/england-croatia-2026",
+    );
+    expect(screen.getByText("Netherlands v USA")).toBeInTheDocument();
+    expect(screen.getByText("No live coverage")).toBeInTheDocument();
+  });
 });
 
 function responseJson(body: unknown) {

@@ -28,7 +28,9 @@ Object.defineProperty(globalThis, "localStorage", {
   value: localStorageMock,
 });
 
-Object.defineProperty(window, "localStorage", {
-  configurable: true,
-  value: localStorageMock,
-});
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: localStorageMock,
+  });
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useMemo, useState } from "react";
 import {
   Campaign,
@@ -9,6 +10,8 @@ import {
   evaluatePromotionEligibility,
   formatMinorUnits,
 } from "@/lib/campaigns";
+import { hasLiveCoverage } from "@/lib/match-events";
+import { tournamentFixtures } from "@/lib/tournament-data";
 
 type PublicUser = {
   id: string;
@@ -493,6 +496,8 @@ function DashboardBody({
           />
         </div>
 
+        <LiveFixtureList role={signedInUser.role} />
+
         <SavedCampaigns campaigns={campaigns} tenantName={signedInUser.tenantName} />
 
         <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
@@ -513,6 +518,51 @@ function DashboardBody({
         </section>
       </section>
     </div>
+  );
+}
+
+function LiveFixtureList({ role }: { role: UserRole }) {
+  return (
+    <section className="rounded-lg border border-slate-950/10 bg-white p-5 shadow-sm">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-bold">Storefront fixture list</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Simulated streams are deterministic and deep-link to the role-appropriate HUD.
+          </p>
+        </div>
+        <span className="rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold text-[#124734]">
+          Static coverage
+        </span>
+      </div>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        {tournamentFixtures.map((fixture) => {
+          const live = hasLiveCoverage(fixture.id);
+          const href = role === "merchandiser" ? `/admin/live/${fixture.id}` : `/matchday/live/${fixture.id}`;
+          const content = (
+            <>
+              <div>
+                <h3 className="font-bold">{fixture.homeTeam} v {fixture.awayTeam}</h3>
+                <p className="mt-1 text-sm text-slate-600">{fixture.group} · {fixture.groupStageOpener ? "Group-stage opener" : "Later group fixture"}</p>
+              </div>
+              <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${live ? "bg-[#f4c542] text-slate-950" : "bg-slate-100 text-slate-500"}`}>
+                {live ? "Live HUD" : "No live coverage"}
+              </span>
+            </>
+          );
+
+          return live ? (
+            <Link className="flex items-center justify-between gap-3 rounded-md border border-slate-200 p-4 transition hover:border-[#124734] hover:bg-[#124734]/5" href={href} key={fixture.id}>
+              {content}
+            </Link>
+          ) : (
+            <article className="flex items-center justify-between gap-3 rounded-md border border-dashed border-slate-200 bg-slate-50 p-4 opacity-80" key={fixture.id}>
+              {content}
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
