@@ -70,7 +70,7 @@ export async function POST(
   });
   const existingDraft = findExistingDraftCampaign(
     listCampaignsForTenant(db, user.tenantId),
-    proposal,
+    input,
   );
 
   if (existingDraft) {
@@ -133,7 +133,7 @@ function resolveProposalForApproval(
 
 function parseProposalId(matchId: string, proposalId: string) {
   const match = new RegExp(
-    `^${escapeRegExp(matchId)}-(\\d+)-(codex-)?proposal-1$`,
+    `^${escapeRegExp(matchId)}-(0|[1-9]\\d*)-(codex-)?proposal-1$`,
   ).exec(proposalId);
 
   if (!match) {
@@ -154,15 +154,15 @@ function parseProposalId(matchId: string, proposalId: string) {
 
 function findExistingDraftCampaign(
   campaigns: readonly Campaign[],
-  proposal: MerchantLiveProposal,
+  input: ReturnType<typeof proposalToCampaignDraftInput>,
 ) {
   return (
     campaigns.find(
       (campaign) =>
         campaign.status === "draft" &&
-        campaign.targetMatchId === proposal.targetMatchId &&
-        namesMatch(campaign.featuredProduct, proposal.featuredProduct) &&
-        campaign.name === proposal.title,
+        campaign.targetMatchId === input.targetMatchId &&
+        namesMatch(campaign.featuredProduct, input.featuredProduct) &&
+        campaign.name === input.name,
     ) ?? null
   );
 }

@@ -21,7 +21,7 @@ export function proposalToCampaignDraftInput({
     finalWhistleAt,
     match: matchLabel,
     minimumBasketValueMinor: proposal.minimumBasketValueMinor,
-    name: proposal.title,
+    name: getDraftCampaignName(proposal),
     requiredResult: inferRequiredResult(proposal),
     targetMatchId: proposal.targetMatchId,
     targetTeamCode: proposal.targetTeamCode,
@@ -31,4 +31,20 @@ export function proposalToCampaignDraftInput({
 
 function inferRequiredResult(proposal: MerchantLiveProposal): MatchResult {
   return proposal.trigger === "Goal" ? "win" : "draw";
+}
+
+function getDraftCampaignName(proposal: MerchantLiveProposal) {
+  const tick = parseProposalTick(proposal.id);
+
+  if (!tick) {
+    return proposal.title;
+  }
+
+  return `${proposal.title} (live tick ${tick})`;
+}
+
+function parseProposalTick(proposalId: string) {
+  const match = /-(0|[1-9]\d*)-(?:codex-)?proposal-\d+$/.exec(proposalId);
+
+  return match ? match[1] : null;
 }

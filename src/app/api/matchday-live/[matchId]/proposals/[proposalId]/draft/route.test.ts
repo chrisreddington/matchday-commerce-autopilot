@@ -32,7 +32,7 @@ describe("live proposal draft endpoint", () => {
     mocks.createCampaignRecord.mockReturnValue({
       id: "campaign-1",
       featuredProduct: "Home shirt",
-      name: "England live kit bundle",
+      name: "England live kit bundle (live tick 430)",
       status: "draft",
     });
   });
@@ -119,7 +119,7 @@ describe("live proposal draft endpoint", () => {
       campaign: {
         id: "campaign-1",
         featuredProduct: "Home shirt",
-        name: "England live kit bundle",
+        name: "England live kit bundle (live tick 430)",
         status: "draft",
       },
       proposal: {
@@ -138,7 +138,7 @@ describe("live proposal draft endpoint", () => {
       expect.objectContaining({
         featuredProduct: "Home shirt",
         minimumBasketValueMinor: 7500,
-        name: "England live kit bundle",
+        name: "England live kit bundle (live tick 430)",
         targetMatchId: "400021507",
         tenantId: "england-retail",
       }),
@@ -197,13 +197,38 @@ describe("live proposal draft endpoint", () => {
     expect(mocks.createCampaignRecord.mock.calls[0][2]).not.toHaveProperty("status");
   });
 
-  it("returns an existing draft instead of creating duplicates", async () => {
+  it("does not treat a different proposal tick as an existing draft", async () => {
+    mocks.auth.mockResolvedValue(merchantSession());
+    mocks.listCampaignsForTenant.mockReturnValue([
+      {
+        id: "campaign-50",
+        featuredProduct: "Home shirt",
+        name: "England live kit bundle (live tick 50)",
+        status: "draft",
+        targetMatchId: "400021507",
+      },
+    ]);
+    const { POST } = await import("./route");
+
+    const response = await postDraft(POST, "400021507", canonicalProposalId);
+
+    expect(response.status).toBe(201);
+    expect(mocks.createCampaignRecord).toHaveBeenCalledWith(
+      { id: "db" },
+      expect.objectContaining({ tenantId: "england-retail" }),
+      expect.objectContaining({
+        name: "England live kit bundle (live tick 430)",
+      }),
+    );
+  });
+
+  it("returns an existing draft for the exact same proposal tick instead of creating duplicates", async () => {
     mocks.auth.mockResolvedValue(merchantSession());
     mocks.listCampaignsForTenant.mockReturnValue([
       {
         id: "campaign-1",
         featuredProduct: "Home shirt",
-        name: "England live kit bundle",
+        name: "England live kit bundle (live tick 430)",
         status: "draft",
         targetMatchId: "400021507",
       },
@@ -217,7 +242,7 @@ describe("live proposal draft endpoint", () => {
       campaign: {
         id: "campaign-1",
         featuredProduct: "Home shirt",
-        name: "England live kit bundle",
+        name: "England live kit bundle (live tick 430)",
         status: "draft",
         targetMatchId: "400021507",
       },
@@ -229,11 +254,22 @@ describe("live proposal draft endpoint", () => {
     });
     expect(mocks.createCampaignRecord).not.toHaveBeenCalled();
   });
+
+  it("returns 404 for proposal IDs with leading-zero event indexes", async () => {
+    mocks.auth.mockResolvedValue(merchantSession());
+    const { POST } = await import("./route");
+
+    const response = await postDraft(POST, "400021507", leadingZeroCodexProposalId);
+
+    expect(response.status).toBe(404);
+    expect(mocks.createCampaignRecord).not.toHaveBeenCalled();
+  });
 });
 
 const canonicalProposalId = "400021507-430-proposal-1";
 const midMatchProposalId = "400021507-50-proposal-1";
 const midMatchCodexProposalId = "400021507-50-codex-proposal-1";
+const leadingZeroCodexProposalId = "400021507-050-codex-proposal-1";
 
 function merchantSession() {
   return {

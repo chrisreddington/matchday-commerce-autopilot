@@ -10,7 +10,7 @@ describe("live proposal campaign drafts", () => {
       discountPercent: 15,
       durationMinutes: 10,
       featuredProduct: "Home shirt",
-      id: "proposal-1",
+      id: "400021507-430-proposal-1",
       minimumBasketValueMinor: 7500,
       rationale: "Goal spike.",
       status: "proposed",
@@ -35,7 +35,7 @@ describe("live proposal campaign drafts", () => {
       finalWhistleAt: "2026-06-17T21:50",
       match: "England v Croatia",
       minimumBasketValueMinor: 7500,
-      name: "Goal kit bundle",
+      name: "Goal kit bundle (live tick 430)",
       requiredResult: "win",
       targetMatchId: "400021507",
       targetTeamCode: "ENG",
@@ -53,7 +53,7 @@ describe("live proposal campaign drafts", () => {
       discountPercent: 10,
       durationMinutes: 10,
       featuredProduct: "Home shirt",
-      id: "proposal-2",
+      id: "400021507-50-codex-proposal-1",
       minimumBasketValueMinor: 5000,
       rationale: "Momentum swing.",
       status: "proposed",
@@ -72,5 +72,41 @@ describe("live proposal campaign drafts", () => {
         tenantId: "england-retail",
       }).requiredResult,
     ).toBe("draw");
+  });
+
+  it("uses the same stable draft name for fallback and Codex proposals from the same tick", () => {
+    const baseProposal: MerchantLiveProposal = {
+      audienceSegment: "England favourite-team segment",
+      autoPublish: false,
+      discountPercent: 10,
+      durationMinutes: 10,
+      featuredProduct: "Home shirt",
+      id: "400021507-50-proposal-1",
+      minimumBasketValueMinor: 5000,
+      rationale: "Momentum swing.",
+      status: "proposed",
+      targetMatchId: "400021507",
+      targetTeamCode: "ENG",
+      title: "Momentum bundle",
+      trigger: "Momentum swing",
+    };
+
+    const fallbackInput = proposalToCampaignDraftInput({
+      createdByUserId: "user-1",
+      finalWhistleAt: "2026-06-17T21:50",
+      matchLabel: "England v Croatia",
+      proposal: baseProposal,
+      tenantId: "england-retail",
+    });
+    const codexInput = proposalToCampaignDraftInput({
+      createdByUserId: "user-1",
+      finalWhistleAt: "2026-06-17T21:50",
+      matchLabel: "England v Croatia",
+      proposal: { ...baseProposal, id: "400021507-50-codex-proposal-1" },
+      tenantId: "england-retail",
+    });
+
+    expect(fallbackInput.name).toBe("Momentum bundle (live tick 50)");
+    expect(codexInput.name).toBe(fallbackInput.name);
   });
 });
