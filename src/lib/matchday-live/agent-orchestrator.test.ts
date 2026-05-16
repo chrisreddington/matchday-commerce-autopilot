@@ -1,0 +1,238 @@
+import { describe, expect, it } from "vitest";
+import type { FanLiveTurn, MerchantLiveTurn } from "./codex-live-agents";
+import { orchestrateLiveAgents } from "./agent-orchestrator";
+import { loadLiveMatchPackage } from "./loader";
+import { reduceLiveMatchToIndex } from "./reducer";
+
+describe("live agent orchestrator", () => {
+  it("starts fan and merchant turns concurrently from the same reduced event tick", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 50);
+    const fanTurn = createDeferred<FanLiveTurn>();
+    const merchantTurn = createDeferred<MerchantLiveTurn>();
+    const started: Array<{ agent: "fan" | "merchant"; eventIndex: number; recentEvents: string[] }> =
+      [];
+
+    const orchestration = orchestrateLiveAgents({
+      liveMatch,
+      products: ["England Home Shirt", "Croatia Away Shirt"],
+      runFanTurn: async ({ context, snapshot }) => {
+        started.push({
+          agent: "fan",
+          eventIndex: snapshot.eventIndex,
+          recentEvents: context.recentEvents,
+        });
+
+        return fanTurn.promise;
+      },
+      runMerchantTurn: async ({ context, snapshot }) => {
+        started.push({
+          agent: "merchant",
+          eventIndex: snapshot.eventIndex,
+          recentEvents: context.recentEvents,
+        });
+        expect(context.products).toEqual(["England Home Shirt", "Croatia Away Shirt"]);
+
+        return merchantTurn.promise;
+      },
+      state,
+    });
+
+    await Promise.resolve();
+
+    expect(started.map((entry) => entry.agent).toSorted()).toEqual(["fan", "merchant"]);
+    expect(started.map((entry) => entry.eventIndex)).toEqual([
+      state.currentEvent?.index,
+      state.currentEvent?.index,
+    ]);
+    expect(started[0]?.recentEvents).toEqual(started[1]?.recentEvents);
+
+    fanTurn.resolve({
+      predictedScore: "England 1-0 Croatia",
+      probabilities: { awayWin: 20, draw: 30, homeWin: 50 },
+      rationale: "England pressure is rising.",
+      tournamentImpact: ["England can lead Group L."],
+    });
+    merchantTurn.resolve({
+      proposals: [
+        {
+          audienceSegment: "England favourite-team segment",
+          autoPublish: false,
+          discountPercent: 15,
+          durationMinutes: 10,
+          featuredProduct: "England Home Shirt",
+          minimumBasketValueMinor: 7500,
+          rationale: "Pressure spike.",
+          status: "proposed",
+          title: "Pressure bundle",
+          trigger: "Shot",
+        },
+      ],
+    });
+
+    const result = await orchestration;
+
+    expect(result.fan).toMatchObject({
+      insight: {
+        predictedScore: "England 1-0 Croatia",
+        rationaleTokens: ["England", "pressure", "is", "rising."],
+      },
+      source: "codex",
+    });
+    expect(result.merchant.source).toBe("codex");
+    expect(result.merchant.proposals[0]).toMatchObject({
+      autoPublish: false,
+      status: "proposed",
+    });
+    expect(result.transparency).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          eventIndex: state.currentEvent?.index,
+          source: "fan-agent",
+          status: "success",
+        }),
+        expect.objectContaining({
+          eventIndex: state.currentEvent?.index,
+          source: "merchant-agent",
+          status: "success",
+        }),
+      ]),
+    );
+    expect(result.transparency.map((event) => event.message).join(" ")).not.toMatch(
+      /\bhome\b|\baway\b/i,
+    );
+  });
+
+  it("falls back deterministically when Codex turns fail", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 50);
+
+    const result = await orchestrateLiveAgents({
+      liveMatch,
+      products: ["England Home Shirt"],
+      runFanTurn: async () => {
+        throw new Error("timeout");
+      },
+      runMerchantTurn: async () => {
+        throw new Error("invalid json");
+      },
+      state,
+    });
+
+    expect(result.fan.source).toBe("fallback");
+    expect(result.fan.insight.rationaleTokens.length).toBeGreaterThan(3);
+    expect(result.merchant.source).toBe("fallback");
+    expect(result.merchant.proposals[0]).toMatchObject({
+      autoPublish: false,
+      status: "proposed",
+      targetMatchId: liveMatch.fixture.id,
+    });
+    expect(result.transparency).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ source: "fan-agent", status: "fallback" }),
+        expect.objectContaining({ source: "merchant-agent", status: "fallback" }),
+      ]),
+    );
+  });
+
+  it("still starts both agents when one injected turn throws synchronously", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 50);
+    const started: string[] = [];
+
+    const result = await orchestrateLiveAgents({
+      liveMatch,
+      products: ["England Home Shirt"],
+      runFanTurn: () => {
+        started.push("fan");
+        throw new Error("parser failure");
+      },
+      runMerchantTurn: async () => {
+        started.push("merchant");
+
+        return {
+          proposals: [
+            {
+              audienceSegment: "England favourite-team segment",
+              autoPublish: false,
+              discountPercent: 15,
+              durationMinutes: 10,
+              featuredProduct: "England Home Shirt",
+              minimumBasketValueMinor: 7500,
+              rationale: "Pressure spike.",
+              status: "proposed",
+              title: "Pressure bundle",
+              trigger: "Shot",
+            },
+          ],
+        };
+      },
+      state,
+    });
+
+    expect(started).toEqual(["fan", "merchant"]);
+    expect(result.fan.source).toBe("fallback");
+    expect(result.merchant.source).toBe("codex");
+  });
+
+  it("normalizes Codex output without changing score clock or campaign state", async () => {
+    const liveMatch = await loadLiveMatchPackage("400021507");
+    if (!liveMatch) throw new Error("missing live match");
+    const state = reduceLiveMatchToIndex(liveMatch, 50);
+    const stateBefore = structuredClone(state);
+
+    const result = await orchestrateLiveAgents({
+      liveMatch,
+      products: ["England Home Shirt"],
+      runFanTurn: async () =>
+        ({
+          clock: { minute: 90, second: 0 },
+          predictedScore: "England 2-0 Croatia",
+          probabilities: { awayWin: 10, draw: 20, homeWin: 70 },
+          rationale: "England have the stronger local signal.",
+          score: { away: 0, home: 99 },
+          tournamentImpact: ["England can lead Group L."],
+        }) as FanLiveTurn,
+      runMerchantTurn: async () =>
+        ({
+          campaigns: [{ id: "published-campaign" }],
+          proposals: [
+            {
+              audienceSegment: "England favourite-team segment",
+              autoPublish: true,
+              discountPercent: 15,
+              durationMinutes: 10,
+              featuredProduct: "England Home Shirt",
+              minimumBasketValueMinor: 7500,
+              rationale: "Pressure spike.",
+              status: "drafted",
+              title: "Pressure bundle",
+              trigger: "Shot",
+            },
+          ],
+        }) as unknown as MerchantLiveTurn,
+      state,
+    });
+
+    expect(state).toEqual(stateBefore);
+    expect(result).not.toHaveProperty("score");
+    expect(result).not.toHaveProperty("clock");
+    expect(result).not.toHaveProperty("campaigns");
+    expect(result.merchant.proposals[0]).toMatchObject({
+      autoPublish: false,
+      status: "proposed",
+    });
+  });
+});
+
+function createDeferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((promiseResolve) => {
+    resolve = promiseResolve;
+  });
+
+  return { promise, resolve };
+}
