@@ -1,25 +1,32 @@
-import { cookies } from "next/headers";
-import MatchdayDashboard, { SessionPayload } from "./matchday-dashboard";
-import { getAppDatabase, getUserBySessionToken, listCampaignsForTenant } from "@/lib/db";
-import { sessionCookieName, toPublicUser } from "@/lib/http-auth";
+import Storefront from "./storefront";
+import { auth } from "@/auth";
+import {
+  getAppDatabase,
+  listPublishedInsights,
+  listStorefrontProducts,
+  listStorefrontCampaigns,
+} from "@/lib/db";
+import { getFanPreferences } from "@/lib/users";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export default async function Home() {
-  const initialSession = await getInitialSession();
+  const session = await auth();
+  const preferences = session?.user?.id
+    ? getFanPreferences(getAppDatabase(), session.user.id)
+    : null;
 
-  return <MatchdayDashboard initialSession={initialSession} />;
-}
-
-async function getInitialSession(): Promise<SessionPayload> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(sessionCookieName)?.value ?? null;
-  const user = getUserBySessionToken(getAppDatabase(), token);
-
-  if (!user) {
-    return { user: null, campaigns: [] };
-  }
-
-  return {
-    user: toPublicUser(user),
-    campaigns: listCampaignsForTenant(getAppDatabase(), user.tenantId),
-  };
+  return (
+    <Storefront
+      campaigns={listStorefrontCampaigns(getAppDatabase())}
+      initialFavoriteTeamCode={preferences?.favoriteTeamCode ?? null}
+      initialFollowedMatchIds={preferences?.followedMatchIds ?? []}
+      insights={listPublishedInsights(getAppDatabase(), {
+        teamCode: preferences?.favoriteTeamCode ?? null,
+      })}
+      products={listStorefrontProducts(getAppDatabase())}
+      user={session?.user ?? null}
+    />
+  );
 }

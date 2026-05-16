@@ -1,8 +1,11 @@
-export type UserRole = "merchandiser" | "viewer";
+import { Product, getProductById } from "./products";
+
+export type UserRole = "fan" | "merchandiser" | "viewer";
 
 export type CampaignStatus = "draft" | "ready-for-review";
 
-export type MatchResult = "home-win" | "away-win" | "draw";
+export type MatchResult = "win" | "loss" | "draw";
+export type LegacyMatchResult = "home-win" | "away-win";
 
 export type Campaign = {
   id: string;
@@ -14,6 +17,8 @@ export type Campaign = {
   currency: "GBP";
   requiredResult: MatchResult;
   finalWhistleAt: string;
+  targetTeamCode?: string | null;
+  targetMatchId?: string | null;
   tenantId: string;
   createdByUserId: string;
   status: CampaignStatus;
@@ -28,6 +33,8 @@ export type CreateCampaignInput = {
   minimumBasketValueMinor: number;
   requiredResult: MatchResult;
   finalWhistleAt: string;
+  targetTeamCode?: string | null;
+  targetMatchId?: string | null;
   tenantId: string;
   createdByUserId: string;
 };
@@ -48,6 +55,22 @@ export function canCreateCampaign(user: { role: UserRole }) {
   return user.role === "merchandiser";
 }
 
+export function normalizeMatchResult(value: unknown): MatchResult | null {
+  if (value === "win" || value === "loss" || value === "draw") {
+    return value;
+  }
+
+  if (value === "home-win") {
+    return "win";
+  }
+
+  if (value === "away-win") {
+    return "loss";
+  }
+
+  return null;
+}
+
 export function getTenantCampaignStorageKey(tenantId: string) {
   return `matchday-commerce-autopilot:campaigns:${tenantId}`;
 }
@@ -55,11 +78,34 @@ export function getTenantCampaignStorageKey(tenantId: string) {
 export function createCampaign(input: CreateCampaignInput): Campaign {
   return {
     ...input,
+    targetTeamCode: input.targetTeamCode ?? null,
+    targetMatchId: input.targetMatchId ?? null,
     id: crypto.randomUUID(),
     currency: "GBP",
     status: "draft",
     createdAt: new Date().toISOString(),
   };
+}
+
+export function createCampaignFromProduct(
+  input: Omit<CreateCampaignInput, "featuredProduct"> & {
+    featuredProductId: Product["id"];
+  },
+): Campaign {
+  const product = getProductById(input.featuredProductId);
+
+  if (!product) {
+    throw new Error("Unknown product");
+  }
+
+  return createCampaign({
+    ...input,
+    featuredProduct: product.name,
+  });
+}
+
+export function getActiveCampaign(campaigns: readonly Campaign[]) {
+  return campaigns[0] ?? null;
 }
 
 export function formatMinorUnits(amountMinor: number) {
@@ -89,7 +135,7 @@ export function evaluatePromotionEligibility(
 
   const hasMatchingProduct =
     check.selectedProduct.trim().toLowerCase() ===
-    campaign.featuredProduct.trim().toLowerCase();
+      campaign.featuredProduct.trim().toLowerCase();
   const hasEnoughBasketValue =
     check.basketValueMinor >= campaign.minimumBasketValueMinor;
 
