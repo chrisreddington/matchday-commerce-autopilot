@@ -126,8 +126,20 @@ describe("Storefront", () => {
     expect(screen.getByLabelText("Match check-in")).toHaveDisplayValue(
       "Match 22 · England v Croatia",
     );
-    expect(screen.getByText("Recommended for England")).toBeInTheDocument();
+    expect(screen.getAllByText("Recommended for England").length).toBeGreaterThan(
+      0,
+    );
     expect(screen.getByText("Featured for England v Croatia")).toBeInTheDocument();
+  });
+
+  it("does not fake product recommendations for teams without mapped products", async () => {
+    const user = userEvent.setup();
+    render(<Storefront campaigns={[]} />);
+
+    await user.selectOptions(screen.getByLabelText("Favorite team"), "PAN");
+
+    expect(screen.getByText("Panama fan mode")).toBeInTheDocument();
+    expect(screen.queryByText("Recommended for Panama")).not.toBeInTheDocument();
   });
 
   it("changes the promo and match context when a shopper checks into another match", async () => {

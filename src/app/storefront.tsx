@@ -56,7 +56,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
   const prioritizedProducts = prioritizeProducts(
     products,
     activeCampaign,
-    favoriteTeam?.name ?? null,
+    favoriteTeam?.code ?? null,
   );
 
   const eligibility = activeCampaign
@@ -241,7 +241,7 @@ export default function Storefront({ campaigns }: { campaigns: Campaign[] }) {
                   <p className="mt-3 text-lg font-black">
                     {formatMinorUnits(product.priceMinor)}
                   </p>
-                  {favoriteTeam && index === 0 ? (
+                  {favoriteTeam && product.teamCode === favoriteTeam.code ? (
                     <p className="mt-3 rounded-full bg-[#124734]/10 px-3 py-1 text-xs font-bold text-[#124734]">
                       Recommended for {favoriteTeam.name}
                     </p>
@@ -416,11 +416,11 @@ function findCampaignForContext(
 function prioritizeProducts(
   products: readonly Product[],
   activeCampaign: Campaign | null,
-  favoriteTeamName: string | null,
+  favoriteTeamCode: string | null,
 ) {
   return [...products].toSorted((first, second) => {
-    const firstScore = getProductScore(first, activeCampaign, favoriteTeamName);
-    const secondScore = getProductScore(second, activeCampaign, favoriteTeamName);
+    const firstScore = getProductScore(first, activeCampaign, favoriteTeamCode);
+    const secondScore = getProductScore(second, activeCampaign, favoriteTeamCode);
 
     if (firstScore !== secondScore) {
       return secondScore - firstScore;
@@ -433,7 +433,7 @@ function prioritizeProducts(
 function getProductScore(
   product: Product,
   activeCampaign: Campaign | null,
-  favoriteTeamName: string | null,
+  favoriteTeamCode: string | null,
 ) {
   let score = 0;
 
@@ -444,10 +444,7 @@ function getProductScore(
     score += 100;
   }
 
-  if (
-    favoriteTeamName &&
-    product.imageAlt.toLowerCase().includes(favoriteTeamName.toLowerCase())
-  ) {
+  if (favoriteTeamCode && product.teamCode === favoriteTeamCode) {
     score += 20;
   }
 
