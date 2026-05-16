@@ -120,30 +120,8 @@ export async function orchestrateLiveAgents({
   const fanPromise = settleTurn(() => runFanTurn({ context: fanContext, snapshot }));
   const merchantPromise = settleTurn(() => runMerchantTurn({ context: merchantContext, snapshot }));
   const [fanResult, merchantResult] = await Promise.allSettled([fanPromise, merchantPromise]);
-  const fan =
-    fanResult.status === "fulfilled"
-      ? {
-          insight: normalizeCodexFanInsight(fanResult.value),
-          source: "codex" as const,
-        }
-      : {
-          insight: produceFanInsight({ liveMatch, state }),
-          source: "fallback" as const,
-        };
-  const merchant =
-    merchantResult.status === "fulfilled"
-      ? {
-          proposals: merchantResult.value.proposals.map((proposal, index) =>
-            normalizeMerchantProposal(proposal, index, liveMatch),
-          ),
-          source: "codex" as const,
-        }
-      : {
-          proposals: produceMerchantProposals({ liveMatch, state }).map((proposal, index) =>
-            normalizeMerchantProposal(proposal, index, liveMatch),
-          ),
-          source: "fallback" as const,
-        };
+  const fan = resolveFanResult(fanResult, liveMatch, state);
+  const merchant = resolveMerchantResult(merchantResult, liveMatch, state, snapshot);
 
   return {
     fan,
@@ -171,6 +149,53 @@ function settleTurn<T>(runTurn: () => Promise<T>): Promise<T> {
   } catch (error) {
     return Promise.reject(error);
   }
+}
+
+function resolveFanResult(
+  result: PromiseSettledResult<FanLiveTurn>,
+  liveMatch: LiveMatchPackage,
+  state: LiveMatchState,
+): LiveAgentOrchestrationResult["fan"] {
+  if (result.status === "fulfilled") {
+    try {
+      return {
+        insight: normalizeCodexFanInsight(result.value),
+        source: "codex",
+      };
+    } catch {
+      // Malformed fulfilled model output should take the same deterministic path as a runner failure.
+    }
+  }
+
+  return {
+    insight: produceFanInsight({ liveMatch, state }),
+    source: "fallback",
+  };
+}
+
+function resolveMerchantResult(
+  result: PromiseSettledResult<MerchantLiveTurn>,
+  liveMatch: LiveMatchPackage,
+  state: LiveMatchState,
+  snapshot: LiveAgentSnapshot,
+): LiveAgentOrchestrationResult["merchant"] {
+  if (result.status === "fulfilled") {
+    try {
+      return {
+        proposals: normalizeMerchantTurn(result.value, liveMatch, snapshot),
+        source: "codex",
+      };
+    } catch {
+      // Malformed fulfilled model output should take the same deterministic path as a runner failure.
+    }
+  }
+
+  return {
+    proposals: produceMerchantProposals({ liveMatch, state }).map((proposal, index) =>
+      normalizeMerchantProposal(proposal, index, liveMatch, snapshot),
+    ),
+    source: "fallback",
+  };
 }
 
 function buildSharedContext(liveMatch: LiveMatchPackage, state: LiveMatchState) {
@@ -216,6 +241,11 @@ function formatMatchEvent(event: LiveMatchEvent): string {
 }
 
 function normalizeCodexFanInsight(turn: FanLiveTurn): LiveAgentFanInsight {
+  assertNonEmptyString(turn.predictedScore, "predictedScore");
+  assertNonEmptyString(turn.rationale, "rationale");
+  assertStringArray(turn.tournamentImpact, "tournamentImpact");
+  assertProbabilities(turn.probabilities);
+
   return {
     predictedScore: turn.predictedScore,
     probabilities: turn.probabilities,
@@ -224,25 +254,49 @@ function normalizeCodexFanInsight(turn: FanLiveTurn): LiveAgentFanInsight {
   };
 }
 
+function normalizeMerchantTurn(
+  turn: MerchantLiveTurn,
+  liveMatch: LiveMatchPackage,
+  snapshot: LiveAgentSnapshot,
+): LiveAgentMerchantProposal[] {
+  if (!Array.isArray(turn.proposals)) {
+    throw new Error("Merchant live turn proposals must be an array");
+  }
+
+  return turn.proposals.map((proposal, index) =>
+    normalizeMerchantProposal(proposal, index, liveMatch, snapshot),
+  );
+}
+
 function normalizeMerchantProposal(
   proposal: NormalizableMerchantProposal,
   index: number,
   liveMatch: LiveMatchPackage,
+  snapshot: LiveAgentSnapshot,
 ): LiveAgentMerchantProposal {
+  assertNonEmptyString(proposal.audienceSegment, "audienceSegment");
+  assertFiniteNumber(proposal.discountPercent, "discountPercent");
+  assertFiniteNumber(proposal.durationMinutes, "durationMinutes");
+  assertNonEmptyString(proposal.featuredProduct, "featuredProduct");
+  assertFiniteNumber(proposal.minimumBasketValueMinor, "minimumBasketValueMinor");
+  assertNonEmptyString(proposal.rationale, "rationale");
+  assertNonEmptyString(proposal.title, "title");
+  assertNonEmptyString(proposal.trigger, "trigger");
+
   return {
-    audienceSegment: proposal.audienceSegment ?? "Matchday segment",
+    audienceSegment: proposal.audienceSegment,
     autoPublish: false,
-    discountPercent: proposal.discountPercent ?? 10,
-    durationMinutes: proposal.durationMinutes ?? 10,
-    featuredProduct: proposal.featuredProduct ?? "Matchday product",
-    id: proposal.id ?? `${liveMatch.fixture.id}-codex-proposal-${index + 1}`,
-    minimumBasketValueMinor: proposal.minimumBasketValueMinor ?? 0,
-    rationale: proposal.rationale ?? "Local live signal detected.",
+    discountPercent: proposal.discountPercent,
+    durationMinutes: proposal.durationMinutes,
+    featuredProduct: proposal.featuredProduct,
+    id: proposal.id ?? `${liveMatch.fixture.id}-${snapshot.eventIndex}-codex-proposal-${index + 1}`,
+    minimumBasketValueMinor: proposal.minimumBasketValueMinor,
+    rationale: proposal.rationale,
     status: "proposed",
     targetMatchId: proposal.targetMatchId ?? liveMatch.fixture.id,
     targetTeamCode: proposal.targetTeamCode ?? null,
-    title: proposal.title ?? "Matchday live proposal",
-    trigger: proposal.trigger ?? "Live match signal",
+    title: proposal.title,
+    trigger: proposal.trigger,
   };
 }
 
@@ -283,4 +337,33 @@ function tokenizeRationale(rationale: string): string[] {
   const trimmed = rationale.trim();
 
   return trimmed.length > 0 ? trimmed.split(/\s+/) : [];
+}
+
+function assertNonEmptyString(value: unknown, field: string): asserts value is string {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new Error(`${field} must be a non-empty string`);
+  }
+}
+
+function assertStringArray(value: unknown, field: string): asserts value is string[] {
+  if (!Array.isArray(value) || !value.every((item) => typeof item === "string")) {
+    throw new Error(`${field} must be an array of strings`);
+  }
+}
+
+function assertProbabilities(value: unknown): asserts value is LiveAgentFanInsight["probabilities"] {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error("probabilities must be an object");
+  }
+
+  const probabilities = value as Record<string, unknown>;
+  assertFiniteNumber(probabilities.awayWin, "probabilities.awayWin");
+  assertFiniteNumber(probabilities.draw, "probabilities.draw");
+  assertFiniteNumber(probabilities.homeWin, "probabilities.homeWin");
+}
+
+function assertFiniteNumber(value: unknown, field: string): asserts value is number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error(`${field} must be a finite number`);
+  }
 }
