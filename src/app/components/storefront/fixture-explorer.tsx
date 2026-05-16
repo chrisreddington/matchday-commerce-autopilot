@@ -22,7 +22,7 @@ export type FixtureExplorerProps = {
 export function FixtureExplorer({
   favoriteTeamCode = null,
   followedMatchIds = [],
-  liveCoverageByMatchId = {},
+  liveCoverageByMatchId,
   selectedMatchId = null,
   onSelectMatch,
   onToggleFollow,
@@ -126,9 +126,11 @@ export function FixtureExplorer({
         <>
         <div className="mt-5 grid gap-3 lg:grid-cols-2">
           {previewMatches.map((match) => {
-            const liveCoverage = liveCoverageByMatchId[match.id] ?? {
-              status: "uncovered" as const,
-            };
+            const liveCoverage = liveCoverageByMatchId
+              ? liveCoverageByMatchId[match.id] ?? {
+                  status: "uncovered" as const,
+                }
+              : null;
 
             return (
               <FixtureCard
@@ -136,8 +138,8 @@ export function FixtureExplorer({
                 isFollowed={followedIds.has(match.id)}
                 isSelected={selectedMatchId === match.id}
                 key={match.id}
-                liveHref={liveCoverage.href}
-                liveStatus={liveCoverage.status}
+                liveHref={liveCoverage?.href}
+                liveStatus={liveCoverage?.status}
                 match={match}
                 onSelect={onSelectMatch}
                 onToggleFollow={onToggleFollow}

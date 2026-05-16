@@ -3,6 +3,13 @@ import { describe, expect, it } from "vitest";
 import { FixtureExplorer } from "./fixture-explorer";
 
 describe("FixtureExplorer", () => {
+  it("does not render live affordances when coverage metadata is omitted", () => {
+    render(<FixtureExplorer favoriteTeamCode="ENG" />);
+
+    expect(screen.queryByText("No live coverage")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /watch live/i })).not.toBeInTheDocument();
+  });
+
   it("passes live coverage status to fixture cards", () => {
     render(
       <FixtureExplorer
