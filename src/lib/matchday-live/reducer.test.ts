@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadLiveMatchPackage } from "./loader";
 import { reduceLiveMatchToIndex } from "./reducer";
+import type { LiveMatchEvent, LiveMatchPackage } from "./schema";
 
 describe("live match reducer", () => {
   it("derives score, shots, xG, possession, pass accuracy, heatmap, and timeline", async () => {
@@ -52,4 +53,184 @@ describe("live match reducer", () => {
     expect(state.momentum.value).toBeGreaterThanOrEqual(-100);
     expect(state.momentum.value).toBeLessThanOrEqual(100);
   });
+
+  it("attributes momentum to the pressure-owning side when the current event belongs to the other team", () => {
+    const liveMatch = createSyntheticPackage([
+      createEvent({ index: 1, location: [104, 40], team: "home", type: "Shot", xg: 0.7 }),
+      createEvent({ index: 2, location: [106, 39], team: "home", type: "Shot", xg: 0.6 }),
+      createEvent({ index: 3, location: [32, 44], team: "away", type: "Pass" }),
+    ]);
+
+    const state = reduceLiveMatchToIndex(liveMatch, liveMatch.events.length - 1);
+
+    expect(state.currentEvent?.team.name).toBe("Away");
+    expect(state.momentum).toMatchObject({
+      label: "Home pressure",
+      teamName: "Home",
+    });
+    expect(state.momentum.value).toBeGreaterThan(0);
+  });
+
+  it("accumulates xG without per-shot rounding drift", () => {
+    const liveMatch = createSyntheticPackage([
+      createEvent({ index: 1, team: "home", type: "Shot", xg: 0.015 }),
+      createEvent({ index: 2, team: "home", type: "Shot", xg: 0.015 }),
+      createEvent({ index: 3, team: "home", type: "Shot", xg: 0.015 }),
+    ]);
+
+    const state = reduceLiveMatchToIndex(liveMatch, liveMatch.events.length - 1);
+
+    expect(state.stats.home.xg).toBeCloseTo(0.045, 5);
+  });
+
+  it("locks exact synthetic reducer math for team attribution, possession, stats, and recent trail", () => {
+    const liveMatch = createSyntheticPackage([
+      createEvent({ index: 1, location: [1, 1], team: "home", type: "Pass" }),
+      createEvent({
+        index: 2,
+        location: [2, 2],
+        passOutcome: "Incomplete",
+        team: "home",
+        type: "Pass",
+      }),
+      createEvent({ index: 3, location: [3, 3], team: "away", type: "Pass" }),
+      createEvent({ index: 4, location: [4, 4], shotOutcome: "Goal", team: "home", type: "Shot", xg: 0.2 }),
+      createEvent({ index: 5, location: [5, 5], shotOutcome: "Saved", team: "away", type: "Shot", xg: 0.1 }),
+      createEvent({ index: 6, location: [6, 6], shotOutcome: "Off T", team: "away", type: "Shot", xg: 0.05 }),
+      createEvent({ index: 7, location: [7, 7], team: "home", type: "Duel" }),
+      createEvent({ index: 8, location: [8, 8], team: "away", type: "Duel" }),
+      ...Array.from({ length: 10 }, (_, index) =>
+        createEvent({
+          index: index + 9,
+          location: [index + 9, index + 9],
+          team: index < 6 ? "home" : "away",
+          type: "Carry",
+        }),
+      ),
+    ]);
+
+    const state = reduceLiveMatchToIndex(liveMatch, liveMatch.events.length - 1);
+
+    expect(state.score).toEqual({ away: 0, home: 1 });
+    expect(state.possession).toEqual({ away: 44, home: 56 });
+    expect(state.stats.home).toMatchObject({
+      passAccuracy: 50,
+      passesAttempted: 2,
+      passesCompleted: 1,
+      shots: 1,
+      shotsOnTarget: 1,
+      tackles: 1,
+    });
+    expect(state.stats.away).toMatchObject({
+      passAccuracy: 100,
+      passesAttempted: 1,
+      passesCompleted: 1,
+      shots: 2,
+      shotsOnTarget: 1,
+      tackles: 1,
+    });
+    expect(state.recentLocations).toHaveLength(16);
+    expect(state.recentLocations[0]).toMatchObject({ teamName: "Away", x: 3, y: 3 });
+    expect(state.recentLocations.at(-1)).toMatchObject({ teamName: "Away", x: 18, y: 18 });
+  });
 });
+
+type SyntheticEventOptions = {
+  index: number;
+  location?: [number, number];
+  passOutcome?: "Incomplete" | null;
+  shotOutcome?: "Goal" | "Off T" | "Saved";
+  team: "away" | "home";
+  type: "Carry" | "Duel" | "Pass" | "Shot";
+  xg?: number;
+};
+
+function createSyntheticPackage(events: LiveMatchEvent[]): LiveMatchPackage {
+  return {
+    context: {
+      lastHeadToHead: "Synthetic 0-0 fixture",
+      recentForm: { away: [], home: [] },
+      teamAverages: {
+        away: { passAccuracy: 80, possession: 50, shots: 10, tackles: 10, xg: 1 },
+        home: { passAccuracy: 80, possession: 50, shots: 10, tackles: 10, xg: 1 },
+      },
+      topScorers: { away: [], home: [] },
+      tournamentImpact: [],
+    },
+    events,
+    fixture: {
+      awayTeamCode: "AWY",
+      awayTeamName: "Away",
+      homeTeamCode: "HOM",
+      homeTeamName: "Home",
+      id: "synthetic",
+      kickoffUtc: "2026-06-17T20:00:00Z",
+    },
+    generated: {
+      eventCount: events.length,
+      generatorVersion: "test",
+      scoreline: { away: 0, home: 0 },
+      seed: "synthetic",
+    },
+  };
+}
+
+function createEvent(options: SyntheticEventOptions): LiveMatchEvent {
+  const team = options.team === "home" ? { id: 1, name: "Home" } : { id: 2, name: "Away" };
+  const event: LiveMatchEvent = {
+    id: `synthetic-${options.index}`,
+    index: options.index,
+    minute: options.index,
+    period: 1,
+    second: 0,
+    team,
+    timestamp: `00:${String(options.index).padStart(2, "0")}:00.000`,
+    type: getEventType(options.type),
+  };
+
+  if (options.location) {
+    event.location = options.location;
+  }
+
+  if (options.type === "Carry") {
+    event.carry = { end_location: options.location ?? [60, 40] };
+  }
+
+  if (options.type === "Duel") {
+    event.duel = {
+      outcome: { id: 1, name: "Won" },
+      type: { id: 1, name: "Tackle" },
+    };
+  }
+
+  if (options.type === "Pass") {
+    event.pass = {
+      end_location: options.location ?? [60, 40],
+      outcome:
+        options.passOutcome === "Incomplete"
+          ? { id: 1, name: "Incomplete" }
+          : null,
+    };
+  }
+
+  if (options.type === "Shot") {
+    event.shot = {
+      end_location: [120, 40],
+      outcome: { id: 1, name: options.shotOutcome ?? "Saved" },
+      statsbomb_xg: options.xg ?? 0.1,
+    };
+  }
+
+  return event;
+}
+
+function getEventType(type: SyntheticEventOptions["type"]): LiveMatchEvent["type"] {
+  const ids = {
+    Carry: 43,
+    Duel: 4,
+    Pass: 30,
+    Shot: 16,
+  } satisfies Record<SyntheticEventOptions["type"], number>;
+
+  return { id: ids[type], name: type };
+}

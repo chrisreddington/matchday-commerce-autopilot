@@ -53,7 +53,7 @@ export function reduceLiveMatchToIndex(
   }
 
   normalizePossession(state);
-  computeMomentum(state);
+  computeMomentum(state, liveMatch);
 
   return state;
 }
@@ -221,7 +221,7 @@ function applyShot(state: LiveMatchState, side: TeamSide, event: LiveMatchEvent)
   const outcomeName = event.shot.outcome.name;
 
   stats.shots += 1;
-  stats.xg = roundToTwoDecimals(stats.xg + event.shot.statsbomb_xg);
+  stats.xg += event.shot.statsbomb_xg;
 
   if (shotOnTargetOutcomes.has(outcomeName)) {
     stats.shotsOnTarget += 1;
@@ -263,18 +263,26 @@ function normalizePossession(state: LiveMatchState): void {
   state.possession = { away: 100 - home, home };
 }
 
-function computeMomentum(state: LiveMatchState): void {
+function computeMomentum(state: LiveMatchState, liveMatch: LiveMatchPackage): void {
   const homeSignal = getMomentumSignal(state, "home");
   const awaySignal = getMomentumSignal(state, "away");
   const value = clamp(Math.round((homeSignal - awaySignal) * 10), -100, 100);
 
   if (value > 8) {
-    state.momentum = { label: "Home pressure", teamName: state.currentEvent?.team.name ?? null, value };
+    state.momentum = {
+      label: "Home pressure",
+      teamName: liveMatch.fixture.homeTeamName,
+      value,
+    };
     return;
   }
 
   if (value < -8) {
-    state.momentum = { label: "Away pressure", teamName: state.currentEvent?.team.name ?? null, value };
+    state.momentum = {
+      label: "Away pressure",
+      teamName: liveMatch.fixture.awayTeamName,
+      value,
+    };
     return;
   }
 
@@ -293,10 +301,6 @@ function getPercentage(numerator: number, denominator: number): number {
   }
 
   return Math.round((numerator / denominator) * 100);
-}
-
-function roundToTwoDecimals(value: number): number {
-  return Math.round(value * 100) / 100;
 }
 
 function clamp(value: number, min: number, max: number): number {
