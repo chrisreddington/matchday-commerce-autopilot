@@ -60,6 +60,9 @@ describe("MatchdayDashboard", () => {
 
     expect(await screen.findByText("Marta · England Retail")).toBeInTheDocument();
     expect(screen.getByText("Campaign builder")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Final: England 2-1 Croatia (90+4)").length,
+    ).toBeGreaterThan(0);
   });
 
   it("lets merchandisers create a tenant-scoped campaign targeted to a real team and match", async () => {

@@ -776,6 +776,11 @@ function CodexAssistantPanel({
                 {resultLabel(suggestion.requiredResult)} with a basket from{" "}
                 {formatMinorUnits(suggestion.minimumBasketValueMinor)}.
               </p>
+              {suggestion.scoreSummary ? (
+                <p className="mt-3 rounded-md bg-white p-3 text-xs font-bold uppercase tracking-[0.08em] text-[#124734]">
+                  {suggestion.scoreSummary}
+                </p>
+              ) : null}
               <button
                 className="mt-4 rounded-md bg-[#124734] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#0f3a2b]"
                 type="button"

@@ -17,6 +17,7 @@ describe("promotion suggestions", () => {
         discountPercent: 20,
         minimumBasketValueMinor: 7500,
         requiredResult: "home-win",
+        scoreSummary: "Final: England 2-1 Croatia (90+4)",
       },
       {
         label: "England final-whistle basket lift",
@@ -26,6 +27,7 @@ describe("promotion suggestions", () => {
         discountPercent: 15,
         minimumBasketValueMinor: 9000,
         requiredResult: "draw",
+        scoreSummary: "Final: England 2-1 Croatia (90+4)",
       },
     ]);
   });
