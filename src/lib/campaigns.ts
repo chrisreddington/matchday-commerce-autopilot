@@ -2,13 +2,18 @@ export type UserRole = "merchandiser" | "viewer";
 
 export type CampaignStatus = "draft" | "ready-for-review";
 
+export type MatchResult = "home-win" | "away-win" | "draw";
+
 export type Campaign = {
   id: string;
   name: string;
   match: string;
   featuredProduct: string;
   discountPercent: number;
-  minimumBasketValue: number;
+  minimumBasketValueMinor: number;
+  currency: "GBP";
+  requiredResult: MatchResult;
+  finalWhistleAt: string;
   tenantId: string;
   createdByUserId: string;
   status: CampaignStatus;
@@ -20,14 +25,18 @@ export type CreateCampaignInput = {
   match: string;
   featuredProduct: string;
   discountPercent: number;
-  minimumBasketValue: number;
+  minimumBasketValueMinor: number;
+  requiredResult: MatchResult;
+  finalWhistleAt: string;
   tenantId: string;
   createdByUserId: string;
 };
 
 export type PromotionCheck = {
-  basketValue: number;
+  basketValueMinor: number;
   selectedProduct: string;
+  matchResult: MatchResult;
+  finalWhistleAt: string;
 };
 
 export type PromotionEligibility = {
@@ -47,20 +56,42 @@ export function createCampaign(input: CreateCampaignInput): Campaign {
   return {
     ...input,
     id: crypto.randomUUID(),
+    currency: "GBP",
     status: "draft",
     createdAt: new Date().toISOString(),
   };
+}
+
+export function formatMinorUnits(amountMinor: number) {
+  return new Intl.NumberFormat("en-GB", {
+    currency: "GBP",
+    style: "currency",
+  }).format(amountMinor / 100);
 }
 
 export function evaluatePromotionEligibility(
   campaign: Campaign,
   check: PromotionCheck,
 ): PromotionEligibility {
+  if (!check.finalWhistleAt.trim()) {
+    return {
+      eligible: false,
+      message: "Enter the final whistle time to simulate this offer.",
+    };
+  }
+
+  if (check.matchResult !== campaign.requiredResult) {
+    return {
+      eligible: false,
+      message: "Match result does not unlock this campaign.",
+    };
+  }
+
   const hasMatchingProduct =
     check.selectedProduct.trim().toLowerCase() ===
     campaign.featuredProduct.trim().toLowerCase();
   const hasEnoughBasketValue =
-    check.basketValue >= campaign.minimumBasketValue;
+    check.basketValueMinor >= campaign.minimumBasketValueMinor;
 
   if (hasMatchingProduct && hasEnoughBasketValue) {
     return {
@@ -78,6 +109,6 @@ export function evaluatePromotionEligibility(
 
   return {
     eligible: false,
-    message: `Spend £${campaign.minimumBasketValue - check.basketValue} more to qualify.`,
+    message: `Spend ${formatMinorUnits(campaign.minimumBasketValueMinor - check.basketValueMinor)} more to qualify.`,
   };
 }
