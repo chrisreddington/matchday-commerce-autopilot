@@ -117,6 +117,8 @@ The reducer owns the canonical live state:
 
 Every panel consumes this one reduced state for a given event tick.
 
+The reducer may keep `home` and `away` as internal keys because the fixture data uses those fields. Broadcast-facing text derived from reducer state should use team names or neutral primary/secondary framing. Do not render labels like "Home pressure" or "Away pressure" in the live HUD.
+
 ## Replay Clock
 
 Replay is client-side and deterministic.

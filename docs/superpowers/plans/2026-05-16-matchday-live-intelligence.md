@@ -1126,6 +1126,8 @@ export function reduceLiveMatchToIndex(liveMatch: LiveMatchPackage, eventIndex: 
 
 Implement `createInitialState`, `applyEvent`, `normalizePossession`, and `computeMomentum` directly in the file. Use `shot.outcome.name === "Goal"` for score, `shot.statsbomb_xg` for xG, pass outcome `null` for completed passes, foul card for cards, duel won for tackles, and event locations for trail/heatmap.
 
+Keep `home` and `away` as internal keys only. Any text that can reach the broadcast HUD should use team names or primary/secondary team framing. Momentum labels should be `England pressure` or `Croatia pressure`, not `Home pressure` or `Away pressure`.
+
 - [ ] **Step 4: Run reducer tests**
 
 Run:
