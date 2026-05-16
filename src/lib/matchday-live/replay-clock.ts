@@ -18,8 +18,17 @@ export function deriveReplayTick({
   nowMs,
   replayStartedAtMs,
 }: ReplayTickInput): ReplayTick {
+  if (events.length === 0) {
+    return { eventIndex: -1, matchSeconds: 0 };
+  }
+
+  if (!Number.isFinite(nowMs) || !Number.isFinite(replayStartedAtMs)) {
+    return { eventIndex: 0, matchSeconds: 0 };
+  }
+
   const elapsedRealSeconds = Math.max(0, (nowMs - replayStartedAtMs) / 1000);
-  const matchSeconds = Math.floor(elapsedRealSeconds * compressionRate);
+  const finalMatchSeconds = toMatchSeconds(events[events.length - 1]);
+  const matchSeconds = Math.min(Math.floor(elapsedRealSeconds * compressionRate), finalMatchSeconds);
   const eventIndex = Math.max(
     0,
     events.findLastIndex((event) => toMatchSeconds(event) <= matchSeconds),

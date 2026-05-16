@@ -1,4 +1,6 @@
+import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { useReplayClock } from "@/app/components/live/use-replay-clock";
 import { deriveReplayTick } from "./replay-clock";
 import type { LiveMatchEvent } from "./schema";
 
@@ -33,7 +35,7 @@ describe("replay clock", () => {
     expect(second).toEqual(first);
   });
 
-  it("clamps before the first event and after the final event", () => {
+  it("clamps before the first event", () => {
     expect(
       deriveReplayTick({
         compressionRate: 30,
@@ -42,7 +44,9 @@ describe("replay clock", () => {
         replayStartedAtMs: 30_000,
       }),
     ).toMatchObject({ eventIndex: 0, matchSeconds: 0 });
+  });
 
+  it("clamps match seconds and event index after the final event", () => {
     expect(
       deriveReplayTick({
         compressionRate: 30,
@@ -50,7 +54,47 @@ describe("replay clock", () => {
         nowMs: 300_000,
         replayStartedAtMs: 30_000,
       }),
-    ).toMatchObject({ eventIndex: events.length - 1, matchSeconds: 8_100 });
+    ).toMatchObject({ eventIndex: events.length - 1, matchSeconds: 2_700 });
+  });
+
+  it("returns a deterministic empty state when there are no events", () => {
+    expect(
+      deriveReplayTick({
+        compressionRate: 30,
+        events: [],
+        nowMs: 31_000,
+        replayStartedAtMs: 30_000,
+      }),
+    ).toEqual({ eventIndex: -1, matchSeconds: 0 });
+  });
+
+  it("returns a deterministic safe state for invalid wall-clock inputs", () => {
+    expect(
+      deriveReplayTick({
+        compressionRate: 30,
+        events,
+        nowMs: Number.NaN,
+        replayStartedAtMs: 30_000,
+      }),
+    ).toEqual({ eventIndex: 0, matchSeconds: 0 });
+
+    expect(
+      deriveReplayTick({
+        compressionRate: 30,
+        events,
+        nowMs: 31_000,
+        replayStartedAtMs: Number.NaN,
+      }),
+    ).toEqual({ eventIndex: 0, matchSeconds: 0 });
+
+    expect(
+      deriveReplayTick({
+        compressionRate: 30,
+        events: [],
+        nowMs: Number.NaN,
+        replayStartedAtMs: Number.NaN,
+      }),
+    ).toEqual({ eventIndex: -1, matchSeconds: 0 });
   });
 
   it("chooses the latest event index when generated events share a match second", () => {
@@ -70,6 +114,26 @@ describe("replay clock", () => {
         replayStartedAtMs: 30_000,
       }),
     ).toMatchObject({ eventIndex: 3, matchSeconds: 30 });
+  });
+});
+
+describe("useReplayClock", () => {
+  it("uses the replay anchor for the first render instead of reading Date.now during render", () => {
+    const originalDateNow = Date.now;
+    Date.now = () => 300_000;
+
+    try {
+      const { result } = renderHook(() =>
+        useReplayClock({
+          events,
+          replayStartedAt: "1970-01-01T00:00:30.000Z",
+        }),
+      );
+
+      expect(result.current).toEqual({ eventIndex: 0, matchSeconds: 0 });
+    } finally {
+      Date.now = originalDateNow;
+    }
   });
 });
 
