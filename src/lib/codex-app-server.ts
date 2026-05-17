@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
 import readline from "node:readline";
 
 type JsonRpcMessage = {
@@ -65,7 +66,7 @@ export async function runCodexAppServerTurn({
 }
 
 export async function runCodexAppServerTurns({
-  cwd = process.cwd(),
+  cwd = tmpdir(),
   model = "gpt-5.4",
   transport = createStdioCodexTransport(),
   turns,
@@ -112,9 +113,9 @@ export async function runCodexAppServerTurns({
     const results: CodexAppServerTurnResult[] = [];
     let requestId = 2;
 
-    // Live turns pass all required match context as text. We keep cwd at the
-    // application root for app-server identity, but intentionally omit skill
-    // input items because these turns must not inspect files or call tools.
+    // Live/studio turns pass all required context as text. Keep the default
+    // cwd outside the repo so Next route tracing does not bundle the project;
+    // callers that need project context must opt in with an explicit cwd.
     for (const turnRequest of turns) {
       const events = [...sessionEvents];
       const textParts: string[] = [];

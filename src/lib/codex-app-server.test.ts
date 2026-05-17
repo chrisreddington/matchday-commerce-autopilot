@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { tmpdir } from "node:os";
 import {
   createStdioCodexTransport,
   runCodexAppServerTurn,
@@ -168,6 +169,84 @@ describe("Codex App Server adapter", () => {
     );
   });
 
+  it("defaults app-server threads outside the repository unless cwd is supplied", async () => {
+    const sentMessages: unknown[] = [];
+    const transport = {
+      async close() {},
+      async send(message: unknown) {
+        sentMessages.push(message);
+      },
+      async *read() {
+        yield { id: 0, result: {} };
+        yield { id: 1, result: { thread: { id: "thread-isolated" } } };
+        yield { id: 2, result: { turn: { id: "turn-isolated" } } };
+        yield {
+          method: "turn/completed",
+          params: { turn: { id: "turn-isolated", status: "completed" } },
+        };
+      },
+    };
+
+    await runCodexAppServerTurn({
+      input: "Plan England v Croatia",
+      transport,
+    });
+
+    expect(sentMessages).toContainEqual(
+      expect.objectContaining({
+        id: 1,
+        method: "thread/start",
+        params: expect.objectContaining({
+          cwd: tmpdir(),
+        }),
+      }),
+    );
+    expect(sentMessages).not.toContainEqual(
+      expect.objectContaining({
+        id: 1,
+        method: "thread/start",
+        params: expect.objectContaining({
+          cwd: process.cwd(),
+        }),
+      }),
+    );
+  });
+
+  it("honors an explicit app-server cwd from callers that opt into project context", async () => {
+    const sentMessages: unknown[] = [];
+    const transport = {
+      async close() {},
+      async send(message: unknown) {
+        sentMessages.push(message);
+      },
+      async *read() {
+        yield { id: 0, result: {} };
+        yield { id: 1, result: { thread: { id: "thread-project" } } };
+        yield { id: 2, result: { turn: { id: "turn-project" } } };
+        yield {
+          method: "turn/completed",
+          params: { turn: { id: "turn-project", status: "completed" } },
+        };
+      },
+    };
+
+    await runCodexAppServerTurn({
+      cwd: process.cwd(),
+      input: "Plan England v Croatia",
+      transport,
+    });
+
+    expect(sentMessages).toContainEqual(
+      expect.objectContaining({
+        id: 1,
+        method: "thread/start",
+        params: expect.objectContaining({
+          cwd: process.cwd(),
+        }),
+      }),
+    );
+  });
+
   it("can run multiple turns through one app-server thread", async () => {
     const sentMessages: unknown[] = [];
     const transport = {
@@ -228,7 +307,7 @@ describe("Codex App Server adapter", () => {
         id: 1,
         method: "thread/start",
         params: expect.objectContaining({
-          cwd: process.cwd(),
+          cwd: tmpdir(),
           model: "gpt-5.4",
         }),
       }),
