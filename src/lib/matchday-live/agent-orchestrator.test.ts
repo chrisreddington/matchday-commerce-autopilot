@@ -340,7 +340,7 @@ describe("live agent orchestrator", () => {
     );
   });
 
-  it("scopes generated Codex proposal IDs to the event tick", async () => {
+  it("scopes generated Codex proposal IDs to the event tick instead of model-supplied IDs", async () => {
     const liveMatch = await loadLiveMatchPackage("400021507");
     if (!liveMatch) throw new Error("missing live match");
     const firstState = reduceLiveMatchToIndex(liveMatch, 50);
@@ -363,6 +363,7 @@ describe("live agent orchestrator", () => {
             discountPercent: 15,
             durationMinutes: 10,
             featuredProduct: "England Home Shirt",
+            id: "model-proposal",
             minimumBasketValueMinor: 7500,
             previewText: "England supporters get 15% off after the pressure spike.",
             rationale: "Pressure spike.",
@@ -391,6 +392,7 @@ describe("live agent orchestrator", () => {
             discountPercent: 15,
             durationMinutes: 10,
             featuredProduct: "England Home Shirt",
+            id: "model-proposal",
             minimumBasketValueMinor: 7500,
             previewText: "England supporters get 15% off after the pressure spike.",
             rationale: "Pressure spike.",

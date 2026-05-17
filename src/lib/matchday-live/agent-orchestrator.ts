@@ -445,7 +445,7 @@ function normalizeMerchantProposal(
     discountPercent: proposal.discountPercent,
     durationMinutes: proposal.durationMinutes,
     featuredProduct: proposal.featuredProduct,
-    id: proposal.id ?? `${liveMatch.fixture.id}-${snapshot.eventIndex}-codex-proposal-${index + 1}`,
+    id: `${liveMatch.fixture.id}-${snapshot.eventIndex}-codex-proposal-${index + 1}`,
     minimumBasketValueMinor: proposal.minimumBasketValueMinor,
     previewText: proposal.previewText,
     rationale: proposal.rationale,

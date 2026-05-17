@@ -133,7 +133,7 @@ function resolveProposalForApproval(
 
 function parseProposalId(matchId: string, proposalId: string) {
   const match = new RegExp(
-    `^${escapeRegExp(matchId)}-(0|[1-9]\\d*)-(codex-)?proposal-1$`,
+    `^${escapeRegExp(matchId)}-(0|[1-9]\\d*)-(codex-)?proposal-(0|[1-9]\\d*)$`,
   ).exec(proposalId);
 
   if (!match) {

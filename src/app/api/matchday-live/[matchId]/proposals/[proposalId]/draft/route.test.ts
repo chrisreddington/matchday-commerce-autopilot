@@ -197,6 +197,21 @@ describe("live proposal draft endpoint", () => {
     expect(mocks.createCampaignRecord.mock.calls[0][2]).not.toHaveProperty("status");
   });
 
+  it("approves generated Codex proposal IDs beyond the first displayed candidate", async () => {
+    mocks.auth.mockResolvedValue(merchantSession());
+    const { POST } = await import("./route");
+
+    const response = await postDraft(POST, "400021507", secondCodexProposalId);
+    const payload = await response.json();
+
+    expect(response.status).toBe(201);
+    expect(payload.proposal).toEqual({
+      campaignId: "campaign-1",
+      id: secondCodexProposalId,
+      status: "drafted",
+    });
+  });
+
   it("does not treat a different proposal tick as an existing draft", async () => {
     mocks.auth.mockResolvedValue(merchantSession());
     mocks.listCampaignsForTenant.mockReturnValue([
@@ -269,6 +284,7 @@ describe("live proposal draft endpoint", () => {
 const canonicalProposalId = "400021507-430-proposal-1";
 const midMatchProposalId = "400021507-50-proposal-1";
 const midMatchCodexProposalId = "400021507-50-codex-proposal-1";
+const secondCodexProposalId = "400021507-50-codex-proposal-2";
 const leadingZeroCodexProposalId = "400021507-050-codex-proposal-1";
 
 function merchantSession() {
