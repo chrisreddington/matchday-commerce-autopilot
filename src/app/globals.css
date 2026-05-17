@@ -411,7 +411,8 @@ select {
       transparent 40rem
     );
   content: "";
-  inset: 0;
+  height: min(52rem, 100%);
+  inset: 0 0 auto;
   pointer-events: none;
   position: absolute;
   z-index: 0;
@@ -524,6 +525,15 @@ select {
 }
 
 .matchday-live-shell {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--matchday-accent, var(--stadium-red)) 24%, transparent) 0%,
+      rgba(3, 4, 3, 0) 34%,
+      rgba(3, 4, 3, 0) 66%,
+      color-mix(in srgb, var(--matchday-secondary, var(--stadium-blue)) 22%, transparent) 100%
+    ),
+    linear-gradient(145deg, #030403 0%, #062b22 48%, #020302 100%);
   color: var(--stadium-cream);
   min-height: calc(100vh - 4rem);
 }
@@ -1032,11 +1042,7 @@ select {
   display: grid;
   gap: 0.75rem;
   margin-top: 1rem;
-  max-height: 24rem;
-  overflow-y: auto;
-  padding-right: 0.35rem;
   padding-top: 1rem;
-  scrollbar-color: rgba(255, 248, 234, 0.34) transparent;
 }
 
 .matchday-live-prediction-log__entry {
