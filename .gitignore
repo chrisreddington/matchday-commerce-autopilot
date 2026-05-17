@@ -36,6 +36,7 @@ yarn-error.log*
 
 # superpowers local brainstorm/session artifacts
 .superpowers/
+.worktrees/
 
 # env files (can opt-in for committing if needed)
 .env*

@@ -22,24 +22,62 @@ export type CodexAppServerTurnResult = {
   turnId: string;
 };
 
+export type CodexAppServerOutputSchema = object;
+
+export type CodexAppServerTurnRequest = {
+  input: string;
+  outputSchema?: CodexAppServerOutputSchema;
+};
+
 export type CodexAppServerTransport = {
   close: () => Promise<void>;
   read: () => AsyncIterable<JsonRpcMessage>;
   send: (message: unknown) => Promise<void>;
 };
 
+export class CodexAppServerSpawnError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "CodexAppServerSpawnError";
+  }
+}
+
 export async function runCodexAppServerTurn({
+  cwd,
   input,
   model = "gpt-5.4",
+  outputSchema = studioOutputSchema,
   transport = createStdioCodexTransport(),
 }: {
+  cwd?: string;
   input: string;
   model?: string;
+  outputSchema?: CodexAppServerOutputSchema;
   transport?: CodexAppServerTransport;
 }): Promise<CodexAppServerTurnResult> {
+  const [result] = await runCodexAppServerTurns({
+    cwd,
+    model,
+    transport,
+    turns: [{ input, outputSchema }],
+  });
+
+  return result;
+}
+
+export async function runCodexAppServerTurns({
+  cwd = tmpdir(),
+  model = "gpt-5.4",
+  transport = createStdioCodexTransport(),
+  turns,
+}: {
+  cwd?: string;
+  model?: string;
+  transport?: CodexAppServerTransport;
+  turns: readonly CodexAppServerTurnRequest[];
+}): Promise<CodexAppServerTurnResult[]> {
   const reader = transport.read()[Symbol.asyncIterator]();
-  const events: CodexAppServerEvent[] = [];
-  const textParts: string[] = [];
+  const sessionEvents: CodexAppServerEvent[] = [];
 
   try {
     await transport.send({
@@ -54,14 +92,14 @@ export async function runCodexAppServerTurn({
         },
       },
     });
-    await waitForResponse(reader, 0, events, textParts);
+    await waitForResponse(reader, 0, sessionEvents, []);
     await transport.send({ method: "initialized", params: {} });
     await transport.send({
       id: 1,
       method: "thread/start",
       params: {
         approvalPolicy: "never",
-        cwd: tmpdir(),
+        cwd,
         developerInstructions:
           "You are embedded in Matchday Commerce Autopilot as a concise merchant strategy peer. Use only the user-provided context. Do not inspect files, run commands, or call tools. Return the requested final answer directly.",
         model,
@@ -69,31 +107,45 @@ export async function runCodexAppServerTurn({
       },
     });
 
-    const threadResponse = await waitForResponse(reader, 1, events, textParts);
+    const threadResponse = await waitForResponse(reader, 1, sessionEvents, []);
     const thread = threadResponse.result?.thread as { id?: string } | undefined;
     const threadId = thread?.id ?? "thread-matchday-app";
+    const results: CodexAppServerTurnResult[] = [];
+    let requestId = 2;
 
-    await transport.send({
-      id: 2,
-      method: "turn/start",
-      params: {
-        effort: "low",
-        input: [{ text: input, type: "text" }],
-        outputSchema: studioOutputSchema,
+    // Live/studio turns pass all required context as text. Keep the default
+    // cwd outside the repo so Next route tracing does not bundle the project;
+    // callers that need project context must opt in with an explicit cwd.
+    for (const turnRequest of turns) {
+      const events = [...sessionEvents];
+      const textParts: string[] = [];
+      const currentRequestId = requestId;
+      requestId += 1;
+
+      await transport.send({
+        id: currentRequestId,
+        method: "turn/start",
+        params: {
+          effort: "low",
+          input: [{ text: turnRequest.input, type: "text" }],
+          outputSchema: turnRequest.outputSchema,
+          threadId,
+        },
+      });
+      const turnResponse = await waitForResponse(reader, currentRequestId, events, textParts);
+      const turn = turnResponse.result?.turn as { id?: string } | undefined;
+      const turnId = turn?.id ?? "turn-matchday-app";
+      await waitForTurnCompleted(reader, events, textParts, turnId);
+
+      results.push({
+        events,
+        text: textParts.join(""),
         threadId,
-      },
-    });
-    const turnResponse = await waitForResponse(reader, 2, events, textParts);
-    const turn = turnResponse.result?.turn as { id?: string } | undefined;
-    const turnId = turn?.id ?? "turn-matchday-app";
-    await waitForTurnCompleted(reader, events, textParts, turnId);
+        turnId,
+      });
+    }
 
-    return {
-      events,
-      text: textParts.join(""),
-      threadId,
-      turnId,
-    };
+    return results;
   } finally {
     await transport.close();
   }
@@ -140,14 +192,32 @@ const studioOutputSchema = {
   type: "object",
 } as const;
 
-function createStdioCodexTransport(): CodexAppServerTransport {
-  const proc = spawn("codex", ["app-server"], {
-    stdio: ["pipe", "pipe", "ignore"],
+export function createStdioCodexTransport({
+  command = "codex",
+}: {
+  command?: string;
+} = {}): CodexAppServerTransport {
+  const captureDiagnostics = process.env.NODE_ENV !== "production";
+  const proc = spawn(command, ["app-server"], {
+    stdio: ["pipe", "pipe", captureDiagnostics ? "pipe" : "ignore"],
   });
-  const rl = readline.createInterface({ input: proc.stdout });
+  const stdout = proc.stdout;
+  const stdin = proc.stdin;
+
+  if (!stdout || !stdin) {
+    throw new CodexAppServerSpawnError("Codex App Server stdio pipes were not available");
+  }
+
+  const rl = readline.createInterface({ input: stdout });
   const messages: JsonRpcMessage[] = [];
   const waiters: Array<() => void> = [];
+  const stderrChunks: string[] = [];
   let closed = false;
+  let failure: Error | null = null;
+
+  proc.stderr?.on("data", (chunk: Buffer | string) => {
+    stderrChunks.push(String(chunk));
+  });
 
   rl.on("line", (line) => {
     try {
@@ -157,6 +227,14 @@ function createStdioCodexTransport(): CodexAppServerTransport {
       // Ignore malformed diagnostic output; app-server protocol messages are JSON.
     }
   });
+  proc.on("error", (error: NodeJS.ErrnoException) => {
+    failure =
+      error.code === "ENOENT"
+        ? new CodexAppServerSpawnError("codex binary missing; could not start Codex App Server")
+        : new CodexAppServerSpawnError(`Codex App Server failed to start: ${error.message}`);
+    closed = true;
+    waiters.splice(0).forEach((resolve) => resolve());
+  });
   proc.on("close", () => {
     closed = true;
     waiters.splice(0).forEach((resolve) => resolve());
@@ -165,7 +243,9 @@ function createStdioCodexTransport(): CodexAppServerTransport {
   return {
     async close() {
       rl.close();
-      proc.kill();
+      if (!proc.killed) {
+        proc.kill();
+      }
     },
     async *read() {
       while (!closed || messages.length > 0) {
@@ -175,13 +255,49 @@ function createStdioCodexTransport(): CodexAppServerTransport {
           continue;
         }
 
+        if (failure) {
+          throw failure;
+        }
+
         await new Promise<void>((resolve) => waiters.push(resolve));
+      }
+
+      if (failure) {
+        throw failure;
       }
     },
     async send(message: unknown) {
-      proc.stdin.write(`${JSON.stringify(message)}\n`);
+      if (failure) {
+        throw failure;
+      }
+
+      await new Promise<void>((resolve, reject) => {
+        stdin.write(`${JSON.stringify(message)}\n`, (error) => {
+          if (error) {
+            setTimeout(() => {
+              reject(
+                failure ??
+                  new CodexAppServerSpawnError(
+                    `Codex App Server stdin write failed: ${error.message}${formatStderr(
+                      stderrChunks,
+                    )}`,
+                  ),
+              );
+            }, 0);
+            return;
+          }
+
+          resolve();
+        });
+      });
     },
   };
+}
+
+function formatStderr(stderrChunks: readonly string[]) {
+  const stderr = stderrChunks.join("").trim();
+
+  return stderr ? `; stderr: ${stderr.slice(0, 500)}` : "";
 }
 
 async function waitForResponse(
@@ -310,9 +426,17 @@ async function waitForTurnCompleted(
     collectNotification(value, events, textParts);
 
     if (value.method === "turn/completed") {
-      const completedTurn = value.params?.turn as { id?: string } | undefined;
+      const completedTurn = value.params?.turn as
+        | { error?: { message?: string } | null; id?: string; status?: string }
+        | undefined;
 
       if (!completedTurn?.id || completedTurn.id === turnId) {
+        if (completedTurn?.status === "failed") {
+          throw new Error(
+            completedTurn.error?.message ?? "Codex App Server turn failed",
+          );
+        }
+
         return;
       }
     }

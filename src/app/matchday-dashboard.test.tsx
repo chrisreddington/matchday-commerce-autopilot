@@ -169,6 +169,18 @@ describe("MatchdayDashboard", () => {
     expect(screen.getByText("Eligible for 20% off Home shirt.")).toBeInTheDocument();
   });
 
+  it("links covered selected campaign fixtures to admin live intelligence", async () => {
+    render(
+      <MatchdayDashboard initialSession={{ user: merchandiser, campaigns: [] }} />,
+    );
+
+    expect(
+      await screen.findByRole("link", {
+        name: "Open England v Croatia live intelligence",
+      }),
+    ).toHaveAttribute("href", "/admin/live/400021507");
+  });
+
   it("loads and updates an existing campaign instead of duplicating it", async () => {
     const user = userEvent.setup();
     const updatedCampaign = {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { FixtureExplorer } from "./components/storefront/fixture-explorer";
@@ -82,6 +82,10 @@ describe("Storefront", () => {
     expect(screen.getByRole("heading", { name: "Matchday Store 26" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Primary" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My Matchday" })).toHaveAttribute("href", "/matchday");
+    expect(screen.getByRole("link", { name: "Live" })).toHaveAttribute(
+      "href",
+      "/matchday/live/400021507",
+    );
     expect(screen.getByRole("link", { name: "Groups" })).toHaveAttribute("href", "/#groups");
     expect(screen.getByRole("link", { name: "Fixtures" })).toHaveAttribute("href", "/#fixtures");
     expect(screen.getByRole("link", { name: "Shop" })).toHaveAttribute("href", "/#shop");
@@ -217,6 +221,52 @@ describe("Storefront", () => {
       0,
     );
     expect(screen.getByText("Featured for England v Croatia")).toBeInTheDocument();
+  });
+
+  it("links covered storefront fixtures to live intelligence and marks uncovered fixtures", async () => {
+    const user = userEvent.setup();
+    render(<Storefront campaigns={[]} />);
+
+    await user.selectOptions(screen.getByLabelText("Favorite team"), "ENG");
+
+    const fixturesPanel = screen.getByRole("heading", { name: "Fixtures" }).closest("section");
+
+    expect(fixturesPanel).not.toBeNull();
+
+    const coveredFixture = within(fixturesPanel as HTMLElement)
+      .getByRole("heading", { name: "England v Croatia" })
+      .closest("article");
+    const uncoveredFixture = within(fixturesPanel as HTMLElement)
+      .getByRole("heading", { name: "England v Ghana" })
+      .closest("article");
+
+    expect(coveredFixture).not.toBeNull();
+    expect(uncoveredFixture).not.toBeNull();
+    expect(
+      within(coveredFixture as HTMLElement).getByRole("link", { name: /watch live/i }),
+    ).toHaveAttribute("href", "/matchday/live/400021507");
+    expect(
+      within(uncoveredFixture as HTMLElement).getByText("No live coverage"),
+    ).toBeInTheDocument();
+  });
+
+  it("surfaces covered live fixtures in the default fixture preview", () => {
+    render(<Storefront campaigns={[]} />);
+
+    const fixturesPanel = screen.getByRole("heading", { name: "Fixtures" }).closest("section");
+
+    expect(fixturesPanel).not.toBeNull();
+    expect(
+      within(fixturesPanel as HTMLElement).getByRole("heading", { name: "England v Croatia" }),
+    ).toBeInTheDocument();
+    const coveredFixture = within(fixturesPanel as HTMLElement)
+      .getByRole("heading", { name: "England v Croatia" })
+      .closest("article");
+
+    expect(coveredFixture).not.toBeNull();
+    expect(
+      within(coveredFixture as HTMLElement).getByRole("link", { name: /watch live/i }),
+    ).toHaveAttribute("href", "/matchday/live/400021507");
   });
 
   it("does not invent product recommendations for teams without mapped products", async () => {

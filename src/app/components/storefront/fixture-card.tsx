@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { getMatchTitle } from "@/lib/fan-preferences";
 import type { TournamentMatch } from "@/lib/tournament";
 
@@ -7,6 +8,8 @@ export type FixtureCardProps = {
   favoriteTeamCode?: string | null;
   isFollowed?: boolean;
   isSelected?: boolean;
+  liveHref?: string | null;
+  liveStatus?: "covered" | "uncovered";
   match: TournamentMatch;
   onSelect?: (matchId: string) => void;
   onToggleFollow?: (matchId: string) => void;
@@ -16,6 +19,8 @@ export function FixtureCard({
   favoriteTeamCode = null,
   isFollowed = false,
   isSelected = false,
+  liveHref = null,
+  liveStatus,
   match,
   onSelect,
   onToggleFollow,
@@ -66,8 +71,17 @@ export function FixtureCard({
         </p>
       ) : null}
 
-      {onSelect || onToggleFollow ? (
+      {onSelect || onToggleFollow || liveStatus ? (
         <div className="mt-4 flex flex-wrap gap-2">
+          {liveStatus === "covered" && liveHref ? (
+            <Link className="matchday-button-primary px-3 py-2 text-sm" href={liveHref}>
+              Watch live
+            </Link>
+          ) : liveStatus === "uncovered" ? (
+            <span className="rounded-full border border-[#12130f]/14 px-3 py-2 text-sm font-bold text-slate-500">
+              No live coverage
+            </span>
+          ) : null}
           {onSelect ? (
             <button
               aria-pressed={isSelected}

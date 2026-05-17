@@ -43,6 +43,7 @@ import type {
   CodexStudioResult,
 } from "@/lib/codex-studio";
 import type { CodexAppServerEvent } from "@/lib/codex-app-server";
+import { getLiveCoverageForMatch, getLiveRouteForMatch } from "@/lib/matchday-live/coverage";
 import type {
   CodexMerchantWorkflowRunResult,
   FanMomentCard,
@@ -1046,6 +1047,13 @@ function CampaignBuilder({
   onTargetMatchChange: (targetMatchId: string) => void;
   onTargetTeamChange: (targetTeamCode: string) => void;
 }) {
+  const selectedCoverage = campaignForm.targetMatchId
+    ? getLiveCoverageForMatch(campaignForm.targetMatchId)
+    : null;
+  const selectedLiveHref = campaignForm.targetMatchId
+    ? getLiveRouteForMatch(campaignForm.targetMatchId, "merchant")
+    : null;
+
   return (
     <section className="matchday-panel-light p-5">
       <h2 className="text-lg font-bold">Campaign builder</h2>
@@ -1096,6 +1104,18 @@ function CampaignBuilder({
               ))}
             </select>
           </label>
+          {selectedLiveHref && selectedCoverage ? (
+            <Link
+              className="matchday-button-secondary w-fit px-4 py-2 text-sm"
+              href={selectedLiveHref}
+            >
+              Open {selectedCoverage.label} live intelligence
+            </Link>
+          ) : campaignForm.targetMatchId ? (
+            <p className="rounded-2xl border border-[#12130f]/14 px-3 py-2 text-sm font-bold text-slate-500">
+              No live coverage
+            </p>
+          ) : null}
           <label className="flex flex-col gap-2 text-sm font-semibold">
             Featured product
             <select

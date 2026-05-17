@@ -20,6 +20,10 @@ describe("TopNavigation", () => {
       "href",
       "/matchday",
     );
+    expect(screen.getByRole("link", { name: "Live" })).toHaveAttribute(
+      "href",
+      "/matchday/live/400021507",
+    );
     expect(screen.getByRole("link", { name: "Groups" })).toHaveAttribute(
       "href",
       "/#groups",
@@ -51,6 +55,10 @@ describe("TopNavigation", () => {
     expect(screen.getByRole("link", { name: "Storefront" })).toHaveAttribute(
       "href",
       "/",
+    );
+    expect(screen.getByRole("link", { name: "Live" })).toHaveAttribute(
+      "href",
+      "/admin/live/400021507",
     );
     expect(screen.queryByRole("link", { name: "Admin" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "My Matchday" })).not.toBeInTheDocument();
